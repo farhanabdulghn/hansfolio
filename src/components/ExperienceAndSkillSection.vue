@@ -104,6 +104,12 @@ const buildExperience = ({
 const experiences = ref([
     buildExperience({
         role: "Mobile Developer",
+        company: "PT Mitra Cerdas Nusantara",
+        logoSlug: "mcn",
+        linkedinSlug: "pt-m-c-n",
+    }),
+    buildExperience({
+        role: "Mobile Developer",
         company: "Kabayan Consulting",
         logoSlug: "kabayan",
         linkedinSlug: "kabayan-consulting",
