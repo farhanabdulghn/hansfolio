@@ -13,7 +13,7 @@
                         :alt="certificate.issuer" class="w-full h-full object-cover" loading="lazy"
                         @error="onLogoError(certificate.id)" />
                     <div v-else
-                        class="w-full h-full flex items-center justify-center bg-gradient-to-br from-primary to-secondary">
+                        class="w-full h-full flex items-center justify-center bg-linear-to-br from-primary to-secondary">
                         <span class="text-white font-bold text-lg">{{
                             initials(certificate.issuer)
                         }}</span>

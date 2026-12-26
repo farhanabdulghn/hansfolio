@@ -87,7 +87,7 @@
                 </form>
             </div>
             <div
-                class="absolute -top-16 left-0 h-32 w-48 sm:h-40 sm:w-64 md:h-48 md:w-80 -z-10 pointer-events-none rounded-full bg-gradient-to-tr from-[#570cac] to-primary opacity-25 blur-2xl">
+                class="absolute -top-16 left-0 h-32 w-48 sm:h-40 sm:w-64 md:h-48 md:w-80 -z-10 pointer-events-none rounded-full bg-linear-to-tr from-[#570cac] to-primary opacity-25 blur-2xl">
             </div>
         </div>
     </section>

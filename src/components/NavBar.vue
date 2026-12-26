@@ -1,10 +1,10 @@
 <template>
-    <header class="flex justify-between items-center p-6 bg-opacity-50 relative z-20">
+    <header class="flex justify-between items-center p-6 relative z-20">
         <div>
             <img src="/assets/icons/logo.png" alt="logo-hans" class="h-20 w-auto">
         </div>
         <div class="md:hidden z-30">
-            <button type="button" class="block focus:outline-none" @click="isMenuOpen = !isMenuOpen">
+            <button type="button" class="block focus:outline-hidden" @click="isMenuOpen = !isMenuOpen">
                 <svg v-if="isMenuOpen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" class="w-9 h-9 text-white">
                     <path d="M6 6l12 12M18 6L6 18" />
@@ -48,7 +48,7 @@
                             <li v-for="lang in languages" :key="lang.code">
                                 <button type="button" @click="selectLocale(lang.code)"
                                     class="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-left text-white transition hover:bg-[#1a1650]"
-                                    :class="{ 'bg-gradient-to-r from-primary/20 to-secondary/20': currentLocale === lang.code }">
+                                    :class="{ 'bg-linear-to-r from-primary/20 to-secondary/20': currentLocale === lang.code }">
                                     <span class="text-base leading-none">{{ lang.flag }}</span>
                                     <span>{{ lang.name }}</span>
                                     <svg v-if="currentLocale === lang.code" xmlns="http://www.w3.org/2000/svg"

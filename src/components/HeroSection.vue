@@ -1,8 +1,8 @@
 <template>
     <section class="relative w-full" data-aos="zoom-in-up">
         <div class="absolute top-0 inset-x-0 h-64 flex items-start">
-            <div class="h-24 w-2/3 bg-gradient-to-br from-[#570cac] blur-2xl invisible opacity-40"></div>
-            <div class="h-20 w-3/5 bg-gradient-to-e from-[#670ccf] opacity-40 blur-2xl"></div>
+            <div class="h-24 w-2/3 bg-linear-to-br from-[#570cac] blur-2xl invisible opacity-40"></div>
+            <div class="h-20 w-3/5 bg-linear-to-e from-[#670ccf] opacity-40 blur-2xl"></div>
         </div>
         <div class="w-full px-5 sm:px-8 md:px-12 lg:px-8 max-w-screen-lg lg:max-w-screen-xl mx-auto relative">
             <div
@@ -11,7 +11,7 @@
                     <div class="text-center lg:text-left">
                         <h1 class="pt-4 text-white font-bold text-4xl md:text-5xl lg:text-6xl">
                             {{ langs("hi") }} <span
-                                class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-pink-500">
+                                class="text-transparent bg-clip-text bg-linear-to-r from-primary to-pink-500">
                                 Farhan
                             </span>🤙🏻
                         </h1>
@@ -68,7 +68,7 @@
                     <div
                         class="flex w-full h-96 min-h-[24rem] lg:min-h-[none] lg:w-full lg:h-full items-center relative">
                         <div
-                            class="absolute z-0 top-1/2 -translate-y-1/2 w-5/6 right-0 h-[calc(80%+20px)] bg-gradient-to-tr opacity-25 from-[#570cac] to-primary blur-2xl">
+                            class="absolute z-0 top-1/2 -translate-y-1/2 w-5/6 right-0 h-[calc(80%+20px)] bg-linear-to-tr opacity-25 from-[#570cac] to-primary blur-2xl">
                         </div>
                         <div
                             class="absolute h-full z-10 p-2 -translate-y-1/2 top-1/2 lg:right-3 md:right-40 sm:right-16 rounded-full shadow-lg border border-primary">
@@ -84,7 +84,7 @@
     <transition enter-active-class="transition ease-out duration-200" enter-from-class="opacity-0"
         enter-to-class="opacity-100" leave-active-class="transition ease-in duration-150" leave-from-class="opacity-100"
         leave-to-class="opacity-0">
-        <div v-if="showModal" class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50 p-4">
+        <div v-if="showModal" class="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
             <transition enter-active-class="transition ease-out duration-200" enter-from-class="opacity-0 scale-95"
                 enter-to-class="opacity-100 scale-100" leave-active-class="transition ease-in duration-150"
                 leave-from-class="opacity-100 scale-100" leave-to-class="opacity-0 scale-95">
@@ -118,7 +118,7 @@
         enter-to-class="opacity-100" leave-active-class="transition ease-in duration-150" leave-from-class="opacity-100"
         leave-to-class="opacity-0">
         <div v-if="showResumePreview"
-            class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50 p-4">
+            class="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
             <transition enter-active-class="transition ease-out duration-200" enter-from-class="opacity-0 scale-95"
                 enter-to-class="opacity-100 scale-100" leave-active-class="transition ease-in duration-150"
                 leave-from-class="opacity-100 scale-100" leave-to-class="opacity-0 scale-95">

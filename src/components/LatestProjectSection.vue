@@ -23,7 +23,7 @@
             backgroundRepeat: 'no-repeat',
           }">
             <div
-              class="overlay items-center justify-center absolute top-0 left-0 w-full h-full bg-[#181818] bg-opacity-0 hidden group-hover:flex group-hover:bg-opacity-80 transition-all duration-500">
+              class="overlay items-center justify-center absolute top-0 left-0 w-full h-full bg-[#181818]/0 hidden group-hover:flex group-hover:bg-[#181818]/80 transition-all duration-500">
               <a class="h-14 w-14 mr-2 border-2 relative rounded-full border-[#ADB7BE] hover:border-white group/link"
                 :href="project.webURL" target="_blank" rel="noopener noreferrer">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
@@ -67,7 +67,7 @@
       </ul>
     </div>
     <Teleport to="body">
-      <div v-if="previewProject" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-80"
+      <div v-if="previewProject" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80"
         @click.self="closePreview">
         <div class="relative max-w-3xl w-full mx-4">
           <button class="absolute -top-10 right-0 text-white text-3xl hover:text-gray-300" @click="closePreview">

@@ -10,7 +10,7 @@
             <div class="mt-4 md:mt-0 text-left flex flex-col z-10 h-full w-[80%]">
                 <h2 class="text-4xl font-bold text-white text-left mb-4">
                     {{ langs("titleSkill[0]") }}
-                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">{{
+                    <span class="text-transparent bg-clip-text bg-linear-to-r from-primary to-secondary">{{
                         langs("titleSkill[1]") }}</span>
                 </h2>
                 <div class="mt-8" v-for="skill in skills" :key="skill.name">
@@ -42,7 +42,7 @@
                         </div>
                         <div class="w-3/4 pl-4">
                             <h3
-                                class="text-2xl font-semibold uppercase text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">
+                                class="text-2xl font-semibold uppercase text-transparent bg-clip-text bg-linear-to-r from-primary to-secondary">
                                 {{ experience.role }}
                             </h3>
                             <p class="text-white">{{ experience.company }}</p>
