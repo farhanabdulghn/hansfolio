@@ -56,7 +56,8 @@
                     />
                     <div
                         v-else
-                        class="w-full h-full flex items-center justify-center bg-linear-to-br from-primary to-secondary"
+                        class="w-full h-full flex items-center justify-center bg-linear-to-br"
+                        :class="issuerFallbackClass(certificate.issuer)"
                     >
                         <span class="text-white font-bold text-lg">{{ initials(certificate.issuer) }}</span>
                     </div>
@@ -198,6 +199,13 @@ const getTiltStyle = (id: string) => {
         transform: `perspective(800px) rotateX(${tilt.rotateX.toFixed(2)}deg) rotateY(${tilt.rotateY.toFixed(2)}deg) scale3d(1.02, 1.02, 1.02)`,
     };
 };
+
+const issuerFallbackClasses: Record<string, string> = {
+    "tixu.ai": "from-cyan-500 to-violet-600",
+};
+
+const issuerFallbackClass = (issuer: string): string =>
+    issuerFallbackClasses[issuer] ?? "from-primary to-secondary";
 
 const initials = (name: string): string => {
     if (!name) return "?";

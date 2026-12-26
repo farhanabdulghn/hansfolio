@@ -10,7 +10,14 @@
   "heroSection": {
     "hi": "Halo, saya",
     "status": "Tersedia untuk bekerja",
-    "roleBadge": "Flutter Developer · Web",
+    "since": "Sejak 2022",
+    "workedWith": "Pernah bekerja sama dengan",
+    "ringText": "TERBUKA UNTUK KERJA ✦ FLUTTER DEVELOPER ✦ PROBLEM SOLVER ✦ ",
+    "roles": [
+      "Flutter Developer",
+      "Web Developer",
+      "Problem Solver"
+    ],
     "socialLabel": "Temukan saya di",
     "desc": "Flutter Mobile Developer yang fokus membangun pengalaman mobile modern, scalable, dan berkinerja tinggi. Saya menggunakan Clean Architecture, Riverpod, BLoC, REST API, dan Firebase untuk menghadirkan produk yang andal lewat kode yang bersih dan mudah dipelihara.",
     "actions": {
@@ -121,7 +128,8 @@
       "techStack": "Teknologi",
       "overview": "Ringkasan",
       "highlights": "Fitur Utama",
-      "close": "Tutup studi kasus"
+      "close": "Tutup studi kasus",
+      "screenshots": "Tangkapan Layar"
     },
     "emptyState": {
       "title": "Belum ada proyek di kategori ini",

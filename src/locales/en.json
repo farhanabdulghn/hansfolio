@@ -10,7 +10,14 @@
   "heroSection": {
     "hi": "Hi, I'm",
     "status": "Available for work",
-    "roleBadge": "Flutter Developer · Web",
+    "since": "Since 2022",
+    "workedWith": "Worked with",
+    "ringText": "OPEN TO WORK ✦ FLUTTER DEVELOPER ✦ PROBLEM SOLVER ✦ ",
+    "roles": [
+      "Flutter Developer",
+      "Web Developer",
+      "Problem Solver"
+    ],
     "socialLabel": "Find me on",
     "desc": "Flutter Mobile Developer crafting modern, scalable, and high-performance mobile experiences. I build with Clean Architecture, Riverpod, BLoC, REST APIs, and Firebase—shipping reliable products through clean, maintainable code.",
     "actions": {
@@ -121,7 +128,8 @@
       "techStack": "Tech Stack",
       "overview": "Overview",
       "highlights": "Key Features",
-      "close": "Close case study"
+      "close": "Close case study",
+      "screenshots": "Screenshots"
     },
     "emptyState": {
       "title": "No projects in this category yet",

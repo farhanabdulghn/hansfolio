@@ -238,7 +238,8 @@
         :aria-labelledby="`case-study-title-${activeCaseStudy.slug}`"
         @click.self="closeCaseStudy"
       >
-        <div class="glass-card relative w-full max-w-4xl rounded-3xl overflow-hidden shadow-2xl my-auto max-h-[90vh] flex flex-col">
+        <div ref="caseStudyPanelRef"
+          class="glass-card relative w-full max-w-4xl rounded-3xl overflow-hidden shadow-2xl my-auto max-h-[90vh] flex flex-col">
           <button
             type="button"
             class="absolute top-4 right-4 z-10 h-10 w-10 rounded-full bg-overlay/65 text-white hover:bg-overlay/90 flex items-center justify-center text-2xl leading-none cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
@@ -251,9 +252,9 @@
           <div class="overflow-y-auto">
             <!-- Hero Image -->
             <div class="relative h-64 sm:h-80 md:h-96 bg-surface-hover overflow-hidden group cursor-zoom-in"
-              @click="openPreview(activeCaseStudy)">
+              @click="openPreview(activeCaseStudy, displayedCaseImage)">
               <img
-                :src="activeCaseStudy.image"
+                :src="displayedCaseImage"
                 :alt="activeCaseStudy.title"
                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
@@ -261,7 +262,7 @@
               <button
                 type="button"
                 class="absolute bottom-4 right-4 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-overlay/70 text-white text-xs font-medium backdrop-blur-sm hover:bg-overlay/90 transition-colors cursor-pointer"
-                @click.stop="openPreview(activeCaseStudy)"
+                @click.stop="openPreview(activeCaseStudy, displayedCaseImage)"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                   stroke="currentColor" class="w-4 h-4" aria-hidden="true">
@@ -282,6 +283,33 @@
 
             <!-- Body -->
             <div class="p-6 sm:p-8 space-y-6">
+              <!-- Screenshot gallery (optional extra shots) -->
+              <div v-if="activeCaseStudy.screenshots?.length" class="-mt-2">
+                <p class="text-[11px] uppercase tracking-wider text-foreground-muted font-semibold mb-2">
+                  {{ t('caseStudy.screenshots') }}
+                </p>
+                <div class="flex gap-3 overflow-x-auto pb-2">
+                  <button
+                    v-for="(shot, idx) in activeCaseStudy.screenshots"
+                    :key="shot"
+                    type="button"
+                    class="shrink-0 w-28 h-20 rounded-lg overflow-hidden border-2 transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    :class="idx === activeShotIndex
+                      ? 'border-primary shadow-md shadow-primary/20'
+                      : 'border-surface-border hover:border-primary/50 opacity-80 hover:opacity-100'"
+                    :aria-label="`${t('caseStudy.screenshots')} ${idx + 1}`"
+                    @click="activeShotIndex = idx"
+                  >
+                    <img
+                      :src="shot"
+                      :alt="`${activeCaseStudy.title} — ${idx + 1}`"
+                      class="w-full h-full object-cover"
+                      loading="lazy"
+                    />
+                  </button>
+                </div>
+              </div>
+
               <!-- Metadata strip -->
               <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pb-6 border-b border-surface-border">
                 <div>
@@ -389,7 +417,7 @@
         :aria-label="previewProject.title"
         @click.self="closePreview"
       >
-        <div class="relative max-w-3xl w-full mx-4">
+        <div ref="previewPanelRef" class="relative max-w-3xl w-full mx-4">
           <button
             type="button"
             class="absolute -top-10 right-0 text-white text-3xl hover:text-white/70 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded"
@@ -412,7 +440,7 @@
             @mouseleave="onMouseUp"
           >
             <img
-              :src="previewProject.image"
+              :src="previewImage"
               :alt="previewProject.title"
               :style="{
                 transform: `scale(${zoomLevel}) translate(${translateX / zoomLevel}px, ${translateY / zoomLevel}px)`,
@@ -472,6 +500,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } 
 import { useI18n } from "vue-i18n";
 import Aos from "aos";
 import { useSectionT } from "@/composables/useSectionT";
+import { useFocusTrap } from "@/composables/useFocusTrap";
 
 const t = useSectionT("latestProjectSection");
 const { tm, rt } = useI18n();
@@ -485,6 +514,7 @@ interface Project {
   slug: string;
   year: string;
   featured?: boolean;
+  screenshots?: string[];
   order: number;
 }
 
@@ -508,6 +538,21 @@ const translateX = ref(0);
 const translateY = ref(0);
 const isDragging = ref(false);
 const dragStart = ref<DragPosition>({ x: 0, y: 0 });
+const activeShotIndex = ref(0);
+const previewImage = ref('');
+const caseStudyPanelRef = ref<HTMLElement | null>(null);
+const previewPanelRef = ref<HTMLElement | null>(null);
+
+useFocusTrap(caseStudyPanelRef, computed(() => activeCaseStudy.value !== null));
+useFocusTrap(previewPanelRef, computed(() => previewProject.value !== null));
+
+const displayedCaseImage = computed(() => {
+  const shots = activeCaseStudy.value?.screenshots;
+  if (shots?.length) {
+    return shots[activeShotIndex.value] ?? activeCaseStudy.value?.image ?? '';
+  }
+  return activeCaseStudy.value?.image ?? '';
+});
 
 const getHighlights = (slug: string): string[] => {
   const list = tm(`latestProjectSection.projectDetails.${slug}.highlights`) as unknown;
@@ -516,6 +561,7 @@ const getHighlights = (slug: string): string[] => {
 };
 
 const openCaseStudy = (project: Project) => {
+  activeShotIndex.value = 0;
   activeCaseStudy.value = project;
 };
 
@@ -523,8 +569,9 @@ const closeCaseStudy = () => {
   activeCaseStudy.value = null;
 };
 
-const openPreview = (project: Project) => {
+const openPreview = (project: Project, image?: string) => {
   previewProject.value = project;
+  previewImage.value = image ?? project.image;
   zoomLevel.value = 1;
   translateX.value = 0;
   translateY.value = 0;
@@ -532,6 +579,7 @@ const openPreview = (project: Project) => {
 
 const closePreview = () => {
   previewProject.value = null;
+  previewImage.value = '';
   zoomLevel.value = 1;
   translateX.value = 0;
   translateY.value = 0;

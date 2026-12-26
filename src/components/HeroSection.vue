@@ -18,8 +18,13 @@
                                 </span>
                                 {{ t("status") }}
                             </span>
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-surface/80 text-foreground border border-surface-border backdrop-blur-sm">
+                                <transition name="role-fade" mode="out-in">
+                                    <span :key="currentRole">{{ currentRole }}</span>
+                                </transition>
+                            </span>
                             <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-surface/80 text-foreground-muted border border-surface-border backdrop-blur-sm">
-                                {{ t("roleBadge") }}
+                                {{ t("since") }}
                             </span>
                         </div>
                         <h1 class="pt-2 text-foreground font-bold text-4xl md:text-5xl lg:text-6xl">
@@ -95,28 +100,12 @@
                             :title="social.label"
                             class="h-9 w-9 rounded-full glass-card flex items-center justify-center text-foreground-muted hover:text-primary hover:border-primary/50 hover:-translate-y-0.5 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                         >
-                            <svg v-if="social.icon === 'github'" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4" aria-hidden="true">
-                                <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.5.5.09.68-.22.68-.48 0-.24-.01-.87-.01-1.7-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0 1 12 6.8c.85 0 1.7.11 2.5.33 1.9-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85 0 1.34-.01 2.42-.01 2.75 0 .27.18.58.69.48A10.01 10.01 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
-                            </svg>
-                            <svg v-else-if="social.icon === 'linkedin'" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4" aria-hidden="true">
-                                <path d="M4.98 3.5C4.98 4.88 3.9 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5ZM.24 8.25h4.48V23H.24V8.25ZM8.13 8.25h4.29v2.01h.06c.6-1.1 2.06-2.26 4.24-2.26 4.53 0 5.37 2.87 5.37 6.61V23h-4.48v-6.7c0-1.6-.03-3.66-2.28-3.66-2.28 0-2.63 1.72-2.63 3.55V23H8.13V8.25Z" />
-                            </svg>
-                            <svg v-else-if="social.icon === 'email'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4" aria-hidden="true">
-                                <rect x="3" y="5" width="18" height="14" rx="2" />
-                                <path d="m3 7 9 6 9-6" />
-                            </svg>
-                            <svg v-else-if="social.icon === 'google-developers'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4" aria-hidden="true">
-                                <rect x="3" y="4" width="18" height="16" rx="2" />
-                                <path d="m7 9 3 3-3 3M13 15h4" />
-                            </svg>
-                            <svg v-else viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4" aria-hidden="true">
-                                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.28-1.38a9.9 9.9 0 0 0 4.76 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm5.8 14.19c-.24.68-1.39 1.32-1.92 1.4-.49.08-1.11.11-1.79-.11a15.8 15.8 0 0 1-1.63-.6c-2.87-1.24-4.74-4.12-4.88-4.31-.14-.19-1.17-1.55-1.17-2.96 0-1.4.74-2.09.99-2.38.26-.28.56-.35.75-.35h.54c.17 0 .4-.02.62.48.24.53.81 1.93.88 2.07.07.14.12.31.02.5-.09.19-.14.31-.28.48-.14.17-.29.37-.42.5-.14.14-.28.29-.12.57.16.28.72 1.2 1.55 1.94 1.06.95 1.96 1.24 2.24 1.38.28.14.44.12.6-.07.17-.19.7-.82.89-1.1.19-.28.38-.23.63-.14.26.09 1.65.78 1.94.93.28.14.47.21.54.33.07.12.07.71-.17 1.39Z" />
-                            </svg>
+                            <SocialIcon :icon="social.id" class="w-4 h-4" />
                         </a>
                     </div>
                 </div>
                 <div class="lg:h-full md:flex hero-enter hero-enter-delay-3">
-                    <div class="flex w-full h-96 min-h-96 lg:min-h-[none] lg:w-full lg:h-full items-center relative">
+                    <div class="flex w-full h-80 min-h-80 sm:h-96 sm:min-h-96 lg:min-h-[none] lg:w-full lg:h-full items-center relative">
                         <div
                             class="absolute z-0 top-1/2 -translate-y-1/2 w-5/6 right-0 h-[calc(80%+20px)] bg-linear-to-tr opacity-30 from-accent-800 via-secondary/50 to-primary blur-3xl animate-pulse-soft pointer-events-none">
                         </div>
@@ -124,9 +113,39 @@
                             class="absolute h-full z-10 p-1.5 -translate-y-1/2 top-1/2 lg:right-3 md:right-40 sm:right-16 rounded-full bg-linear-to-tr from-primary via-secondary to-accent shadow-xl shadow-primary/30 aspect-square">
                             <img src="/assets/images/top_picture.jpg" alt="Farhan Abdul Ghani" width="500" height="500"
                                 fetchpriority="high" decoding="async" class="w-full h-full rounded-full object-cover ring-4 ring-background">
+                            <svg viewBox="0 0 100 100" aria-hidden="true"
+                                class="absolute -inset-5 sm:-inset-6 w-[calc(100%+2.5rem)] sm:w-[calc(100%+3rem)] h-[calc(100%+2.5rem)] sm:h-[calc(100%+3rem)] pointer-events-none motion-safe:animate-spin-slow">
+                                <defs>
+                                    <path id="hero-badge-ring" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" fill="none" />
+                                </defs>
+                                <text class="fill-foreground-muted" style="font-size:7px; letter-spacing:1.5px;">
+                                    <textPath href="#hero-badge-ring">{{ t("ringText") }}</textPath>
+                                </text>
+                            </svg>
                         </div>
                     </div>
                 </div>
+            </div>
+        </div>
+        <!-- Worked-with logo strip -->
+        <div class="w-full max-w-5xl lg:max-w-7xl mx-auto px-5 sm:px-8 md:px-12 lg:px-8 mt-12 sm:mt-16 pb-14" data-aos="fade-up">
+            <p class="text-center text-xs font-semibold uppercase tracking-[0.22em] text-foreground-muted mb-5">
+                {{ t("workedWith") }}
+            </p>
+            <div
+                class="relative overflow-hidden py-1 mask-[linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+                <ul class="marquee-track flex w-max items-center gap-12 sm:gap-16 animate-marquee hover:[animation-play-state:paused]">
+                    <li v-for="company in companyLogos" :key="company.name"
+                        class="shrink-0 flex items-center">
+                        <img :src="company.src" :alt="company.name" loading="lazy"
+                            class="h-8 w-auto opacity-50 grayscale hover:opacity-90 hover:grayscale-0 transition duration-300 dark:opacity-40">
+                    </li>
+                    <li v-for="company in companyLogos" :key="`${company.name}-dup`" aria-hidden="true"
+                        class="shrink-0 flex items-center">
+                        <img :src="company.src" alt="" loading="lazy" aria-hidden="true"
+                            class="h-8 w-auto opacity-50 grayscale hover:opacity-90 hover:grayscale-0 transition duration-300 dark:opacity-40">
+                    </li>
+                </ul>
             </div>
         </div>
     </section>
@@ -140,7 +159,7 @@
             <transition enter-active-class="transition ease-out duration-200" enter-from-class="opacity-0 scale-95"
                 enter-to-class="opacity-100 scale-100" leave-active-class="transition ease-in duration-150"
                 leave-from-class="opacity-100 scale-100" leave-to-class="opacity-0 scale-95">
-                <div v-if="showModal"
+                <div v-if="showModal" ref="modalPanelRef"
                     class="relative bg-surface/95 backdrop-blur-xl border border-surface-border rounded-xl shadow-2xl shadow-primary/15 p-6 w-11/12 max-w-sm sm:max-w-md md:max-w-lg lg:max-w-xl overflow-y-auto">
                     <button @click="closeModal"
                         class="absolute top-4 right-4 text-foreground-muted hover:text-foreground transition text-2xl leading-none cursor-pointer">
@@ -175,7 +194,7 @@
             <transition enter-active-class="transition ease-out duration-200" enter-from-class="opacity-0 scale-95"
                 enter-to-class="opacity-100 scale-100" leave-active-class="transition ease-in duration-150"
                 leave-from-class="opacity-100 scale-100" leave-to-class="opacity-0 scale-95">
-                <div v-if="showResumePreview"
+                <div v-if="showResumePreview" ref="resumePanelRef"
                     class="relative bg-surface/95 backdrop-blur-xl border border-surface-border rounded-xl shadow-2xl shadow-primary/15 p-4 sm:p-6 w-11/12 max-w-3xl">
                     <button @click="closeResumePreview"
                         class="absolute top-3 right-3 text-foreground-muted hover:text-foreground transition text-2xl leading-none z-10 cursor-pointer">
@@ -210,11 +229,14 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useSectionT } from '@/composables/useSectionT';
+import { useFocusTrap } from '@/composables/useFocusTrap';
+import { heroSocials } from '@/data/socials';
+import SocialIcon from './SocialIcon.vue';
 
 type FileFormat = 'pdf' | 'svg' | 'pptx' | 'jpg' | 'png';
 type LangCode = 'en' | 'id';
 
-const { locale } = useI18n();
+const { locale, tm, rt } = useI18n();
 const t = useSectionT('heroSection');
 
 const resume = ref<string>('Resume_Farhan_Abdul_Ghani.pdf');
@@ -226,13 +248,28 @@ const fileFormats = ref<FileFormat[]>(['pdf', 'svg', 'pptx', 'jpg', 'png']);
 
 const resumePath = computed<string>(() => `/hansfolio/assets/${resume.value}`);
 
-const heroSocials = [
-    { label: 'GitHub', icon: 'github', url: 'https://github.com/farhanabdulghn' },
-    { label: 'LinkedIn', icon: 'linkedin', url: 'https://www.linkedin.com/in/farhanabdulghn/' },
-    { label: 'Google Dev', icon: 'google-developers', url: 'https://g.dev/farhanabdulghn' },
-    { label: 'WhatsApp', icon: 'whatsapp', url: 'https://wa.me/+6285117115655' },
-    { label: 'Email', icon: 'email', url: 'https://mail.google.com/mail/?view=cm&fs=1&to=abgfarhan18@gmail.com' },
+const roles = computed<string[]>(() => {
+    const list = tm('heroSection.roles') as unknown;
+    if (!Array.isArray(list)) return ['Flutter Developer'];
+    return list.map((item) => rt(item));
+});
+
+const roleIndex = ref(0);
+const currentRole = computed(() => roles.value[roleIndex.value % roles.value.length] ?? '');
+let roleTimer: ReturnType<typeof setInterval> | null = null;
+
+const companyLogos = [
+    { name: 'Aestech', src: '/hansfolio/assets/icons/companies/aestech.webp' },
+    { name: 'Bigio', src: '/hansfolio/assets/icons/companies/bigio.webp' },
+    { name: 'Kabayan', src: '/hansfolio/assets/icons/companies/kabayan.webp' },
+    { name: 'Konsulin', src: '/hansfolio/assets/icons/companies/konsulin.webp' },
+    { name: 'MCN', src: '/hansfolio/assets/icons/companies/mcn.webp' },
 ];
+
+const modalPanelRef = ref<HTMLElement | null>(null);
+const resumePanelRef = ref<HTMLElement | null>(null);
+useFocusTrap(modalPanelRef, computed(() => showModal.value));
+useFocusTrap(resumePanelRef, computed(() => showResumePreview.value));
 
 const scrollToContact = (): void => {
     const el = document.getElementById('contact');
@@ -257,10 +294,16 @@ watch(
 
 onMounted(() => {
     window.addEventListener('keydown', onKeydown);
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        roleTimer = setInterval(() => {
+            roleIndex.value = (roleIndex.value + 1) % roles.value.length;
+        }, 2800);
+    }
 });
 
 onBeforeUnmount(() => {
     window.removeEventListener('keydown', onKeydown);
+    if (roleTimer) clearInterval(roleTimer);
     document.body.style.overflow = '';
 });
 
