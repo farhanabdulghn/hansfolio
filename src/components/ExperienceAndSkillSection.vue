@@ -9,9 +9,9 @@
         <div class="md:grid md:grid-cols-2 gap-8 items-center py-8 px-4 xl:gap-16 xl:px-16">
             <div class="mt-4 md:mt-0 text-left flex flex-col z-10 h-full w-[80%]">
                 <h2 class="text-4xl font-bold text-white text-left mb-4">
-                    {{ t("experienceAndSkillSection.titleSkill[0]") }}
+                    {{ $t("experienceAndSkillSection.titleSkill[0]") }}
                     <span class="text-transparent bg-clip-text bg-linear-to-r from-primary to-secondary">{{
-                        t("experienceAndSkillSection.titleSkill[1]") }}</span>
+                        $t("experienceAndSkillSection.titleSkill[1]") }}</span>
                 </h2>
                 <div class="mt-8" v-for="skill in skills" :key="skill.name">
                     <div class="flex items-end justify-between" data-aos="fade-right">
@@ -27,7 +27,7 @@
             </div>
             <div data-aos="flip-left">
                 <h2 class="text-4xl font-bold text-white text-left mb-8 md:text-center md:mt-0 mt-8">
-                    {{ t("experienceAndSkillSection.titleExperience") }}
+                    {{ $t("experienceAndSkillSection.titleExperience") }}
                 </h2>
                 <div class="space-y-8 py-8" data-aos="fade-left">
                     <a v-for="(experience, index) in experiences" :key="experience.company" :href="experience.url"
@@ -47,7 +47,7 @@
                             </h3>
                             <p class="text-white">{{ experience.company }}</p>
                             <p class="text-white">
-                                {{ t(`experienceAndSkillSection.periods.${experience.logoSlug}`) }}
+                                {{ $t(`experienceAndSkillSection.periods.${experience.logoSlug}`) }}
                             </p>
                         </div>
                     </a>
@@ -59,7 +59,6 @@
 
 <script setup lang="ts">
 import { ref } from "vue";
-import { useI18n } from "vue-i18n";
 
 interface Experience {
     role: string;
@@ -75,8 +74,6 @@ interface BuildExperienceParams {
     logoSlug: string;
     linkedinSlug: string;
 }
-
-const { t } = useI18n();
 
 const skills = ref([
     { name: "Dart", width: "98%" },

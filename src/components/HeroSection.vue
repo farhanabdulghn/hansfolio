@@ -10,14 +10,14 @@
                 <div class="lg:py-6">
                     <div class="text-center lg:text-left">
                         <h1 class="pt-4 text-white font-bold text-4xl md:text-5xl lg:text-6xl">
-                            {{ t("heroSection.hi") }} <span
+                            {{ $t("heroSection.hi") }} <span
                                 class="text-transparent bg-clip-text bg-linear-to-r from-primary to-pink-500">
                                 Farhan
                             </span>🤙🏻
                         </h1>
                     </div>
                     <p class="text-green-300 pt-8 text-center lg:text-left mx-auto max-w-xl">
-                        {{ t("heroSection.desc") }}
+                        {{ $t("heroSection.desc") }}
                     </p>
                     <div class="flex items-center gap-3 pt-9 flex-col sm:flex-row sm:w-max sm:mx-auto lg:mx-0">
                         <button
@@ -94,8 +94,8 @@
                         &times;
                     </button>
 
-                    <h2 class="text-lg font-semibold mb-2 text-center text-white">{{ t("heroSection.modal.title") }}</h2>
-                    <p class="text-[#adb7be] text-sm mb-6 text-center">{{ t("heroSection.modal.subtitle") }}</p>
+                    <h2 class="text-lg font-semibold mb-2 text-center text-white">{{ $t("heroSection.modal.title") }}</h2>
+                    <p class="text-[#adb7be] text-sm mb-6 text-center">{{ $t("heroSection.modal.subtitle") }}</p>
 
                     <div class="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:justify-center">
                         <button v-for="(format, index) in fileFormats" :key="index"
@@ -106,7 +106,7 @@
                     </div>
                     <button @click="closeModal"
                         class="mt-6 px-4 py-2.5 rounded-full border border-[#adb7be] text-white text-sm transition hover:border-white w-full">
-                        {{ t("heroSection.modal.cancel") }}
+                        {{ $t("heroSection.modal.cancel") }}
                     </button>
                 </div>
             </transition>
@@ -127,9 +127,9 @@
                         &times;
                     </button>
                     <div class="flex items-center justify-center gap-3 mb-4">
-                        <h2 class="text-lg font-semibold text-white">{{ t("heroSection.resumePreview.title") }}</h2>
+                        <h2 class="text-lg font-semibold text-white">{{ $t("heroSection.resumePreview.title") }}</h2>
                         <a :href="resumeFliplinkUrl" target="_blank" rel="noopener noreferrer"
-                            :title="t('heroSection.resumePreview.openLinkTitle')"
+                            :title="$t('heroSection.resumePreview.openLinkTitle')"
                             class="flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-full border border-primary text-primary hover:bg-primary hover:text-white transition">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
                                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
@@ -138,11 +138,11 @@
                                 <path d="M15 3h6v6" />
                                 <path d="M10 14 21 3" />
                             </svg>
-                            {{ t("heroSection.resumePreview.openLink") }}
+                            {{ $t("heroSection.resumePreview.openLink") }}
                         </a>
                     </div>
                     <div class="w-full rounded-lg overflow-hidden border border-[#1f1641]">
-                        <iframe :src="resumeFliplinkUrl" :title="t('heroSection.resumePreview.title')" width="100%"
+                        <iframe :src="resumeFliplinkUrl" :title="$t('heroSection.resumePreview.title')" width="100%"
                             height="600" allowfullscreen class="block border-0"></iframe>
                     </div>
                 </div>
@@ -160,7 +160,7 @@ import { useI18n } from 'vue-i18n';
 type FileFormat = 'pdf' | 'svg' | 'pptx' | 'jpg' | 'png';
 type LangCode = 'en' | 'id';
 
-const { locale, t } = useI18n();
+const { locale } = useI18n();
 
 Aos.init();
 

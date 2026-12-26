@@ -23,7 +23,7 @@
                     <a :href="menu.href" class="block transition ease-linear text-2xl md:text-lg"
                         :class="activeSection === menu.href ? 'text-primary font-semibold' : 'text-white hover:text-primary'"
                         @click="scrollToSection(menu.href)">
-                        {{ t(`navBar.${menu.name}`) }}
+                        {{ $t(`navBar.${menu.name}`) }}
                     </a>
                 </li>
                 <li class="relative" v-click-outside="closeLangMenu">
@@ -87,7 +87,7 @@ interface ClickOutsideElement extends HTMLElement {
     __clickOutsideHandler__?: (event: MouseEvent) => void;
 }
 
-const { locale, t } = useI18n();
+const { locale } = useI18n();
 
 const menus = ref<MenuItem[]>([
     { name: 'service', href: '#services' },
