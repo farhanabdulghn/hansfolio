@@ -54,7 +54,7 @@ const certificates = ref([
     {
         id: "f886ce0f-69f8-48ad-ae2f-de3e2498aaea",
         issuer: "Aestech",
-        logo: `${logoBase}/companies/aestech.jpg`,
+        logo: `${logoBase}/companies/aestech.webp`,
         credentialUrl:
             "https://cert.aestech.co.id/f886ce0f-69f8-48ad-ae2f-de3e2498aaea?sig=CsuIZTFUpbR2-QtYorISscv5fL0XpgPRB1MS51sO55c",
         slug: "engineeringAward",

@@ -4,7 +4,7 @@
             <div class="h-24 w-2/3 bg-linear-to-br from-[#570cac] blur-2xl invisible opacity-40"></div>
             <div class="h-20 w-3/5 bg-linear-to-e from-[#670ccf] opacity-40 blur-2xl"></div>
         </div>
-        <div class="w-full px-5 sm:px-8 md:px-12 lg:px-8 max-w-screen-lg lg:max-w-screen-xl mx-auto relative">
+        <div class="w-full px-5 sm:px-8 md:px-12 lg:px-8 max-w-5xl lg:max-w-7xl mx-auto relative">
             <div
                 class="grid lg:grid-cols-2 gap-10 xl:gap-14 relative pt-24 lg:max-w-none max-w-2xl md:max-w-3xl mx-auto">
                 <div class="lg:py-6">
@@ -65,8 +65,7 @@
                     </div>
                 </div>
                 <div class="lg:h-full md:flex">
-                    <div
-                        class="flex w-full h-96 min-h-[24rem] lg:min-h-[none] lg:w-full lg:h-full items-center relative">
+                    <div class="flex w-full h-96 min-h-96 lg:min-h-[none] lg:w-full lg:h-full items-center relative">
                         <div
                             class="absolute z-0 top-1/2 -translate-y-1/2 w-5/6 right-0 h-[calc(80%+20px)] bg-linear-to-tr opacity-25 from-[#570cac] to-primary blur-2xl">
                         </div>
@@ -117,8 +116,7 @@
     <transition enter-active-class="transition ease-out duration-200" enter-from-class="opacity-0"
         enter-to-class="opacity-100" leave-active-class="transition ease-in duration-150" leave-from-class="opacity-100"
         leave-to-class="opacity-0">
-        <div v-if="showResumePreview"
-            class="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
+        <div v-if="showResumePreview" class="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
             <transition enter-active-class="transition ease-out duration-200" enter-from-class="opacity-0 scale-95"
                 enter-to-class="opacity-100 scale-100" leave-active-class="transition ease-in duration-150"
                 leave-from-class="opacity-100 scale-100" leave-to-class="opacity-0 scale-95">
@@ -184,7 +182,6 @@ const downloadPortfolio = (): void => {
 const downloadPortfolioFile = (format: FileFormat): void => {
     const lang: LangCode = locale.value === 'id' ? 'id' : 'en';
 
-    console.info(lang);
     let fileName: string;
 
     if (format === 'pptx' || format === 'pdf') {
