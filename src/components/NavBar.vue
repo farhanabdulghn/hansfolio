@@ -23,7 +23,7 @@
                     <a :href="menu.href" class="block transition ease-linear text-2xl md:text-lg"
                         :class="activeSection === menu.href ? 'text-primary font-semibold' : 'text-white hover:text-primary'"
                         @click="scrollToSection(menu.href)">
-                        {{ langs(`${menu.name}`) }}
+                        {{ t(`navBar.${menu.name}`) }}
                     </a>
                 </li>
                 <li class="relative" v-click-outside="closeLangMenu">
@@ -68,7 +68,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue';
+import { ref, computed, watch, onMounted, onUnmounted, nextTick } from 'vue';
 import { useI18n } from 'vue-i18n';
 import type { ObjectDirective } from 'vue';
 
@@ -87,7 +87,7 @@ interface ClickOutsideElement extends HTMLElement {
     __clickOutsideHandler__?: (event: MouseEvent) => void;
 }
 
-const langs = (key: string) => useI18n().t(`navBar.${key}`);
+const { locale, t } = useI18n();
 
 const menus = ref<MenuItem[]>([
     { name: 'service', href: '#services' },
@@ -105,8 +105,6 @@ const scrollToSection = (href: string) => {
         section.scrollIntoView({ behavior: 'smooth' });
     }
 };
-
-const { locale } = useI18n();
 
 const languages = ref<Language[]>([
     { code: 'en', name: 'English', flag: '🇬🇧' },
@@ -130,6 +128,14 @@ const selectLocale = (code: string) => {
     currentLocale.value = code;
     isLangOpen.value = false;
 };
+
+watch(
+    locale,
+    (newLocale) => {
+        document.documentElement.lang = newLocale;
+    },
+    { immediate: true }
+);
 
 const closeLangMenu = () => {
     isLangOpen.value = false;

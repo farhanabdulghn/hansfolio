@@ -1,10 +1,10 @@
 <template>
     <section class="text-white mt-20 overflow-hidden" id="contact">
-        <h2 class="text-4xl font-bold text-white text-left mb-4 px-4 xl:pl-16">{{ langs("title") }}</h2>
+        <h2 class="text-4xl font-bold text-white text-left mb-4 px-4 xl:pl-16">{{ t("contactSection.title") }}</h2>
         <div class="grid md:grid-cols-2 gap-4 relative px-4 xl:px-16 mt-8 items-center" data-aos="zoom-in-up">
             <div>
                 <p class="text-[#adb7be]">
-                    {{ langs("desc") }}
+                    {{ t("contactSection.desc") }}
                 </p>
                 <div v-for="contact in contacts" :key="contact.id" class="col-lg-4 col-mb-4 mb-lg-0 mt-5 mr-8">
                     <a :href="contact.onclick()" target="_blank" rel="noopener noreferrer"
@@ -117,7 +117,7 @@ interface ContactForm {
     message: string;
 }
 
-const langs = (key: string) => useI18n().t(`contactSection.${key}`);
+const { t } = useI18n();
 
 const myEmail = 'abgfarhan18@gmail.com';
 const gmailComposeBase = 'https://mail.google.com/mail/?view=cm&fs=1';

@@ -1,7 +1,7 @@
 <template>
     <section class="text-white mt-20" id="certificates">
         <div class="px-4 xl:pl-16">
-            <h2 class="text-4xl font-bold text-white mb-4">{{ langs("title") }}</h2>
+            <h2 class="text-4xl font-bold text-white mb-4">{{ t("certificateSection.title") }}</h2>
         </div>
         <ul
             class="px-4 xl:px-16 sm:py-16 grid grid-cols-1 gap-6 pt-10 sm:grid-cols-2 lg:grid-cols-3 md:gap-10 md:pt-12">
@@ -21,20 +21,20 @@
                 </div>
                 <div class="pl-4 flex-1 min-w-0">
                     <h3 class="text-lg font-semibold text-white leading-snug">
-                        {{ langs(`certificates.${certificate.slug}.title`) }}
+                        {{ t(`certificateSection.certificates.${certificate.slug}.title`) }}
                     </h3>
                     <p class="text-[#ADB7BE] text-sm">{{ certificate.issuer }}</p>
                     <p class="text-[#ADB7BE] text-xs mt-1">
-                        {{ langs("issued") }}
-                        {{ langs(`certificates.${certificate.slug}.issueDate`) }}
+                        {{ t("certificateSection.issued") }}
+                        {{ t(`certificateSection.certificates.${certificate.slug}.issueDate`) }}
                     </p>
                     <p v-if="certificate.id" class="text-[#ADB7BE] text-xs break-all">
-                        {{ langs("credentialId") }} {{ certificate.id }}
+                        {{ t("certificateSection.credentialId") }} {{ certificate.id }}
                     </p>
                     <a v-if="certificate.credentialUrl" :href="certificate.credentialUrl" target="_blank"
                         rel="noopener noreferrer"
                         class="inline-block mt-3 text-xs font-semibold px-4 py-1.5 rounded-full border border-primary text-primary hover:bg-primary hover:text-white transition">
-                        {{ langs("showCredential") }}
+                        {{ t("certificateSection.showCredential") }}
                     </a>
                 </div>
             </li>
@@ -46,7 +46,7 @@
 import { reactive, ref } from "vue";
 import { useI18n } from "vue-i18n";
 
-const langs = (key: string) => useI18n().t(`certificateSection.${key}`);
+const { t } = useI18n();
 
 const logoBase = "/hansfolio/assets/icons";
 
