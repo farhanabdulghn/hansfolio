@@ -1,8 +1,8 @@
 <template>
     <section class="text-white mt-20" id="currently-learning">
         <div class="px-4 xl:pl-16">
-            <h2 class="text-4xl font-bold text-white mb-2">{{ $t("techStackSection.title") }}</h2>
-            <p class="text-[#adb7be] mb-8 max-w-2xl">{{ $t("techStackSection.subtitle") }}</p>
+            <h2 class="text-4xl font-bold text-white mb-2">{{ t("title") }}</h2>
+            <p class="text-[#adb7be] mb-8 max-w-2xl">{{ t("subtitle") }}</p>
         </div>
         <ul class="px-4 xl:px-16 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
             <li v-for="(tech, index) in techs" :key="tech.slug" data-aos="fade-up" :data-aos-delay="index * 80"
@@ -16,6 +16,9 @@
 
 <script setup lang="ts">
 import { ref } from "vue";
+import { useSectionT } from "@/composables/useSectionT";
+
+const t = useSectionT("techStackSection");
 
 interface Tech {
     slug: string;

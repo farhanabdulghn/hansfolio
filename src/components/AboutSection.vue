@@ -5,7 +5,7 @@
         </div>
         <div class="md:grid md:grid-cols-2 gap-8 items-center py-8 px-4 xl:gap-16 sm:py-16 xl:px-16 z-1">
             <div data-aos="flip-right">
-                <h2 class="text-4xl font-bold text-white text-left mb-8">{{ $t("aboutSection.titleEdu") }}</h2>
+                <h2 class="text-4xl font-bold text-white text-left mb-8">{{ t("titleEdu") }}</h2>
                 <div class="space-y-8 py-8">
                     <div v-for="(education, index) in educations" :key="education.school"
                         class="flex items-center md:w-[80%] w-full p-5 rounded-xl bg-[#111a3e] shadow-lg border border-[#1f1641]">
@@ -21,20 +21,20 @@
                                 class="text-2xl font-semibold uppercase text-transparent bg-clip-text bg-linear-to-r from-primary to-secondary lg:text-xl">
                                 {{ education.school }}
                             </h3>
-                            <p class="text-white">{{ $t(`aboutSection.educations[${index}].title`) }}</p>
-                            <p class="text-white">{{ $t(`aboutSection.educations[${index}].years`) }}</p>
+                            <p class="text-white">{{ t(`educations[${index}].title`) }}</p>
+                            <p class="text-white">{{ t(`educations[${index}].years`) }}</p>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="mt-4 md:mt-0 text-left flex flex-col z-10 h-full" data-aos="flip-right">
-                <h2 class="text-4xl font-bold text-white md:text-center text-left mb-4">{{ $t("aboutSection.titleAbout[0]") }}
+                <h2 class="text-4xl font-bold text-white md:text-center text-left mb-4">{{ t("titleAbout[0]") }}
                     <span class="text-transparent bg-clip-text bg-linear-to-r from-primary to-secondary">{{
-                        $t("aboutSection.titleAbout[1]") }}</span>
-                    {{ $t("aboutSection.titleAbout[2]") }}
+                        t("titleAbout[1]") }}</span>
+                    {{ t("titleAbout[2]") }}
                 </h2>
                 <p class="text-base lg:text-lg mt-8 py-8">
-                    {{ $t('aboutSection.desc') }}
+                    {{ t('desc') }}
                 </p>
                 <div class="flex justify-center items-center pt-8">
                     <div ref="statsRef" class="grid grid-cols-3 gap-4 max-w-lg">
@@ -54,6 +54,9 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted } from 'vue';
+import { useSectionT } from '@/composables/useSectionT';
+
+const t = useSectionT('aboutSection');
 
 interface Education { school: string; }
 interface Stat { target: number; label: string; }

@@ -51,7 +51,7 @@
             <h3 class="text-lg font-semibold lg:text-xl">
               {{ project.title }}
             </h3>
-            <p class="text-[#ADB7BE]">{{ $t(`latestProjectSection.projectDescriptions.${project.slug}`) }}</p>
+            <p class="text-[#ADB7BE]">{{ t(`projectDescriptions.${project.slug}`) }}</p>
             <div class="flex flex-wrap p-2.5">
               <div v-for="technology in project.technologies" :key="technology"
                 class="text-center ml-1 mt-1 rounded-3xl bg-[#111827]" style="
@@ -116,6 +116,9 @@
 
 <script setup lang="ts">
 import { computed, ref } from "vue";
+import { useSectionT } from "@/composables/useSectionT";
+
+const t = useSectionT("latestProjectSection");
 
 interface Project {
   category: 'Mobile App' | 'Web Development';

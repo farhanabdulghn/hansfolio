@@ -1,7 +1,7 @@
 <template>
     <section class="text-white mt-20" id="services">
         <div class="px-4 xl:pl-16">
-            <h2 class="text-4xl font-bold text-white mb-4">{{ $t("serviceSection.title") }}</h2>
+            <h2 class="text-4xl font-bold text-white mb-4">{{ t("title") }}</h2>
         </div>
         <div
             class="py-8 xl:px-16 sm:py-16 grid grid-cols-1 gap-16 pt-10 sm:grid-cols-2 md:gap-10 md:pt-12 lg:grid-cols-2">
@@ -24,7 +24,7 @@
                         {{ service.name }}
                     </h3>
                     <p class="text-gray pt-4 text-sm group-hover:text-white md:text-base">
-                        <span v-html="$t(`serviceSection.services.${service.slug}.description`)
+                        <span v-html="t(`services.${service.slug}.description`)
                             .replace(
                                 'Flutter',
                                 '<span class=\'text-blue-500\'>Flutter</span>',
@@ -43,6 +43,9 @@
 
 <script setup lang="ts">
 import { ref } from "vue";
+import { useSectionT } from "@/composables/useSectionT";
+
+const t = useSectionT("serviceSection");
 
 interface Service {
     icon: "mobile" | "web";
