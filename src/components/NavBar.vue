@@ -1,12 +1,13 @@
 <template>
     <header
         class="sticky top-0 z-40 flex justify-between items-center p-4 sm:p-6 backdrop-blur-xl bg-background/70 border-b border-surface-border transition-colors duration-300">
-        <div class="absolute top-0 left-0 h-[3px] w-full bg-surface-border pointer-events-none" aria-hidden="true">
+        <div class="absolute top-0 left-0 h-0.75 w-full bg-surface-border pointer-events-none" aria-hidden="true">
             <div class="h-full bg-linear-to-r from-primary via-secondary to-accent transition-[width] duration-150 ease-out"
                 :style="{ width: `${scrollProgress}%` }"></div>
         </div>
         <div class="relative z-50">
-            <img src="/assets/icons/logo.png" alt="Farhan Abdul Ghani" width="512" height="512" class="h-14 sm:h-20 w-auto">
+            <img src="/assets/icons/logo.png" alt="Farhan Abdul Ghani" width="512" height="512"
+                class="h-14 sm:h-20 w-auto">
         </div>
         <nav id="primary-navigation" :class="['fixed inset-0 z-30 flex flex-col items-center justify-center bg-background/95 backdrop-blur-xl md:relative md:inset-auto md:bg-transparent md:backdrop-blur-none md:flex md:flex-row',
             isMenuOpen ? 'block' : 'hidden'
@@ -23,8 +24,7 @@
         </nav>
         <!-- Global controls (always visible on mobile & desktop) + Hamburger -->
         <div class="relative z-50 flex items-center gap-2 sm:gap-3">
-            <button type="button" @click="openCommandPalette"
-                :aria-label="globalT('commandPalette.openButton')"
+            <button type="button" @click="openCommandPalette" :aria-label="globalT('commandPalette.openButton')"
                 :title="`${globalT('commandPalette.openButton')} (⌘K)`"
                 class="flex items-center justify-center gap-1.5 h-9 w-9 lg:w-auto lg:px-3 rounded-full bg-surface/80 backdrop-blur border border-surface-border text-foreground-muted text-xs transition hover:border-primary hover:text-primary hover:shadow-primary/25 hover:shadow-lg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                 <PhMagnifyingGlass class="w-4 h-4 shrink-0" weight="bold" aria-hidden="true" />
@@ -34,44 +34,32 @@
                 :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
                 :title="isDark ? 'Light mode' : 'Dark mode'"
                 class="flex items-center justify-center w-9 h-9 rounded-full bg-surface/80 backdrop-blur border border-surface-border text-foreground transition hover:border-primary hover:text-primary hover:shadow-primary/25 hover:shadow-lg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                <PhSun v-if="isDark" class="w-4 h-4 transition-transform duration-300 rotate-0" weight="bold" aria-hidden="true" />
-                <PhMoon v-else class="w-4 h-4 transition-transform duration-300 rotate-0" weight="bold" aria-hidden="true" />
+                <PhSun v-if="isDark" class="w-4 h-4 transition-transform duration-300 rotate-0" weight="bold"
+                    aria-hidden="true" />
+                <PhMoon v-else class="w-4 h-4 transition-transform duration-300 rotate-0" weight="bold"
+                    aria-hidden="true" />
             </button>
             <div class="relative" v-click-outside="closeLangMenu">
-                <button ref="langTriggerRef" type="button"
-                    @click="toggleLangMenu"
-                    @keydown="onLangTriggerKeydown"
-                    :aria-expanded="isLangOpen"
-                    aria-haspopup="listbox"
-                    aria-controls="language-menu"
+                <button ref="langTriggerRef" type="button" @click="toggleLangMenu" @keydown="onLangTriggerKeydown"
+                    :aria-expanded="isLangOpen" aria-haspopup="listbox" aria-controls="language-menu"
                     class="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-full bg-surface/80 backdrop-blur border border-surface-border text-foreground text-xs transition hover:border-primary hover:shadow-primary/30 hover:shadow-lg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                     <span class="text-base leading-none">{{ currentLanguage.flag }}</span>
                     <span class="uppercase tracking-wide">{{ currentLanguage.code }}</span>
-                    <PhCaretDown
-                        class="w-3.5 h-3.5 text-foreground-muted transition-transform duration-200"
-                        :class="{ 'rotate-180': isLangOpen }"
-                        weight="bold"
-                        aria-hidden="true"
-                    />
+                    <PhCaretDown class="w-3.5 h-3.5 text-foreground-muted transition-transform duration-200"
+                        :class="{ 'rotate-180': isLangOpen }" weight="bold" aria-hidden="true" />
                 </button>
                 <transition enter-active-class="transition ease-out duration-150"
                     enter-from-class="opacity-0 -translate-y-1" enter-to-class="opacity-100 translate-y-0"
-                    leave-active-class="transition ease-in duration-100"
-                    leave-from-class="opacity-100 translate-y-0" leave-to-class="opacity-0 -translate-y-1">
+                    leave-active-class="transition ease-in duration-100" leave-from-class="opacity-100 translate-y-0"
+                    leave-to-class="opacity-0 -translate-y-1">
                     <ul v-if="isLangOpen" id="language-menu" role="listbox"
-                        :aria-activedescendant="`lang-option-${languages[focusedLangIndex]?.code}`"
-                        tabindex="-1"
+                        :aria-activedescendant="`lang-option-${languages[focusedLangIndex]?.code}`" tabindex="-1"
                         @keydown="onLangListKeydown"
                         class="absolute right-0 mt-2 min-w-44 rounded-xl bg-surface/95 backdrop-blur-xl border border-surface-border shadow-lg shadow-primary/10 overflow-hidden z-50">
-                        <li v-for="(lang, index) in languages" :key="lang.code"
-                            :id="`lang-option-${lang.code}`"
-                            role="option"
-                            :aria-selected="currentLocale === lang.code">
-                            <button
-                                :ref="(el) => setLangOptionRef(el as HTMLButtonElement | null, index)"
-                                type="button"
-                                @click="selectLocale(lang.code)"
-                                @mouseenter="focusedLangIndex = index"
+                        <li v-for="(lang, index) in languages" :key="lang.code" :id="`lang-option-${lang.code}`"
+                            role="option" :aria-selected="currentLocale === lang.code">
+                            <button :ref="(el) => setLangOptionRef(el as HTMLButtonElement | null, index)" type="button"
+                                @click="selectLocale(lang.code)" @mouseenter="focusedLangIndex = index"
                                 class="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-left text-foreground transition hover:bg-surface-hover cursor-pointer focus-visible:outline-none focus-visible:bg-surface-hover"
                                 :class="{
                                     'bg-linear-to-r from-primary/20 to-secondary/20': currentLocale === lang.code,
@@ -79,7 +67,8 @@
                                 }">
                                 <span class="text-base leading-none">{{ lang.flag }}</span>
                                 <span>{{ lang.name }}</span>
-                                <PhCheck v-if="currentLocale === lang.code" class="w-4 h-4 ml-auto text-primary" weight="bold" aria-hidden="true" />
+                                <PhCheck v-if="currentLocale === lang.code" class="w-4 h-4 ml-auto text-primary"
+                                    weight="bold" aria-hidden="true" />
                             </button>
                         </li>
                     </ul>
@@ -88,10 +77,8 @@
             <div class="md:hidden">
                 <button type="button"
                     class="block text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg p-1 cursor-pointer"
-                    :aria-expanded="isMenuOpen"
-                    aria-controls="primary-navigation"
-                    :aria-label="isMenuOpen ? 'Close menu' : 'Open menu'"
-                    @click="isMenuOpen = !isMenuOpen">
+                    :aria-expanded="isMenuOpen" aria-controls="primary-navigation"
+                    :aria-label="isMenuOpen ? 'Close menu' : 'Open menu'" @click="isMenuOpen = !isMenuOpen">
                     <PhX v-if="isMenuOpen" class="w-7 h-7" weight="bold" aria-hidden="true" />
                     <PhList v-else class="w-7 h-7" weight="bold" aria-hidden="true" />
                 </button>
