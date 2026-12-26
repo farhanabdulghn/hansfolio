@@ -65,19 +65,19 @@
                     <div class="mb-6">
                         <label for="email" class="text-white block mb-2 text-sm font-medium">email</label>
                         <input type="email" id="email" v-model="form.email"
-                            class="bg-[#111827] placeholder:[#9CA2A9] text-gray-100 text-sm rounded-lg block w-full p-2.5"
+                            class="bg-[#111827] placeholder-[#9CA2A9] text-gray-100 text-sm rounded-lg block w-full p-2.5"
                             placeholder="email@gmail.com" name="email" required>
                     </div>
                     <div class="mb-6">
                         <label for="subject" class="text-white block mb-2 text-sm font-medium">Subject</label>
                         <input type="text" id="subject" v-model="form.subject"
-                            class="bg-[#111827] placeholder:[#9CA2A9] text-gray-100 text-sm rounded-lg block w-full p-2.5"
+                            class="bg-[#111827] placeholder-[#9CA2A9] text-gray-100 text-sm rounded-lg block w-full p-2.5"
                             placeholder="subject" name="subject">
                     </div>
                     <div class="mb-6">
                         <label for="message" class="text-white block mb-2 text-sm font-medium">Message</label>
                         <textarea id="message" v-model="form.message"
-                            class="bg-[#111827] placeholder:[#9CA2A9] text-gray-100 text-sm rounded-lg block w-full p-2.5"
+                            class="bg-[#111827] placeholder-[#9CA2A9] text-gray-100 text-sm rounded-lg block w-full p-2.5"
                             placeholder="Let's talk about..." name="message" required></textarea>
                     </div>
                     <button type="submit"
