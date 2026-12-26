@@ -248,5 +248,28 @@
     "backToTop": "Kembali ke atas",
     "loading": "Memuat",
     "skipToContent": "Langsung ke konten utama"
+  },
+  "commandPalette": {
+    "title": "Palet Perintah",
+    "openButton": "Lompat cepat",
+    "placeholder": "Lompat ke bagian, proyek, atau aksi...",
+    "close": "Tutup palet perintah",
+    "empty": "Tidak ada perintah yang cocok.",
+    "groups": {
+      "sections": "Bagian",
+      "projects": "Proyek",
+      "actions": "Aksi"
+    },
+    "actions": {
+      "darkMode": "Ganti ke mode gelap",
+      "lightMode": "Ganti ke mode terang",
+      "switchToId": "Ganti bahasa ke Bahasa Indonesia",
+      "switchToEn": "Ganti bahasa ke English"
+    },
+    "hints": {
+      "navigate": "Navigasi",
+      "select": "Pilih",
+      "close": "Tutup"
+    }
   }
 }

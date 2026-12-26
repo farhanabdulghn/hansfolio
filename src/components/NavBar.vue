@@ -23,6 +23,13 @@
         </nav>
         <!-- Global controls (always visible on mobile & desktop) + Hamburger -->
         <div class="relative z-50 flex items-center gap-2 sm:gap-3">
+            <button type="button" @click="openCommandPalette"
+                :aria-label="globalT('commandPalette.openButton')"
+                :title="`${globalT('commandPalette.openButton')} (⌘K)`"
+                class="flex items-center justify-center gap-1.5 h-9 w-9 lg:w-auto lg:px-3 rounded-full bg-surface/80 backdrop-blur border border-surface-border text-foreground-muted text-xs transition hover:border-primary hover:text-primary hover:shadow-primary/25 hover:shadow-lg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <PhMagnifyingGlass class="w-4 h-4 shrink-0" weight="bold" aria-hidden="true" />
+                <kbd class="hidden lg:inline font-sans text-[11px] font-medium opacity-80">⌘K</kbd>
+            </button>
             <button type="button" @click="toggleTheme"
                 :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
                 :title="isDark ? 'Light mode' : 'Dark mode'"
@@ -97,7 +104,7 @@
 import { ref, computed, watch, onMounted, onUnmounted, nextTick } from 'vue';
 import { useI18n } from 'vue-i18n';
 import type { ObjectDirective } from 'vue';
-import { PhCaretDown, PhCheck, PhList, PhMoon, PhSun, PhX } from '@phosphor-icons/vue';
+import { PhCaretDown, PhCheck, PhList, PhMagnifyingGlass, PhMoon, PhSun, PhX } from '@phosphor-icons/vue';
 import { useSectionT } from '@/composables/useSectionT';
 import { useTheme } from '@/composables/useTheme';
 
@@ -116,9 +123,13 @@ interface ClickOutsideElement extends HTMLElement {
     __clickOutsideHandler__?: (event: MouseEvent) => void;
 }
 
-const { locale } = useI18n();
+const { locale, t: globalT } = useI18n();
 const t = useSectionT('navBar');
 const { isDark, toggleTheme } = useTheme();
+
+const openCommandPalette = () => {
+    window.dispatchEvent(new CustomEvent('open-command-palette'));
+};
 
 const menus = ref<MenuItem[]>([
     { name: 'service', href: '#services' },

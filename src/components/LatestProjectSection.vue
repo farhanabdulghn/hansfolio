@@ -574,12 +574,24 @@ watch(
   },
 );
 
+const onOpenCaseStudyEvent = (e: Event) => {
+  const customEvent = e as CustomEvent<{ slug?: string }>;
+  const slug = customEvent.detail?.slug;
+  if (!slug) return;
+  const target = projects.value.find((p) => p.slug === slug);
+  if (target) {
+    openCaseStudy(target);
+  }
+};
+
 onMounted(() => {
   window.addEventListener('keydown', onKeydown);
+  window.addEventListener('open-project-case-study', onOpenCaseStudyEvent);
 });
 
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', onKeydown);
+  window.removeEventListener('open-project-case-study', onOpenCaseStudyEvent);
   document.body.style.overflow = '';
 });
 

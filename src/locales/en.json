@@ -248,5 +248,28 @@
     "backToTop": "Back to top",
     "loading": "Loading",
     "skipToContent": "Skip to main content"
+  },
+  "commandPalette": {
+    "title": "Command Palette",
+    "openButton": "Quick jump",
+    "placeholder": "Jump to section, project, or action...",
+    "close": "Close command palette",
+    "empty": "No matching commands found.",
+    "groups": {
+      "sections": "Sections",
+      "projects": "Projects",
+      "actions": "Actions"
+    },
+    "actions": {
+      "darkMode": "Switch to dark mode",
+      "lightMode": "Switch to light mode",
+      "switchToId": "Switch language to Bahasa Indonesia",
+      "switchToEn": "Switch language to English"
+    },
+    "hints": {
+      "navigate": "Navigate",
+      "select": "Select",
+      "close": "Close"
+    }
   }
 }

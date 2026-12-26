@@ -28,6 +28,7 @@
           </main>
           <FooterSection />
           <BackToTop />
+          <CommandPalette />
         </div>
       </template>
       <template #fallback>
@@ -50,6 +51,7 @@ import CertificateSection from "./components/CertificateSection.vue";
 import ContactSection from "./components/ContactSection.vue";
 import FooterSection from "./components/FooterSection.vue";
 import BackToTop from "./components/BackToTop.vue";
+import CommandPalette from "./components/CommandPalette.vue";
 import LoadingSpinner from "./components/LoadingSpinner.vue";
 import TechStackSection from "./components/TechStackSection.vue";
 
