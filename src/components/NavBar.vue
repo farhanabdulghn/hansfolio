@@ -1,7 +1,7 @@
 <template>
     <header
-        class="sticky top-0 z-40 flex justify-between items-center p-6 backdrop-blur-md bg-background/70 border-b border-white/10">
-        <div class="absolute top-0 left-0 h-[3px] w-full bg-white/5 pointer-events-none" aria-hidden="true">
+        class="sticky top-0 z-40 flex justify-between items-center p-6 backdrop-blur-xl bg-background/70 border-b border-surface-border transition-colors duration-300">
+        <div class="absolute top-0 left-0 h-[3px] w-full bg-surface-border pointer-events-none" aria-hidden="true">
             <div class="h-full bg-linear-to-r from-primary via-secondary to-accent transition-[width] duration-150 ease-out"
                 :style="{ width: `${scrollProgress}%` }"></div>
         </div>
@@ -9,35 +9,53 @@
             <img src="/assets/icons/logo.png" alt="Farhan Abdul Ghani" class="h-20 w-auto">
         </div>
         <div class="md:hidden z-30">
-            <button type="button" class="block focus:outline-hidden" @click="isMenuOpen = !isMenuOpen">
+            <button type="button" class="block focus:outline-hidden text-foreground" @click="isMenuOpen = !isMenuOpen">
                 <svg v-if="isMenuOpen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" class="w-9 h-9 text-white">
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" class="w-9 h-9">
                     <path d="M6 6l12 12M18 6L6 18" />
                 </svg>
                 <svg v-else xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2" stroke-linecap="round" class="w-9 h-9 text-white">
+                    stroke-width="2" stroke-linecap="round" class="w-9 h-9">
                     <path d="M4 6h16M4 12h16M4 18h16" />
                 </svg>
             </button>
         </div>
-        <nav :class="['fixed inset-0 z-30 flex flex-col items-center justify-center bg-background/80 backdrop-blur-lg md:relative md:bg-transparent md:backdrop-blur-none md:flex md:justify-between md:flex-row',
+        <nav :class="['fixed inset-0 z-30 flex flex-col items-center justify-center bg-background/90 backdrop-blur-xl md:relative md:bg-transparent md:backdrop-blur-none md:flex md:justify-between md:flex-row',
             isMenuOpen ? 'block' : 'hidden'
         ]">
             <ul class="flex flex-col items-center space-y-5 md:flex-row md:space-x-5 md:space-y-0">
                 <li v-for="menu in menus" :key="menu.name">
                     <a :href="menu.href" class="nav-link block transition ease-linear text-2xl md:text-lg"
-                        :class="activeSection === menu.href ? 'nav-link--active text-primary font-semibold' : 'text-white hover:text-primary'"
+                        :class="activeSection === menu.href ? 'nav-link--active text-primary font-semibold' : 'text-foreground hover:text-primary'"
                         @click="scrollToSection(menu.href)">
                         {{ t(`${menu.name}`) }}
                     </a>
                 </li>
+                <li>
+                    <button type="button" @click="toggleTheme"
+                        :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
+                        :title="isDark ? 'Light mode' : 'Dark mode'"
+                        class="flex items-center justify-center w-9 h-9 rounded-full bg-surface/80 backdrop-blur border border-surface-border text-foreground transition hover:border-primary hover:text-primary hover:shadow-primary/25 hover:shadow-lg cursor-pointer">
+                        <svg v-if="isDark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="w-4 h-4 transition-transform duration-300 rotate-0">
+                            <circle cx="12" cy="12" r="4" />
+                            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                        </svg>
+                        <svg v-else xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="w-4 h-4 transition-transform duration-300 rotate-0">
+                            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                        </svg>
+                    </button>
+                </li>
                 <li class="relative" v-click-outside="closeLangMenu">
                     <button type="button" @click="isLangOpen = !isLangOpen"
-                        class="flex items-center gap-2 px-4 py-2 rounded-full bg-surface/80 backdrop-blur border border-surface-border text-white text-sm md:text-xs transition hover:border-primary hover:shadow-primary/30 hover:shadow-lg">
+                        class="flex items-center gap-2 px-4 py-2 rounded-full bg-surface/80 backdrop-blur border border-surface-border text-foreground text-sm md:text-xs transition hover:border-primary hover:shadow-primary/30 hover:shadow-lg cursor-pointer">
                         <span class="text-base leading-none">{{ currentLanguage.flag }}</span>
                         <span class="uppercase tracking-wide">{{ currentLanguage.code }}</span>
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"
-                            class="w-3.5 h-3.5 text-gray-300 transition-transform duration-200"
+                            class="w-3.5 h-3.5 text-foreground-muted transition-transform duration-200"
                             :class="{ 'rotate-180': isLangOpen }">
                             <path fill-rule="evenodd"
                                 d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
@@ -49,10 +67,10 @@
                         leave-active-class="transition ease-in duration-100"
                         leave-from-class="opacity-100 translate-y-0" leave-to-class="opacity-0 -translate-y-1">
                         <ul v-if="isLangOpen"
-                            class="absolute md:right-0 mt-2 min-w-36 rounded-xl bg-surface/90 backdrop-blur-md border border-surface-border shadow-lg shadow-primary/10 overflow-hidden z-30">
+                            class="absolute md:right-0 mt-2 min-w-36 rounded-xl bg-surface/95 backdrop-blur-xl border border-surface-border shadow-lg shadow-primary/10 overflow-hidden z-30">
                             <li v-for="lang in languages" :key="lang.code">
                                 <button type="button" @click="selectLocale(lang.code)"
-                                    class="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-left text-white transition hover:bg-surface-hover"
+                                    class="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-left text-foreground transition hover:bg-surface-hover cursor-pointer"
                                     :class="{ 'bg-linear-to-r from-primary/20 to-secondary/20': currentLocale === lang.code }">
                                     <span class="text-base leading-none">{{ lang.flag }}</span>
                                     <span>{{ lang.name }}</span>
@@ -77,6 +95,7 @@ import { ref, computed, watch, onMounted, onUnmounted, nextTick } from 'vue';
 import { useI18n } from 'vue-i18n';
 import type { ObjectDirective } from 'vue';
 import { useSectionT } from '@/composables/useSectionT';
+import { useTheme } from '@/composables/useTheme';
 
 interface MenuItem {
     name: string;
@@ -95,6 +114,7 @@ interface ClickOutsideElement extends HTMLElement {
 
 const { locale } = useI18n();
 const t = useSectionT('navBar');
+const { isDark, toggleTheme } = useTheme();
 
 const menus = ref<MenuItem[]>([
     { name: 'service', href: '#services' },

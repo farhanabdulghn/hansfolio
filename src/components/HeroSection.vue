@@ -1,5 +1,6 @@
 <template>
-    <section class="relative w-full overflow-x-clip">
+    <section class="spotlight-surface relative w-full overflow-x-clip" @mousemove="onHeroMove">
+        <div class="spotlight-glow" aria-hidden="true"></div>
         <div class="absolute top-0 inset-x-0 h-64 flex items-start pointer-events-none">
             <div class="h-32 w-2/3 bg-linear-to-br from-accent-800 via-secondary/40 to-transparent blur-3xl opacity-45 animate-float-slow"></div>
             <div class="h-28 w-3/5 bg-linear-to-l from-primary/50 via-accent-600 to-transparent opacity-35 blur-3xl animate-float-slower"></div>
@@ -9,19 +10,22 @@
                 class="grid lg:grid-cols-2 gap-10 xl:gap-14 relative pt-24 lg:max-w-none max-w-2xl md:max-w-3xl mx-auto">
                 <div class="lg:py-6">
                     <div class="text-center lg:text-left hero-enter">
-                        <h1 class="pt-4 text-white font-bold text-4xl md:text-5xl lg:text-6xl">
+                        <h1 class="pt-4 text-foreground font-bold text-4xl md:text-5xl lg:text-6xl">
                             {{ t("hi") }} <span
-                                class="text-transparent bg-clip-text bg-linear-to-r from-primary to-secondary">
+                                class="gradient-sweep text-transparent bg-clip-text bg-linear-to-r from-primary via-secondary to-accent">
                                 Farhan
                             </span>🤙🏻
                         </h1>
                     </div>
-                    <p class="text-green-300 pt-8 text-center lg:text-left mx-auto max-w-xl hero-enter hero-enter-delay-1">
+                    <p class="text-foreground-muted pt-8 text-center lg:text-left mx-auto max-w-xl hero-enter hero-enter-delay-1">
                         {{ t("desc") }}
                     </p>
                     <div class="flex items-center gap-3 pt-9 flex-col sm:flex-row sm:w-max sm:mx-auto lg:mx-0 hero-enter hero-enter-delay-2">
                         <button
-                            class="btn-shine px-6 md:px-7 py-3 rounded-full relative group w-full sm:w-max flex justify-center cursor-pointer">
+                            class="btn-shine px-6 md:px-7 py-3 rounded-full relative group w-full sm:w-max flex justify-center cursor-pointer transition-transform duration-150 ease-out"
+                            :style="magneticStyle"
+                            @mousemove="onMagneticMove"
+                            @mouseleave="onMagneticLeave">
                             <span
                                 class="absolute inset-0 rounded-full group-hover:scale-105 origin-center transition-all ease-in-out bg-linear-to-r from-primary to-secondary shadow-lg shadow-primary/40 border-2 border-transparent"></span>
                             <span class="relative flex items-center justify-center text-white">{{
@@ -47,17 +51,17 @@
                                 leave-active-class="transition ease-in duration-100"
                                 leave-from-class="opacity-100 translate-y-0" leave-to-class="opacity-0 -translate-y-1">
                                 <div v-if="showMenu"
-                                    class="absolute top-12 left-0 w-max rounded-xl bg-surface/90 backdrop-blur-md border border-surface-border shadow-lg shadow-primary/10 overflow-hidden z-50">
+                                    class="absolute top-12 left-0 w-max rounded-xl bg-surface/95 backdrop-blur-xl border border-surface-border shadow-lg shadow-primary/10 overflow-hidden z-50">
                                     <button @click="openResumePreview"
-                                        class="block px-4 py-2.5 w-full text-left text-white text-sm transition hover:bg-surface-hover">
+                                        class="block px-4 py-2.5 w-full text-left text-foreground text-sm transition hover:bg-surface-hover cursor-pointer">
                                         {{ t("actions.previewCv") }}
                                     </button>
                                     <a :href="resumePath" :download="resume"
-                                        class="block px-4 py-2.5 w-full text-left text-white text-sm transition hover:bg-surface-hover">
+                                        class="block px-4 py-2.5 w-full text-left text-foreground text-sm transition hover:bg-surface-hover">
                                         {{ t("actions.downloadCv") }}
                                     </a>
                                     <button @click="downloadPortfolio"
-                                        class="block px-4 py-2.5 w-full text-left text-white text-sm transition hover:bg-surface-hover">
+                                        class="block px-4 py-2.5 w-full text-left text-foreground text-sm transition hover:bg-surface-hover cursor-pointer">
                                         {{ t("actions.downloadPortfolio") }}
                                     </button>
                                 </div>
@@ -71,9 +75,9 @@
                             class="absolute z-0 top-1/2 -translate-y-1/2 w-5/6 right-0 h-[calc(80%+20px)] bg-linear-to-tr opacity-30 from-accent-800 via-secondary/50 to-primary blur-3xl animate-pulse-soft pointer-events-none">
                         </div>
                         <div
-                            class="absolute h-full z-10 p-2 -translate-y-1/2 top-1/2 lg:right-3 md:right-40 sm:right-16 rounded-full shadow-lg shadow-primary/40 border border-primary/70">
+                            class="absolute h-full z-10 p-1.5 -translate-y-1/2 top-1/2 lg:right-3 md:right-40 sm:right-16 rounded-full bg-linear-to-tr from-primary via-secondary to-accent shadow-xl shadow-primary/30">
                             <img src="/assets/images/top_picture.jpg" alt="Farhan Abdul Ghani" width="500" height="auto"
-                                loading="lazy" class="w-full h-full rounded-full object-cover">
+                                loading="lazy" class="w-full h-full rounded-full object-cover ring-4 ring-background">
                         </div>
                     </div>
                 </div>
@@ -84,29 +88,29 @@
     <transition enter-active-class="transition ease-out duration-200" enter-from-class="opacity-0"
         enter-to-class="opacity-100" leave-active-class="transition ease-in duration-150" leave-from-class="opacity-100"
         leave-to-class="opacity-0">
-        <div v-if="showModal" class="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
+        <div v-if="showModal" class="fixed inset-0 bg-overlay/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
             <transition enter-active-class="transition ease-out duration-200" enter-from-class="opacity-0 scale-95"
                 enter-to-class="opacity-100 scale-100" leave-active-class="transition ease-in duration-150"
                 leave-from-class="opacity-100 scale-100" leave-to-class="opacity-0 scale-95">
                 <div v-if="showModal"
-                    class="relative bg-surface/95 backdrop-blur-md border border-surface-border rounded-xl shadow-lg shadow-primary/10 p-6 w-11/12 max-w-sm sm:max-w-md md:max-w-lg lg:max-w-xl overflow-y-auto">
+                    class="relative bg-surface/95 backdrop-blur-xl border border-surface-border rounded-xl shadow-2xl shadow-primary/15 p-6 w-11/12 max-w-sm sm:max-w-md md:max-w-lg lg:max-w-xl overflow-y-auto">
                     <button @click="closeModal"
-                        class="absolute top-4 right-4 text-[#adb7be] hover:text-white transition text-2xl leading-none">
+                        class="absolute top-4 right-4 text-foreground-muted hover:text-foreground transition text-2xl leading-none cursor-pointer">
                         &times;
                     </button>
 
-                    <h2 class="text-lg font-semibold mb-2 text-center text-white">{{ t("modal.title") }}</h2>
-                    <p class="text-[#adb7be] text-sm mb-6 text-center">{{ t("modal.subtitle") }}</p>
+                    <h2 class="text-lg font-semibold mb-2 text-center text-foreground">{{ t("modal.title") }}</h2>
+                    <p class="text-foreground-muted text-sm mb-6 text-center">{{ t("modal.subtitle") }}</p>
 
                     <div class="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:justify-center">
                         <button v-for="(format, index) in fileFormats" :key="index"
                             @click="downloadPortfolioFile(format)" :class="getButtonClass(format)"
-                            class="px-4 py-3 rounded-xl bg-[#0d1330] border border-surface-border text-sm font-semibold transition duration-200 hover:scale-[1.02] text-center">
+                            class="px-4 py-3 rounded-xl bg-surface-hover border border-surface-border text-sm font-semibold transition duration-200 hover:scale-[1.02] text-center cursor-pointer">
                             {{ t("actions.downloadFormat", { format: format.toUpperCase() }) }}
                         </button>
                     </div>
                     <button @click="closeModal"
-                        class="mt-6 px-4 py-2.5 rounded-full border border-[#adb7be] text-white text-sm transition hover:border-white w-full">
+                        class="mt-6 px-4 py-2.5 rounded-full border border-surface-border text-foreground text-sm transition hover:border-primary hover:text-primary w-full cursor-pointer">
                         {{ t("modal.cancel") }}
                     </button>
                 </div>
@@ -117,18 +121,18 @@
     <transition enter-active-class="transition ease-out duration-200" enter-from-class="opacity-0"
         enter-to-class="opacity-100" leave-active-class="transition ease-in duration-150" leave-from-class="opacity-100"
         leave-to-class="opacity-0">
-        <div v-if="showResumePreview" class="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
+        <div v-if="showResumePreview" class="fixed inset-0 bg-overlay/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
             <transition enter-active-class="transition ease-out duration-200" enter-from-class="opacity-0 scale-95"
                 enter-to-class="opacity-100 scale-100" leave-active-class="transition ease-in duration-150"
                 leave-from-class="opacity-100 scale-100" leave-to-class="opacity-0 scale-95">
                 <div v-if="showResumePreview"
-                    class="relative bg-surface/95 backdrop-blur-md border border-surface-border rounded-xl shadow-lg shadow-primary/10 p-4 sm:p-6 w-11/12 max-w-3xl">
+                    class="relative bg-surface/95 backdrop-blur-xl border border-surface-border rounded-xl shadow-2xl shadow-primary/15 p-4 sm:p-6 w-11/12 max-w-3xl">
                     <button @click="closeResumePreview"
-                        class="absolute top-3 right-3 text-[#adb7be] hover:text-white transition text-2xl leading-none z-10">
+                        class="absolute top-3 right-3 text-foreground-muted hover:text-foreground transition text-2xl leading-none z-10 cursor-pointer">
                         &times;
                     </button>
                     <div class="flex items-center justify-center gap-3 mb-4">
-                        <h2 class="text-lg font-semibold text-white">{{ t("resumePreview.title") }}</h2>
+                        <h2 class="text-lg font-semibold text-foreground">{{ t("resumePreview.title") }}</h2>
                         <a :href="resumeFliplinkUrl" target="_blank" rel="noopener noreferrer"
                             :title="t('resumePreview.openLinkTitle')"
                             class="flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-full border border-primary text-primary hover:bg-primary hover:text-white transition">
@@ -215,17 +219,50 @@ const closeResumePreview = (): void => {
 const getButtonClass = (format: FileFormat): string => {
     switch (format) {
         case 'pdf':
-            return 'text-red-400 hover:border-red-400';
+            return 'text-red-600 dark:text-red-400 hover:border-red-500';
         case 'svg':
-            return 'text-green-400 hover:border-green-400';
+            return 'text-emerald-600 dark:text-green-400 hover:border-emerald-500';
         case 'pptx':
-            return 'text-orange-400 hover:border-orange-400';
+            return 'text-orange-600 dark:text-orange-400 hover:border-orange-500';
         case 'jpg':
-            return 'text-yellow-400 hover:border-yellow-400';
+            return 'text-amber-600 dark:text-yellow-400 hover:border-amber-500';
         case 'png':
-            return 'text-blue-400 hover:border-blue-400';
+            return 'text-blue-600 dark:text-blue-400 hover:border-blue-500';
         default:
-            return 'text-gray-400 hover:border-gray-400';
+            return 'text-foreground-muted hover:border-primary';
     }
+};
+
+const canAnimateFinePointer = (): boolean =>
+    typeof window !== 'undefined' &&
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const onHeroMove = (event: MouseEvent): void => {
+    if (!canAnimateFinePointer()) return;
+    const el = event.currentTarget as HTMLElement | null;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty('--spot-x', `${event.clientX - rect.left}px`);
+    el.style.setProperty('--spot-y', `${event.clientY - rect.top}px`);
+};
+
+const magneticOffset = ref({ x: 0, y: 0 });
+const magneticStyle = computed(() => ({
+    transform: `translate3d(${magneticOffset.value.x}px, ${magneticOffset.value.y}px, 0)`,
+}));
+
+const onMagneticMove = (event: MouseEvent): void => {
+    if (!canAnimateFinePointer()) return;
+    const el = event.currentTarget as HTMLElement | null;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const x = ((event.clientX - rect.left) / rect.width - 0.5) * 8;
+    const y = ((event.clientY - rect.top) / rect.height - 0.5) * 8;
+    magneticOffset.value = { x, y };
+};
+
+const onMagneticLeave = (): void => {
+    magneticOffset.value = { x: 0, y: 0 };
 };
 </script>

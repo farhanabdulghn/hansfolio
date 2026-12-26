@@ -1,17 +1,17 @@
 <template>
-    <section class="text-white mt-20" id="certificates">
+    <section class="text-foreground mt-20" id="certificates">
         <div class="px-4 xl:pl-16">
-            <h2 class="text-4xl font-bold text-white mb-4" data-aos="fade-down">{{ t("title") }}</h2>
+            <h2 class="text-4xl font-bold text-foreground mb-4" data-aos="fade-down">{{ t("title") }}</h2>
         </div>
         <ul
             class="px-4 xl:px-16 sm:py-16 grid grid-cols-1 gap-6 pt-10 sm:grid-cols-2 lg:grid-cols-3 md:gap-10 md:pt-12">
             <li v-for="(certificate, index) in certificates" :key="certificate.id" data-aos="flip-up"
                 :data-aos-delay="index * 100"
-                class="flex items-start rounded-xl p-5 bg-surface/80 backdrop-blur-md shadow-lg border border-surface-border transition duration-200 hover:border-primary hover:shadow-primary/25 will-change-transform"
+                class="glass-card flex items-start rounded-xl p-5 transition duration-200 hover:border-primary hover:shadow-primary/25 will-change-transform"
                 :style="getTiltStyle(certificate.id)"
                 @mousemove="(e) => onCardMove(e, certificate.id)"
                 @mouseleave="() => onCardLeave(certificate.id)">
-                <div class="w-16 h-16 shrink-0 rounded-lg overflow-hidden bg-white flex items-center justify-center">
+                <div class="w-16 h-16 shrink-0 rounded-lg overflow-hidden bg-surface dark:bg-white border border-surface-border flex items-center justify-center">
                     <img v-if="certificate.logo && !failedLogos[certificate.id]" :src="certificate.logo"
                         :alt="certificate.issuer" class="w-full h-full object-cover" loading="lazy"
                         @error="onLogoError(certificate.id)" />
@@ -23,15 +23,15 @@
                     </div>
                 </div>
                 <div class="pl-4 flex-1 min-w-0">
-                    <h3 class="text-lg font-semibold text-white leading-snug">
+                    <h3 class="text-lg font-semibold text-foreground leading-snug">
                         {{ t(`certificates.${certificate.slug}.title`) }}
                     </h3>
-                    <p class="text-[#ADB7BE] text-sm">{{ certificate.issuer }}</p>
-                    <p class="text-[#ADB7BE] text-xs mt-1">
+                    <p class="text-foreground-muted text-sm">{{ certificate.issuer }}</p>
+                    <p class="text-foreground-muted text-xs mt-1">
                         {{ t("issued") }}
                         {{ t(`certificates.${certificate.slug}.issueDate`) }}
                     </p>
-                    <p v-if="certificate.id" class="text-[#ADB7BE] text-xs break-all">
+                    <p v-if="certificate.id" class="text-foreground-muted text-xs break-all">
                         {{ t("credentialId") }} {{ certificate.id }}
                     </p>
                     <a v-if="certificate.credentialUrl" :href="certificate.credentialUrl" target="_blank"

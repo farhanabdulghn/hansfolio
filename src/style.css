@@ -1,6 +1,32 @@
 @import "tailwindcss";
 
-@theme {
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --theme-background: #fafbff;
+  --theme-surface: #ffffff;
+  --theme-surface-hover: #f1f5f9;
+  --theme-surface-border: rgba(15, 23, 42, 0.1);
+  --theme-foreground: #0f172a;
+  --theme-foreground-muted: #475569;
+  --theme-overlay: #0f172a;
+  --scrollbar-thumb: rgba(100, 116, 139, 0.45);
+  --scrollbar-track: #f1f5f9;
+}
+
+.dark {
+  --theme-background: #0b1120;
+  --theme-surface: #111a3e;
+  --theme-surface-hover: #1a1650;
+  --theme-surface-border: rgba(255, 255, 255, 0.1);
+  --theme-foreground: #f8fafc;
+  --theme-foreground-muted: #adb7be;
+  --theme-overlay: #020617;
+  --scrollbar-thumb: rgba(148, 163, 184, 0.4);
+  --scrollbar-track: #0b1120;
+}
+
+@theme inline {
   /* Brand — palet cerah multi-warna */
   --color-primary: #f97316;
   --color-secondary: #ec4899;
@@ -11,11 +37,14 @@
   --color-success: #10b981;
   --color-info: #06b6d4;
 
-  /* Surface — dark theme */
-  --color-background: #111827;
-  --color-surface: #111a3e;
-  --color-surface-hover: #1a1650;
-  --color-surface-border: #1f1641;
+  /* Surface & text tokens — follow :root / .dark */
+  --color-background: var(--theme-background);
+  --color-surface: var(--theme-surface);
+  --color-surface-hover: var(--theme-surface-hover);
+  --color-surface-border: var(--theme-surface-border);
+  --color-foreground: var(--theme-foreground);
+  --color-foreground-muted: var(--theme-foreground-muted);
+  --color-overlay: var(--theme-overlay);
 
   /* Animasi */
   --animate-float-slow: float 14s ease-in-out infinite;
@@ -64,6 +93,24 @@
 }
 
 /* Reusable micro-interaction utilities */
+::selection {
+  background-color: color-mix(in srgb, var(--color-primary) 28%, transparent);
+  color: var(--color-foreground);
+}
+
+.glass-card {
+  background-color: color-mix(in srgb, var(--color-surface) 72%, transparent);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 10px 30px -10px color-mix(in srgb, var(--color-primary) 12%, transparent);
+}
+
+.dark .glass-card {
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 12px 32px -12px rgba(2, 6, 23, 0.65);
+}
+
 .nav-link {
   position: relative;
 }
@@ -141,12 +188,73 @@
   animation-delay: 0.36s;
 }
 
+/* Gradient sweep text accent */
+@keyframes gradient-sweep {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.gradient-sweep {
+  background-size: 200% auto;
+  animation: gradient-sweep 6s ease-in-out infinite;
+}
+
+/* Shimmer skeleton background for loading project images */
+.img-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-surface-hover) 25%,
+    color-mix(in srgb, var(--color-surface) 85%, var(--color-primary) 15%) 50%,
+    var(--color-surface-hover) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
+
+/* Cursor spotlight glow (desktop pointer: fine only) */
+.spotlight-surface {
+  position: relative;
+}
+
+.spotlight-glow {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  background: radial-gradient(
+    360px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    color-mix(in srgb, var(--color-primary) 18%, transparent),
+    transparent 65%
+  );
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .spotlight-surface:hover .spotlight-glow {
+    opacity: 1;
+  }
+}
+
+/* Gentle scroll parallax for background blobs */
+.blob-parallax {
+  transform: translate3d(0, calc(var(--scroll-y, 0px) * var(--parallax-factor, 0.08)), 0);
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-float-slow,
   .animate-float-slower,
   .animate-pulse-soft,
   .animate-marquee,
   .hero-enter,
+  .gradient-sweep,
+  .img-skeleton,
   .btn-shine::before {
     animation: none !important;
   }
@@ -154,6 +262,14 @@
   .hero-enter {
     opacity: 1 !important;
     transform: none !important;
+  }
+
+  .blob-parallax {
+    transform: none !important;
+  }
+
+  .spotlight-glow {
+    display: none !important;
   }
 
   .marquee-track {

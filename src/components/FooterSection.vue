@@ -1,8 +1,8 @@
 <template>
-    <footer class="mt-20 border z-10 border-t-[#33353F] border-l-transparent border-r-transparent text-white">
-        <div class="container p-12 flex justify-between" data-aos="fade-up">
+    <footer class="mt-20 border-t border-surface-border z-10 text-foreground">
+        <div class="container mx-auto p-12 flex flex-col sm:flex-row items-center justify-between gap-4" data-aos="fade-up">
             <img src="/assets/icons/logo.png" alt="Farhan Abdul Ghani" class="h-20 w-auto">
-            <p class="text-slate-600">{{ t("copyright", { year: currentYear }) }}</p>
+            <p class="text-foreground-muted text-sm">{{ t("copyright", { year: currentYear }) }}</p>
         </div>
     </footer>
 </template>

@@ -1,13 +1,13 @@
 <template>
-    <section class="text-white mt-20" id="services">
+    <section class="text-foreground mt-20" id="services">
         <div class="px-4 xl:pl-16">
-            <h2 class="text-4xl font-bold text-white mb-4" data-aos="fade-down">{{ t("title") }}</h2>
+            <h2 class="text-4xl font-bold text-foreground mb-4" data-aos="fade-down">{{ t("title") }}</h2>
         </div>
         <div
             class="py-8 xl:px-16 sm:py-16 grid grid-cols-1 gap-16 pt-10 sm:grid-cols-2 md:gap-10 md:pt-12 lg:grid-cols-2">
             <div v-for="(service, index) in services" :key="service.slug" data-aos="zoom-in"
                 :data-aos-delay="index * 100"
-                class="group px-8 py-12 rounded-xl bg-surface/80 backdrop-blur-md shadow-lg border border-surface-border transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/60 hover:shadow-primary/20">
+                class="glass-card group px-8 py-12 rounded-xl transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/60 hover:shadow-primary/20">
                 <div
                     class="mx-auto h-24 w-24 text-center xl:h-28 xl:w-28 text-primary transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110">
                     <svg v-if="service.icon === 'mobile'" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
@@ -25,7 +25,7 @@
                         class="pt-8 text-lg font-semibold uppercase text-transparent bg-clip-text bg-linear-to-r from-primary to-secondary lg:text-xl">
                         {{ t(`services.${service.slug}.name`) }}
                     </h3>
-                    <p class="text-gray pt-4 text-sm group-hover:text-white md:text-base">
+                    <p class="text-foreground-muted pt-4 text-sm group-hover:text-foreground transition-colors md:text-base">
                         <span v-html="t(`services.${service.slug}.description`)
                             .replace(
                                 'Flutter',

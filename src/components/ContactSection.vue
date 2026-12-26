@@ -1,15 +1,15 @@
 <template>
-    <section class="text-white mt-20 overflow-hidden" id="contact">
-        <h2 class="text-4xl font-bold text-white text-left mb-4 px-4 xl:pl-16" data-aos="fade-down">{{ t("title") }}</h2>
+    <section class="text-foreground mt-20 overflow-hidden" id="contact">
+        <h2 class="text-4xl font-bold text-foreground text-left mb-4 px-4 xl:pl-16" data-aos="fade-down">{{ t("title") }}</h2>
         <div class="grid md:grid-cols-2 gap-4 relative px-4 xl:px-16 mt-8 items-center" data-aos="zoom-in-up">
             <div>
-                <p class="text-[#adb7be]">
+                <p class="text-foreground-muted">
                     {{ t("desc") }}
                 </p>
                 <div v-for="contact in contacts" :key="contact.id" class="col-lg-4 col-mb-4 mb-lg-0 mt-5 mr-8">
                     <a :href="contact.onclick()" target="_blank" rel="noopener noreferrer"
                         class="flex mb-10 items-center transition transform hover:scale-[1.02] hover:shadow-lg hover:bg-surface/80 rounded-xl p-4">
-                        <div class="w-12 h-12 shrink-0 flex items-center justify-center rounded-full bg-surface/80 backdrop-blur-md border border-surface-border text-white transition transform hover:scale-110">
+                        <div class="w-12 h-12 shrink-0 flex items-center justify-center rounded-full bg-surface/80 backdrop-blur-md border border-surface-border text-foreground transition transform hover:scale-110">
                             <svg v-if="contact.icon === 'email'" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                 stroke-width="1.5" class="w-6 h-6">
                                 <rect x="3" y="5" width="18" height="14" rx="2" />
@@ -51,35 +51,35 @@
                                     d="M18.24 2H21l-6.5 7.43L22 22h-6.24l-4.9-6.4L4.9 22H2.14l7-8-7.14-9.98H8.3l4.44 5.87L18.24 2Zm-1.1 18h1.7L7 3.9H5.18L17.14 20Z" />
                             </svg>
                         </div>
-                        <div class="ml-5 text-white">
-                            <h4>{{ contact.title }}</h4>
-                            <p>{{ contact.subtitle }}</p>
+                        <div class="ml-5 text-foreground">
+                            <h4 class="font-medium">{{ contact.title }}</h4>
+                            <p class="text-foreground-muted text-sm">{{ contact.subtitle }}</p>
                         </div>
                     </a>
                 </div>
             </div>
             <div
-                class="w-full rounded-xl bg-surface/80 backdrop-blur-md border border-surface-border shadow-lg overflow-hidden p-2">
+                class="glass-card w-full rounded-xl overflow-hidden p-2">
                 <form class="flex flex-col p-4" data-aos="zoom-in-up" @submit.prevent="sendMessage">
                     <div class="mb-6">
-                        <label for="email" class="text-white block mb-2 text-sm font-medium">{{
+                        <label for="email" class="text-foreground block mb-2 text-sm font-medium">{{
                             t("form.emailLabel") }}</label>
                         <input type="email" id="email" v-model="form.email"
-                            class="bg-background placeholder-[#9CA2A9] text-gray-100 text-sm rounded-lg block w-full p-2.5 border border-white/10 focus:border-primary focus:outline-hidden transition"
+                            class="bg-background placeholder-foreground-muted/70 text-foreground text-sm rounded-lg block w-full p-2.5 border border-surface-border focus:border-primary focus:outline-hidden transition"
                             :placeholder="t('form.emailPlaceholder')" name="email" required>
                     </div>
                     <div class="mb-6">
-                        <label for="subject" class="text-white block mb-2 text-sm font-medium">{{
+                        <label for="subject" class="text-foreground block mb-2 text-sm font-medium">{{
                             t("form.subjectLabel") }}</label>
                         <input type="text" id="subject" v-model="form.subject"
-                            class="bg-background placeholder-[#9CA2A9] text-gray-100 text-sm rounded-lg block w-full p-2.5 border border-white/10 focus:border-primary focus:outline-hidden transition"
+                            class="bg-background placeholder-foreground-muted/70 text-foreground text-sm rounded-lg block w-full p-2.5 border border-surface-border focus:border-primary focus:outline-hidden transition"
                             :placeholder="t('form.subjectPlaceholder')" name="subject">
                     </div>
                     <div class="mb-6">
-                        <label for="message" class="text-white block mb-2 text-sm font-medium">{{
+                        <label for="message" class="text-foreground block mb-2 text-sm font-medium">{{
                             t("form.messageLabel") }}</label>
                         <textarea id="message" v-model="form.message" rows="4"
-                            class="bg-background placeholder-[#9CA2A9] text-gray-100 text-sm rounded-lg block w-full p-2.5 border border-white/10 focus:border-primary focus:outline-hidden transition"
+                            class="bg-background placeholder-foreground-muted/70 text-foreground text-sm rounded-lg block w-full p-2.5 border border-surface-border focus:border-primary focus:outline-hidden transition"
                             :placeholder="t('form.messagePlaceholder')" name="message" required></textarea>
                     </div>
                     <button type="submit"
