@@ -16,7 +16,7 @@
       <ul class="px-4 sm:py-16 xl:pr-16 grid grid-cols-1 gap-6 pt-10 sm:grid-cols-2 md:gap-10 md:pt-12 lg:grid-cols-3">
         <li v-for="(project, index) in filteredProjects" :key="index" data-aos="fade-up"
           :data-aos-delay="(index % 3) * 100">
-          <div class="h-52 md:h-[24rem] rounded-t-xl relative group" :style="{
+          <div class="h-52 md:h-96 rounded-t-xl relative group" :style="{
             backgroundImage: 'url(' + project.image + ')',
             backgroundSize: 'cover',
             backgroundPosition: 'center',
@@ -24,7 +24,8 @@
           }">
             <div
               class="overlay items-center justify-center absolute top-0 left-0 w-full h-full bg-[#181818]/0 hidden group-hover:flex group-hover:bg-[#181818]/80 transition-all duration-500">
-              <a class="h-14 w-14 mr-2 border-2 relative rounded-full border-[#ADB7BE] hover:border-white group/link"
+              <a v-if="project.webURL"
+                class="h-14 w-14 mr-2 border-2 relative rounded-full border-[#ADB7BE] hover:border-white group/link"
                 :href="project.webURL" target="_blank" rel="noopener noreferrer">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                   stroke="currentColor" aria-hidden="true" data-slot="icon"

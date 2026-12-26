@@ -44,7 +44,7 @@
                         leave-active-class="transition ease-in duration-100"
                         leave-from-class="opacity-100 translate-y-0" leave-to-class="opacity-0 -translate-y-1">
                         <ul v-if="isLangOpen"
-                            class="absolute md:right-0 mt-2 min-w-[9rem] rounded-xl bg-[#111a3e] border border-[#1f1641] shadow-lg overflow-hidden z-30">
+                            class="absolute md:right-0 mt-2 min-w-36 rounded-xl bg-[#111a3e] border border-[#1f1641] shadow-lg overflow-hidden z-30">
                             <li v-for="lang in languages" :key="lang.code">
                                 <button type="button" @click="selectLocale(lang.code)"
                                     class="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-left text-white transition hover:bg-[#1a1650]"

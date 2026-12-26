@@ -130,7 +130,7 @@ const buildGmailUrl = ({ to, subject = '', body = '' }: GmailUrlParams): string 
 const contacts = ref<Contact[]>([
     { id: '12623', title: 'Email', subtitle: myEmail, icon: 'email', onclick(): string { return buildGmailUrl({ to: this.subtitle }); } },
     { id: '106562', title: 'Github', subtitle: 'farhanabdulghn', icon: 'github', onclick(): string { return `https://github.com/${this.subtitle}`; } },
-    { id: '17950', title: 'Google Dev', subtitle: 'farhanabdulghn', icon: 'google-developers', onclick(): string { return `http://g.dev/${this.subtitle}`; } },
+    { id: '17950', title: 'Google Dev', subtitle: 'farhanabdulghn', icon: 'google-developers', onclick(): string { return `https://g.dev/${this.subtitle}`; } },
     { id: '16733', title: 'Whatsapp', subtitle: '+6285117115655', icon: 'whatsapp', onclick(): string { return `https://wa.me/${this.subtitle}`; } },
     { id: '8808', title: 'Linkedin', subtitle: 'farhanabdulghn', icon: 'linkedin', onclick(): string { return `https://www.linkedin.com/in/${this.subtitle}/`; } },
     { id: '32309', title: 'Instagram', subtitle: '@farhanabdulghn', icon: 'instagram-new', onclick(): string { return `https://www.instagram.com/${this.subtitle.substring(1)}`; } },
