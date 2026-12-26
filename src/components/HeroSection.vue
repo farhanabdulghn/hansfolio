@@ -7,9 +7,11 @@
                 <div class="lg:py-6">
                     <div class="text-center lg:text-left hero-enter">
                         <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2.5 mb-4">
-                            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25">
+                            <span
+                                class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25">
                                 <span class="relative flex h-2 w-2" aria-hidden="true">
-                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                    <span
+                                        class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                                     <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                                 </span>
                                 {{ t("status") }}
@@ -22,21 +24,22 @@
                                 <span>{{ t("since") }}</span>
                             </span>
                         </div>
-                        <h1 class="pt-2 text-foreground font-bold tracking-tight leading-[1.05] text-5xl md:text-6xl lg:text-7xl inline-flex items-center gap-3 flex-wrap justify-center lg:justify-start">
+                        <h1
+                            class="pt-2 text-foreground font-bold tracking-tight leading-[1.05] text-5xl md:text-6xl lg:text-7xl inline-flex items-center gap-3 flex-wrap justify-center lg:justify-start">
                             <span>{{ t("hi") }} <span class="text-foreground">Farhan</span></span>
-                            <PhHandWaving class="w-9 h-9 md:w-11 md:h-11 text-primary inline-block shrink-0" weight="duotone" aria-hidden="true" />
+                            <PhHandWaving class="w-9 h-9 md:w-11 md:h-11 text-primary inline-block shrink-0"
+                                weight="duotone" aria-hidden="true" />
                         </h1>
                     </div>
-                    <p class="text-foreground-muted pt-8 text-center lg:text-left mx-auto max-w-xl hero-enter hero-enter-delay-1">
+                    <p
+                        class="text-foreground-muted pt-8 text-center lg:text-left mx-auto max-w-xl hero-enter hero-enter-delay-1">
                         {{ t("desc") }}
                     </p>
-                    <div class="relative z-20 flex items-center gap-3 pt-9 flex-col sm:flex-row sm:w-max sm:mx-auto lg:mx-0 hero-enter hero-enter-delay-2">
-                        <button
-                            type="button"
+                    <div
+                        class="relative z-20 flex items-center gap-3 pt-9 flex-col sm:flex-row sm:w-max sm:mx-auto lg:mx-0 hero-enter hero-enter-delay-2">
+                        <button type="button"
                             class="btn-shine px-6 md:px-7 py-3 rounded-full relative group w-full sm:w-max flex justify-center cursor-pointer transition-transform duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-                            :style="magneticStyle"
-                            @click="scrollToContact"
-                            @mousemove="onMagneticMove"
+                            :style="magneticStyle" @click="scrollToContact" @mousemove="onMagneticMove"
                             @mouseleave="onMagneticLeave">
                             <span
                                 class="absolute inset-0 rounded-full group-hover:opacity-90 origin-center transition-all ease-in-out bg-foreground"></span>
@@ -47,8 +50,11 @@
                             <button
                                 class="border border-surface-border px-6 md:px-7 py-3 rounded-full relative group w-full sm:w-max flex justify-center transition hover:border-foreground/40 hover:bg-surface-hover cursor-pointer">
                                 <div class="flex items-center">
-                                    <PhDownloadSimple class="download-icon w-5 h-5 text-foreground transition-transform duration-300 group-hover:translate-y-0.5" weight="bold" aria-hidden="true" />
-                                    <span class="pl-2 font-medium text-foreground">{{ t("actions.downloadResume") }}</span>
+                                    <PhDownloadSimple
+                                        class="download-icon w-5 h-5 text-foreground transition-transform duration-300 group-hover:translate-y-0.5"
+                                        weight="bold" aria-hidden="true" />
+                                    <span class="pl-2 font-medium text-foreground">{{ t("actions.downloadResume")
+                                        }}</span>
                                 </div>
                             </button>
                             <transition enter-active-class="transition ease-out duration-150"
@@ -74,31 +80,25 @@
                         </div>
                     </div>
                     <!-- Profile meta strip (rendered only when fields are filled beyond TBD) -->
-                    <div
-                        v-if="profileMetaItems.length"
-                        class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-1 text-xs text-foreground-muted hero-enter hero-enter-delay-3"
-                    >
+                    <div v-if="profileMetaItems.length"
+                        class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-1 text-xs text-foreground-muted hero-enter hero-enter-delay-3">
                         <span v-for="meta in profileMetaItems" :key="meta">{{ meta }}</span>
                     </div>
                     <!-- Social strip -->
-                    <div class="pt-7 flex items-center justify-center lg:justify-start gap-3 hero-enter hero-enter-delay-3">
-                        <span class="text-xs font-medium text-foreground-muted uppercase tracking-wider mr-1">{{ t("socialLabel") }}</span>
-                        <a
-                            v-for="social in heroSocials"
-                            :key="social.label"
-                            :href="social.url"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            :aria-label="social.label"
-                            :title="social.label"
-                            class="h-9 w-9 rounded-full glass-card flex items-center justify-center text-foreground-muted hover:text-primary hover:border-primary/50 hover:-translate-y-0.5 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                        >
+                    <div
+                        class="pt-7 flex items-center justify-center lg:justify-start gap-3 hero-enter hero-enter-delay-3">
+                        <span class="text-xs font-medium text-foreground-muted uppercase tracking-wider mr-1">{{
+                            t("socialLabel") }}</span>
+                        <a v-for="social in heroSocials" :key="social.label" :href="social.url" target="_blank"
+                            rel="noopener noreferrer" :aria-label="social.label" :title="social.label"
+                            class="h-9 w-9 rounded-full glass-card flex items-center justify-center text-foreground-muted hover:text-primary hover:border-primary/50 hover:-translate-y-0.5 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                             <SocialIcon :icon="social.id" class="w-4 h-4" />
                         </a>
                     </div>
                 </div>
                 <div class="lg:h-full md:flex hero-enter hero-enter-delay-3">
-                    <div class="flex w-full h-80 min-h-80 sm:h-96 sm:min-h-96 lg:min-h-[none] lg:w-full lg:h-full items-center relative">
+                    <div
+                        class="flex w-full h-80 min-h-80 sm:h-96 sm:min-h-96 lg:min-h-[none] lg:w-full lg:h-full items-center relative">
                         <div
                             class="absolute h-full z-10 p-1.5 -translate-y-1/2 top-1/2 lg:right-3 md:right-40 sm:right-16 rounded-full border border-surface-border bg-surface shadow-sm aspect-square">
                             <img src="/assets/images/top_picture.webp" alt="Farhan Abdul Ghani" width="500" height="500"
@@ -109,7 +109,8 @@
             </div>
         </div>
         <!-- Selected Work preview strip -->
-        <div class="w-full max-w-5xl lg:max-w-7xl mx-auto px-5 sm:px-8 md:px-12 lg:px-8 mt-12 sm:mt-16" data-aos="fade-up">
+        <div class="w-full max-w-5xl lg:max-w-7xl mx-auto px-5 sm:px-8 md:px-12 lg:px-8 mt-12 sm:mt-16"
+            data-aos="fade-up">
             <div class="flex items-center justify-between gap-4 mb-4">
                 <p class="text-xs font-semibold uppercase tracking-[0.22em] text-foreground-muted">
                     {{ t("selectedWork") }}
@@ -120,25 +121,17 @@
                     <PhArrowRight class="w-3.5 h-3.5" weight="bold" aria-hidden="true" />
                 </a>
             </div>
-            <div class="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-2 -mx-5 px-5 sm:mx-0 sm:px-0 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-3 sm:gap-4">
-                <button
-                    v-for="project in selectedWorkProjects"
-                    :key="project.slug"
-                    type="button"
-                    class="min-w-[240px] shrink-0 snap-start sm:min-w-0 group flex items-center gap-3.5 p-3 rounded-2xl border border-surface-border bg-surface/70 hover:border-foreground/30 transition-all text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                    @click="openSelectedProject(project.slug)"
-                >
-                    <img
-                        :src="project.image"
-                        :srcset="getProjectImageSrcset(project.image)"
-                        sizes="64px"
-                        :alt="project.title"
-                        loading="lazy"
-                        decoding="async"
-                        class="w-16 h-12 rounded-lg object-cover shrink-0 bg-surface-hover transition-transform duration-300 group-hover:scale-105"
-                    />
+            <div
+                class="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-2 -mx-5 px-5 sm:mx-0 sm:px-0 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-3 sm:gap-4">
+                <button v-for="project in selectedWorkProjects" :key="project.slug" type="button"
+                    class="min-w-60 shrink-0 snap-start sm:min-w-0 group flex items-center gap-3.5 p-3 rounded-2xl border border-surface-border bg-surface/70 hover:border-foreground/30 transition-all text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    @click="openSelectedProject(project.slug)">
+                    <img :src="project.image" :srcset="getProjectImageSrcset(project.image)" sizes="64px"
+                        :alt="project.title" loading="lazy" decoding="async"
+                        class="w-16 h-12 rounded-lg object-cover shrink-0 bg-surface-hover transition-transform duration-300 group-hover:scale-105" />
                     <div class="min-w-0 flex-1">
-                        <p class="text-sm font-semibold text-foreground truncate group-hover:text-primary transition-colors">
+                        <p
+                            class="text-sm font-semibold text-foreground truncate group-hover:text-primary transition-colors">
                             {{ project.title }}
                         </p>
                         <p class="text-xs text-foreground-muted truncate">
@@ -149,15 +142,16 @@
             </div>
         </div>
         <!-- Worked-with logo strip -->
-        <div class="w-full max-w-5xl lg:max-w-7xl mx-auto px-5 sm:px-8 md:px-12 lg:px-8 mt-12 sm:mt-16 pb-14" data-aos="fade-up">
+        <div class="w-full max-w-5xl lg:max-w-7xl mx-auto px-5 sm:px-8 md:px-12 lg:px-8 mt-12 sm:mt-16 pb-14"
+            data-aos="fade-up">
             <p class="text-center text-xs font-semibold uppercase tracking-[0.22em] text-foreground-muted mb-5">
                 {{ t("workedWith") }}
             </p>
             <div
                 class="relative overflow-hidden py-1 mask-[linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-                <ul class="marquee-track flex w-max items-center gap-12 sm:gap-16 animate-marquee hover:[animation-play-state:paused]">
-                    <li v-for="company in companyLogos" :key="company.name"
-                        class="shrink-0 flex items-center">
+                <ul
+                    class="marquee-track flex w-max items-center gap-12 sm:gap-16 animate-marquee hover:[animation-play-state:paused]">
+                    <li v-for="company in companyLogos" :key="company.name" class="shrink-0 flex items-center">
                         <img :src="company.src" :alt="company.name" loading="lazy"
                             class="h-8 w-auto opacity-50 grayscale hover:opacity-90 hover:grayscale-0 transition duration-300 dark:opacity-40">
                     </li>
@@ -174,16 +168,14 @@
     <transition enter-active-class="transition ease-out duration-200" enter-from-class="opacity-0"
         enter-to-class="opacity-100" leave-active-class="transition ease-in duration-150" leave-from-class="opacity-100"
         leave-to-class="opacity-0">
-        <div v-if="showModal" role="dialog" aria-modal="true" :aria-label="t('modal.title')"
-            @click.self="closeModal"
+        <div v-if="showModal" role="dialog" aria-modal="true" :aria-label="t('modal.title')" @click.self="closeModal"
             class="fixed inset-0 bg-overlay/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
             <transition enter-active-class="transition ease-out duration-200" enter-from-class="opacity-0 scale-95"
                 enter-to-class="opacity-100 scale-100" leave-active-class="transition ease-in duration-150"
                 leave-from-class="opacity-100 scale-100" leave-to-class="opacity-0 scale-95">
                 <div v-if="showModal" ref="modalPanelRef"
                     class="relative bg-surface/95 backdrop-blur-xl border border-surface-border rounded-xl shadow-2xl shadow-primary/15 p-6 w-11/12 max-w-sm sm:max-w-md md:max-w-lg lg:max-w-xl overflow-y-auto">
-                    <button @click="closeModal"
-                        :aria-label="t('modal.cancel')"
+                    <button @click="closeModal" :aria-label="t('modal.cancel')"
                         class="absolute top-4 right-4 text-foreground-muted hover:text-foreground transition cursor-pointer rounded-full p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                         <PhX class="w-5 h-5" weight="bold" aria-hidden="true" />
                     </button>
@@ -218,8 +210,7 @@
                 leave-from-class="opacity-100 scale-100" leave-to-class="opacity-0 scale-95">
                 <div v-if="showResumePreview" ref="resumePanelRef"
                     class="relative bg-surface/95 backdrop-blur-xl border border-surface-border rounded-xl shadow-2xl shadow-primary/15 p-4 sm:p-6 w-11/12 max-w-3xl">
-                    <button @click="closeResumePreview"
-                        :aria-label="t('modal.cancel')"
+                    <button @click="closeResumePreview" :aria-label="t('modal.cancel')"
                         class="absolute top-3 right-3 text-foreground-muted hover:text-foreground transition z-10 cursor-pointer rounded-full p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                         <PhX class="w-5 h-5" weight="bold" aria-hidden="true" />
                     </button>
@@ -233,8 +224,8 @@
                         </a>
                     </div>
                     <div class="w-full rounded-lg overflow-hidden border border-surface-border">
-                        <iframe :src="resumeFliplinkUrl" :title="t('resumePreview.title')" width="100%"
-                            height="600" allowfullscreen class="block border-0"></iframe>
+                        <iframe :src="resumeFliplinkUrl" :title="t('resumePreview.title')" width="100%" height="600"
+                            allowfullscreen class="block border-0"></iframe>
                     </div>
                 </div>
             </transition>
