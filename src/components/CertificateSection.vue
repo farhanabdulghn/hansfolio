@@ -1,13 +1,13 @@
 <template>
     <section class="text-white mt-20" id="certificates">
         <div class="px-4 xl:pl-16">
-            <h2 class="text-4xl font-bold text-white mb-4">{{ t("title") }}</h2>
+            <h2 class="text-4xl font-bold text-white mb-4" data-aos="fade-down">{{ t("title") }}</h2>
         </div>
         <ul
             class="px-4 xl:px-16 sm:py-16 grid grid-cols-1 gap-6 pt-10 sm:grid-cols-2 lg:grid-cols-3 md:gap-10 md:pt-12">
-            <li v-for="(certificate, index) in certificates" :key="certificate.id" data-aos="fade-up"
+            <li v-for="(certificate, index) in certificates" :key="certificate.id" data-aos="flip-up"
                 :data-aos-delay="index * 100"
-                class="flex items-start rounded-xl p-5 bg-[#111a3e] shadow-lg border border-[#1f1641] transition hover:border-primary hover:scale-[1.02] duration-200">
+                class="flex items-start rounded-xl p-5 bg-surface/80 backdrop-blur-md shadow-lg border border-surface-border transition hover:border-primary hover:shadow-primary/25 hover:scale-[1.02] duration-200">
                 <div class="w-16 h-16 shrink-0 rounded-lg overflow-hidden bg-white flex items-center justify-center">
                     <img v-if="certificate.logo && !failedLogos[certificate.id]" :src="certificate.logo"
                         :alt="certificate.issuer" class="w-full h-full object-cover" loading="lazy"

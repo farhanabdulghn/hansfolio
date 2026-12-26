@@ -3,12 +3,12 @@
         <div class="relative right-0 top-[110rem] h-full w-full justify-end">
             <span class="flex opacity-20">
                 <span class="w-16 h-32 rounded-full flex bg-primary blur-2xl"></span>
-                <span class="w-16 h-32 rounded-full flex bg-[#f88fc2] blur-2xl mt-14"></span>
+                <span class="w-16 h-32 rounded-full flex bg-secondary blur-2xl mt-14"></span>
             </span>
         </div>
         <div class="md:grid md:grid-cols-2 gap-8 items-center py-8 px-4 xl:gap-16 xl:px-16">
             <div class="mt-4 md:mt-0 text-left flex flex-col z-10 h-full w-[80%]">
-                <h2 class="text-4xl font-bold text-white text-left mb-4">
+                <h2 class="text-4xl font-bold text-white text-left mb-4" data-aos="fade-up">
                     {{ t("titleSkill[0]") }}
                     <span class="text-transparent bg-clip-text bg-linear-to-r from-primary to-secondary">{{
                         t("titleSkill[1]") }}</span>
@@ -32,7 +32,7 @@
                 <div class="space-y-8 py-8" data-aos="fade-left">
                     <a v-for="(experience, index) in experiences" :key="experience.company" :href="experience.url"
                         target="_blank" rel="noopener noreferrer"
-                        class="flex items-center rounded-xl p-4 bg-[#111a3e] shadow-lg border border-[#1f1641] transition hover:border-primary hover:scale-[1.02] duration-200">
+                        class="flex items-center rounded-xl p-4 bg-surface/80 backdrop-blur-md shadow-lg border border-surface-border transition hover:border-primary hover:shadow-primary/25 hover:scale-[1.02] duration-200">
                         <div class="w-1/4 flex justify-center">
                             <div
                                 class="w-32 h-32 rounded-lg overflow-hidden bg-white flex items-center justify-center shrink-0">

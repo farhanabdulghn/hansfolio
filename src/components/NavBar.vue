@@ -1,5 +1,6 @@
 <template>
-    <header class="flex justify-between items-center p-6 relative z-20">
+    <header
+        class="sticky top-0 z-40 flex justify-between items-center p-6 backdrop-blur-md bg-background/70 border-b border-white/10">
         <div>
             <img src="/assets/icons/logo.png" alt="Farhan Abdul Ghani" class="h-20 w-auto">
         </div>
@@ -15,7 +16,7 @@
                 </svg>
             </button>
         </div>
-        <nav :class="['fixed inset-0 z-20 flex flex-col items-center justify-center bg-[#111827] md:relative md:bg-transparent md:flex md:justify-between md:flex-row',
+        <nav :class="['fixed inset-0 z-30 flex flex-col items-center justify-center bg-background/80 backdrop-blur-lg md:relative md:bg-transparent md:backdrop-blur-none md:flex md:justify-between md:flex-row',
             isMenuOpen ? 'block' : 'hidden'
         ]">
             <ul class="flex flex-col items-center space-y-5 md:flex-row md:space-x-5 md:space-y-0">
@@ -28,7 +29,7 @@
                 </li>
                 <li class="relative" v-click-outside="closeLangMenu">
                     <button type="button" @click="isLangOpen = !isLangOpen"
-                        class="flex items-center gap-2 px-4 py-2 rounded-full bg-[#111a3e] border border-[#1f1641] text-white text-sm md:text-xs transition hover:border-primary">
+                        class="flex items-center gap-2 px-4 py-2 rounded-full bg-surface/80 backdrop-blur border border-surface-border text-white text-sm md:text-xs transition hover:border-primary hover:shadow-primary/30 hover:shadow-lg">
                         <span class="text-base leading-none">{{ currentLanguage.flag }}</span>
                         <span class="uppercase tracking-wide">{{ currentLanguage.code }}</span>
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"
@@ -44,10 +45,10 @@
                         leave-active-class="transition ease-in duration-100"
                         leave-from-class="opacity-100 translate-y-0" leave-to-class="opacity-0 -translate-y-1">
                         <ul v-if="isLangOpen"
-                            class="absolute md:right-0 mt-2 min-w-36 rounded-xl bg-[#111a3e] border border-[#1f1641] shadow-lg overflow-hidden z-30">
+                            class="absolute md:right-0 mt-2 min-w-36 rounded-xl bg-surface/90 backdrop-blur-md border border-surface-border shadow-lg shadow-primary/10 overflow-hidden z-30">
                             <li v-for="lang in languages" :key="lang.code">
                                 <button type="button" @click="selectLocale(lang.code)"
-                                    class="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-left text-white transition hover:bg-[#1a1650]"
+                                    class="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-left text-white transition hover:bg-surface-hover"
                                     :class="{ 'bg-linear-to-r from-primary/20 to-secondary/20': currentLocale === lang.code }">
                                     <span class="text-base leading-none">{{ lang.flag }}</span>
                                     <span>{{ lang.name }}</span>

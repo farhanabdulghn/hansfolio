@@ -1,6 +1,6 @@
 <template>
     <section class="text-white mt-20 overflow-hidden" id="contact">
-        <h2 class="text-4xl font-bold text-white text-left mb-4 px-4 xl:pl-16">{{ t("title") }}</h2>
+        <h2 class="text-4xl font-bold text-white text-left mb-4 px-4 xl:pl-16" data-aos="fade-down">{{ t("title") }}</h2>
         <div class="grid md:grid-cols-2 gap-4 relative px-4 xl:px-16 mt-8 items-center" data-aos="zoom-in-up">
             <div>
                 <p class="text-[#adb7be]">
@@ -84,13 +84,13 @@
                             :placeholder="t('form.messagePlaceholder')" name="message" required></textarea>
                     </div>
                     <button type="submit"
-                        class="z-1 w-[100%!important] px-6 md:px-7 py-3 rounded-full sm:w-max flex justify-center text-white bg-primary border-2 border-transparent">
+                        class="z-1 w-[100%!important] px-6 md:px-7 py-3 rounded-full sm:w-max flex justify-center text-white bg-linear-to-r from-primary to-secondary shadow-lg shadow-primary/30 border-2 border-transparent transition hover:brightness-110 hover:shadow-primary/50">
                         {{ t("form.submit") }}
                     </button>
                 </form>
             </div>
             <div
-                class="absolute -top-16 left-0 h-32 w-48 sm:h-40 sm:w-64 md:h-48 md:w-80 -z-10 pointer-events-none rounded-full bg-linear-to-tr from-[#570cac] to-primary opacity-25 blur-2xl">
+                class="absolute -top-16 left-0 h-32 w-48 sm:h-40 sm:w-64 md:h-48 md:w-80 -z-10 pointer-events-none rounded-full bg-linear-to-tr from-accent-800 to-primary opacity-25 blur-2xl">
             </div>
         </div>
     </section>

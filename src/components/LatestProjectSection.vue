@@ -1,7 +1,7 @@
 <template>
   <section class="text-white mt-20" id="projects">
     <div class="px-4 xl:pl-16">
-      <div class="mb-4 md:flex md:justify-between xl:pr-16">
+      <div class="mb-4 md:flex md:justify-between xl:pr-16" data-aos="fade-down">
         <h2 class="text-4xl font-bold text-white">{{ t("title") }}</h2>
         <div class="flex space-x-4 mb-4 mt-5 md:mt-0">
           <button :class="{
@@ -47,7 +47,7 @@
               </button>
             </div>
           </div>
-          <div class="text-white rounded-b-xl mt-3 bg-[#111a3e] shadow-lg border border-[#1f1641] py-6 px-4">
+          <div class="text-white rounded-b-xl mt-3 bg-surface/80 backdrop-blur-md shadow-lg border border-surface-border py-6 px-4">
             <h3 class="text-lg font-semibold lg:text-xl">
               {{ project.title }}
             </h3>
@@ -116,7 +116,8 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, nextTick, ref, watch } from "vue";
+import Aos from "aos";
 import { useSectionT } from "@/composables/useSectionT";
 
 const t = useSectionT("latestProjectSection");
@@ -274,5 +275,10 @@ const filteredProjects = computed(() => {
     (project) =>
       project.category.toLowerCase() === selectedCategory.value.toLowerCase(),
   );
+});
+
+watch(selectedCategory, async () => {
+  await nextTick();
+  Aos.refresh();
 });
 </script>

@@ -1,14 +1,14 @@
 <template>
     <section class="text-white mt-20" id="about">
         <div class="absolute z-0 top-372 inset-x-0 h-64 flex items-start">
-            <div class="h-24 w-64 bg-linear-to-br from-primary via-secondary blur-2xl to-[#570cac] opacity-20"></div>
+            <div class="h-24 w-64 bg-linear-to-br from-primary via-secondary blur-2xl to-accent-800 opacity-20"></div>
         </div>
         <div class="md:grid md:grid-cols-2 gap-8 items-center py-8 px-4 xl:gap-16 sm:py-16 xl:px-16 z-1">
             <div data-aos="flip-right">
                 <h2 class="text-4xl font-bold text-white text-left mb-8">{{ t("titleEdu") }}</h2>
                 <div class="space-y-8 py-8">
                     <div v-for="(education, index) in educations" :key="education.school"
-                        class="flex items-center md:w-[80%] w-full p-5 rounded-xl bg-[#111a3e] shadow-lg border border-[#1f1641]">
+                        class="flex items-center md:w-[80%] w-full p-5 rounded-xl bg-surface/80 backdrop-blur-md shadow-lg border border-surface-border">
                         <div class="w-1/4">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
                                 class="w-14 h-14 text-white">
@@ -39,7 +39,7 @@
                 <div class="flex justify-center items-center pt-8">
                     <div ref="statsRef" class="grid grid-cols-3 gap-4 max-w-lg">
                         <div v-for="(stat, index) in stats" :key="stat.labelKey"
-                            class="text-center rounded-xl bg-[#111a3e] shadow-lg border border-[#1f1641] p-3">
+                            class="text-center rounded-xl bg-surface/80 backdrop-blur-md shadow-lg border border-surface-border p-3">
                             <h3 class="text-white font-bold text-xl sm:text-2xl lg:text-3xl">
                                 +{{ displayedValues[index] }}
                             </h3>

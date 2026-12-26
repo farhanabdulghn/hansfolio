@@ -1,8 +1,8 @@
 <template>
     <section class="relative w-full" data-aos="zoom-in-up">
         <div class="absolute top-0 inset-x-0 h-64 flex items-start">
-            <div class="h-24 w-2/3 bg-linear-to-br from-[#570cac] blur-2xl invisible opacity-40"></div>
-            <div class="h-20 w-3/5 bg-linear-to-e from-[#670ccf] opacity-40 blur-2xl"></div>
+            <div class="h-24 w-2/3 bg-linear-to-br from-accent-800 blur-2xl invisible opacity-40"></div>
+            <div class="h-20 w-3/5 bg-linear-to-e from-accent-600 opacity-40 blur-2xl"></div>
         </div>
         <div class="w-full px-5 sm:px-8 md:px-12 lg:px-8 max-w-5xl lg:max-w-7xl mx-auto relative">
             <div
@@ -11,7 +11,7 @@
                     <div class="text-center lg:text-left">
                         <h1 class="pt-4 text-white font-bold text-4xl md:text-5xl lg:text-6xl">
                             {{ t("hi") }} <span
-                                class="text-transparent bg-clip-text bg-linear-to-r from-primary to-pink-500">
+                                class="text-transparent bg-clip-text bg-linear-to-r from-primary to-secondary">
                                 Farhan
                             </span>🤙🏻
                         </h1>
@@ -23,21 +23,21 @@
                         <button
                             class="px-6 md:px-7 py-3 rounded-full relative group w-full sm:w-max flex justify-center">
                             <span
-                                class="absolute inset-0 rounded-3xl group-hover:scale-105 origin-center transition-all ease-in-out bg-primary border-2 border-transparent"></span>
+                                class="absolute inset-0 rounded-3xl group-hover:scale-105 origin-center transition-all ease-in-out bg-linear-to-r from-primary to-secondary shadow-lg shadow-primary/40 border-2 border-transparent"></span>
                             <span class="relative flex items-center justify-center text-white">{{
                                 t("actions.hireMe") }}</span>
                         </button>
                         <div class="relative" @mouseenter="showMenu = true" @mouseleave="showMenu = false">
                             <button
-                                class="border border-primary px-6 md:px-7 py-3 rounded-full relative group w-full sm:w-max flex justify-center">
+                                class="border border-primary/70 backdrop-blur-sm px-6 md:px-7 py-3 rounded-full relative group w-full sm:w-max flex justify-center transition hover:border-primary hover:bg-primary/10">
                                 <div class="flex items-center">
                                     <svg class="download-icon" width="18" height="22" viewBox="0 0 18 22" fill="none"
                                         xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M13 9L9 13M9 13L5 9M9 13V1" stroke="#f59e0b" stroke-width="2"
+                                        <path d="M13 9L9 13M9 13L5 9M9 13V1" stroke="#f97316" stroke-width="2"
                                             stroke-linecap="round" stroke-linejoin="round" />
                                         <path
                                             d="M1 17V18C1 18.7956 1.31607 19.5587 1.87868 20.1213C2.44129 20.6839 3.20435 21 4 21H14C14.7956 21 15.5587 20.6839 16.1213 20.1213C16.6839 19.5587 17 18.7956 17 18V17"
-                                            stroke="#f59e0b" stroke-width="2" stroke-linecap="round" />
+                                            stroke="#f97316" stroke-width="2" stroke-linecap="round" />
                                     </svg>
                                     <span class="pl-2 text-primary">{{ t("actions.downloadResume") }}</span>
                                 </div>
@@ -47,17 +47,17 @@
                                 leave-active-class="transition ease-in duration-100"
                                 leave-from-class="opacity-100 translate-y-0" leave-to-class="opacity-0 -translate-y-1">
                                 <div v-if="showMenu"
-                                    class="absolute top-12 left-0 w-max rounded-xl bg-[#111a3e] border border-[#1f1641] shadow-lg overflow-hidden z-50">
+                                    class="absolute top-12 left-0 w-max rounded-xl bg-surface/90 backdrop-blur-md border border-surface-border shadow-lg shadow-primary/10 overflow-hidden z-50">
                                     <button @click="openResumePreview"
-                                        class="block px-4 py-2.5 w-full text-left text-white text-sm transition hover:bg-[#1a1650]">
+                                        class="block px-4 py-2.5 w-full text-left text-white text-sm transition hover:bg-surface-hover">
                                         {{ t("actions.previewCv") }}
                                     </button>
                                     <a :href="resumePath" :download="resume"
-                                        class="block px-4 py-2.5 w-full text-left text-white text-sm transition hover:bg-[#1a1650]">
+                                        class="block px-4 py-2.5 w-full text-left text-white text-sm transition hover:bg-surface-hover">
                                         {{ t("actions.downloadCv") }}
                                     </a>
                                     <button @click="downloadPortfolio"
-                                        class="block px-4 py-2.5 w-full text-left text-white text-sm transition hover:bg-[#1a1650]">
+                                        class="block px-4 py-2.5 w-full text-left text-white text-sm transition hover:bg-surface-hover">
                                         {{ t("actions.downloadPortfolio") }}
                                     </button>
                                 </div>
@@ -68,10 +68,10 @@
                 <div class="lg:h-full md:flex">
                     <div class="flex w-full h-96 min-h-96 lg:min-h-[none] lg:w-full lg:h-full items-center relative">
                         <div
-                            class="absolute z-0 top-1/2 -translate-y-1/2 w-5/6 right-0 h-[calc(80%+20px)] bg-linear-to-tr opacity-25 from-[#570cac] to-primary blur-2xl">
+                            class="absolute z-0 top-1/2 -translate-y-1/2 w-5/6 right-0 h-[calc(80%+20px)] bg-linear-to-tr opacity-25 from-accent-800 to-primary blur-2xl">
                         </div>
                         <div
-                            class="absolute h-full z-10 p-2 -translate-y-1/2 top-1/2 lg:right-3 md:right-40 sm:right-16 rounded-full shadow-lg border border-primary">
+                            class="absolute h-full z-10 p-2 -translate-y-1/2 top-1/2 lg:right-3 md:right-40 sm:right-16 rounded-full shadow-lg shadow-primary/40 border border-primary/70">
                             <img src="/assets/images/top_picture.jpg" alt="Farhan Abdul Ghani" width="500" height="auto"
                                 loading="lazy" class="w-full h-full rounded-full object-cover">
                         </div>
@@ -89,7 +89,7 @@
                 enter-to-class="opacity-100 scale-100" leave-active-class="transition ease-in duration-150"
                 leave-from-class="opacity-100 scale-100" leave-to-class="opacity-0 scale-95">
                 <div v-if="showModal"
-                    class="relative bg-[#111a3e] border border-[#1f1641] rounded-xl shadow-lg p-6 w-11/12 max-w-sm sm:max-w-md md:max-w-lg lg:max-w-xl overflow-y-auto">
+                    class="relative bg-surface/95 backdrop-blur-md border border-surface-border rounded-xl shadow-lg shadow-primary/10 p-6 w-11/12 max-w-sm sm:max-w-md md:max-w-lg lg:max-w-xl overflow-y-auto">
                     <button @click="closeModal"
                         class="absolute top-4 right-4 text-[#adb7be] hover:text-white transition text-2xl leading-none">
                         &times;
@@ -101,7 +101,7 @@
                     <div class="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:justify-center">
                         <button v-for="(format, index) in fileFormats" :key="index"
                             @click="downloadPortfolioFile(format)" :class="getButtonClass(format)"
-                            class="px-4 py-3 rounded-xl bg-[#0d1330] border border-[#1f1641] text-sm font-semibold transition duration-200 hover:scale-[1.02] text-center">
+                            class="px-4 py-3 rounded-xl bg-[#0d1330] border border-surface-border text-sm font-semibold transition duration-200 hover:scale-[1.02] text-center">
                             {{ t("actions.downloadFormat", { format: format.toUpperCase() }) }}
                         </button>
                     </div>
@@ -122,7 +122,7 @@
                 enter-to-class="opacity-100 scale-100" leave-active-class="transition ease-in duration-150"
                 leave-from-class="opacity-100 scale-100" leave-to-class="opacity-0 scale-95">
                 <div v-if="showResumePreview"
-                    class="relative bg-[#111a3e] border border-[#1f1641] rounded-xl shadow-lg p-4 sm:p-6 w-11/12 max-w-3xl">
+                    class="relative bg-surface/95 backdrop-blur-md border border-surface-border rounded-xl shadow-lg shadow-primary/10 p-4 sm:p-6 w-11/12 max-w-3xl">
                     <button @click="closeResumePreview"
                         class="absolute top-3 right-3 text-[#adb7be] hover:text-white transition text-2xl leading-none z-10">
                         &times;
@@ -142,7 +142,7 @@
                             {{ t("resumePreview.openLink") }}
                         </a>
                     </div>
-                    <div class="w-full rounded-lg overflow-hidden border border-[#1f1641]">
+                    <div class="w-full rounded-lg overflow-hidden border border-surface-border">
                         <iframe :src="resumeFliplinkUrl" :title="t('resumePreview.title')" width="100%"
                             height="600" allowfullscreen class="block border-0"></iframe>
                     </div>
@@ -153,8 +153,6 @@
 </template>
 
 <script setup lang="ts">
-import Aos from 'aos';
-import 'aos/dist/aos.css';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useSectionT } from '@/composables/useSectionT';
@@ -164,8 +162,6 @@ type LangCode = 'en' | 'id';
 
 const { locale } = useI18n();
 const t = useSectionT('heroSection');
-
-Aos.init();
 
 const resume = ref<string>('Resume_Farhan_Abdul_Ghani.pdf');
 const resumeFliplinkUrl = ref<string>('https://go.fliplink.me/view/048C2B19-37F4-4579-B60A-EF8D695EA2E5');
