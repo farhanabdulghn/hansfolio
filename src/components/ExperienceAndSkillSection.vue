@@ -43,7 +43,7 @@
                         <div class="w-3/4 pl-4">
                             <h3
                                 class="text-2xl font-semibold uppercase text-transparent bg-clip-text bg-linear-to-r from-primary to-secondary">
-                                {{ experience.role }}
+                                {{ t(`roles.${experience.roleKey}`) }}
                             </h3>
                             <p class="text-white">{{ experience.company }}</p>
                             <p class="text-white">
@@ -64,7 +64,7 @@ import { useSectionT } from "@/composables/useSectionT";
 const t = useSectionT("experienceAndSkillSection");
 
 interface Experience {
-    role: string;
+    roleKey: string;
     company: string;
     logoSlug: string;
     logo: string;
@@ -72,7 +72,7 @@ interface Experience {
 }
 
 interface BuildExperienceParams {
-    role: string;
+    roleKey: string;
     company: string;
     logoSlug: string;
     linkedinSlug: string;
@@ -89,12 +89,12 @@ const logoBase = "/hansfolio/assets/icons/companies";
 const linkedinBase = "https://www.linkedin.com/company";
 
 const buildExperience = ({
-    role,
+    roleKey,
     company,
     logoSlug,
     linkedinSlug,
 }: BuildExperienceParams): Experience => ({
-    role,
+    roleKey,
     company,
     logoSlug,
     logo: `${logoBase}/${logoSlug}.webp`,
@@ -103,31 +103,31 @@ const buildExperience = ({
 
 const experiences = ref([
     buildExperience({
-        role: "Mobile Developer",
+        roleKey: "mobileDeveloper",
         company: "PT Mitra Cerdas Nusantara",
         logoSlug: "mcn",
         linkedinSlug: "pt-m-c-n",
     }),
     buildExperience({
-        role: "Mobile Developer",
+        roleKey: "mobileDeveloper",
         company: "Kabayan Consulting",
         logoSlug: "kabayan",
         linkedinSlug: "kabayan-consulting",
     }),
     buildExperience({
-        role: "Mobile Developer",
+        roleKey: "mobileDeveloper",
         company: "PT. Aesthetic Teknologi Indonesia",
         logoSlug: "aestech",
         linkedinSlug: "aestech-official",
     }),
     buildExperience({
-        role: "Mobile Developer",
+        roleKey: "mobileDeveloper",
         company: "PT. Ruang Konsul Indonesia",
         logoSlug: "konsulin",
         linkedinSlug: "pt-ruang-konsul-indonesia",
     }),
     buildExperience({
-        role: "Intern Full-stack Developer",
+        roleKey: "fullstackDeveloperIntern",
         company: "PT. Bejana Investidata Globalindo",
         logoSlug: "bigio",
         linkedinSlug: "bejanainovasi",

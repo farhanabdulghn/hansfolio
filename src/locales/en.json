@@ -1,6 +1,6 @@
 {
   "navBar": {
-    "service": "Service",
+    "service": "Services",
     "aboutMe": "About Me",
     "skills": "Skills",
     "projects": "Projects",
@@ -8,10 +8,18 @@
   },
   "heroSection": {
     "hi": "Hi, I'm",
-    "desc": "Flutter Mobile Developer focused on developing modern, scalable, and high-performance mobile applications. Experienced with Clean Architecture, Riverpod, BLoC, REST APIs, Firebase, and responsive UI development. Passionate about building reliable products with clean, maintainable code",
+    "desc": "Flutter Mobile Developer crafting modern, scalable, and high-performance mobile experiences. I build with Clean Architecture, Riverpod, BLoC, REST APIs, and Firebase—shipping reliable products through clean, maintainable code.",
+    "actions": {
+      "hireMe": "Hire Me",
+      "downloadResume": "Download Resume",
+      "previewCv": "Preview CV",
+      "downloadCv": "Download CV",
+      "downloadPortfolio": "Download Portfolio",
+      "downloadFormat": "Download {format}"
+    },
     "modal": {
-      "title": "Choose File Format",
-      "subtitle": "Please select the format for the portfolio file:",
+      "title": "Choose a Portfolio Format",
+      "subtitle": "Pick the file format that works best for you:",
       "cancel": "Cancel"
     },
     "resumePreview": {
@@ -21,15 +29,15 @@
     }
   },
   "serviceSection": {
-    "title": "My Services",
+    "title": "How I Can Help",
     "services": {
       "mobileDeveloper": {
-        "name": "Mobile Developer",
-        "description": "Develop mobile applications using Flutter for cross-platform development."
+        "name": "Mobile App Development",
+        "description": "Crafting cross-platform mobile experiences with Flutter—fast, polished, and built to scale across Android and iOS."
       },
       "webDevelopment": {
         "name": "Web Development",
-        "description": "Build modern web applications using Vue.js for dynamic user interfaces."
+        "description": "Creating modern, responsive web applications with Vue.js, focused on smooth interactions and maintainable architecture."
       }
     }
   },
@@ -46,14 +54,23 @@
         "years": "Aug 2020 - Dec 2023"
       }
     ],
-    "desc": "I am a professional in the field of information technology with experience in software development. Since starting my career in the IT world, I have been involved in various projects that help companies and clients improve operational efficiency through technology-driven solutions. I am passionate about continuous learning and personal development, and I aim to contribute my best to every project I work on. With over 3+ years of experience, I possess skills in project management, software development, and implementing innovative technology solutions."
+    "desc": "I'm a software developer with 3+ years of experience turning complex problems into practical, technology-driven solutions. I enjoy clean architecture, collaborative delivery, and continuous learning—always aiming to ship products that are reliable, useful, and built to last.",
+    "stats": {
+      "happyClients": "Happy Clients",
+      "projects": "Projects",
+      "yearsExperience": "Years of Experience"
+    }
   },
   "experienceAndSkillSection": {
     "titleSkill": [
       "My",
       "Skills"
     ],
-    "titleExperience": "My Experiences",
+    "titleExperience": "Work Experience",
+    "roles": {
+      "mobileDeveloper": "Mobile Developer",
+      "fullstackDeveloperIntern": "Full-stack Developer Intern"
+    },
     "periods": {
       "mcn": "Nov 2026 - Present",
       "kabayan": "Aug 2026 - Nov 2026",
@@ -63,25 +80,35 @@
     }
   },
   "techStackSection": {
-    "title": "Currently Learning",
-    "subtitle": "Technologies and tools I'm actively exploring right now to keep growing as a developer."
+    "title": "Currently Exploring",
+    "subtitle": "Technologies and tools I'm actively learning to keep growing as a developer."
   },
   "latestProjectSection": {
-    "title": "My Latest Projects",
-    "all": "all",
+    "title": "Projects I've Built",
+    "categories": {
+      "all": "All",
+      "mobileApp": "Mobile Apps",
+      "webDevelopment": "Web Apps"
+    },
+    "preview": {
+      "close": "Close preview",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "reset": "Reset"
+    },
     "projectDescriptions": {
-      "quranAlBarkah": "A digital Quran application that offers complete features such as translations, audio recitations, prayer times, and Qibla direction to support daily worship, and is officially published on the Google Play Store.",
-      "aeslineDisplay": "A digital queue management application for Android/Google TV that displays real-time queue numbers with multiple queue types, features automated audio call announcements, and supports content playback from YouTube or local storage (including flash drives), and is officially published on the Google Play Store.",
-      "qrGuestBook": "A QR-based digital guest book application that allows users to check in via QR scanning or manual entry, and supports guest data printing for documentation purposes.",
-      "beningsApp": "A business application designed to manage Purchase Orders (PO), Sales Orders (SO), Delivery Orders, and shipment tracking in an integrated system to streamline operational and distribution processes.",
-      "aestechCustomer": "A customer service application that enables users to order products, book services, take digital queue numbers, track nearby locations, download digital membership cards, and receive real-time notifications within a single integrated platform."
+      "quranAlBarkah": "A complete digital Quran companion with translations, recitations, prayer times, and Qibla direction—built to make daily worship simple and published on Google Play.",
+      "aeslineDisplay": "A real-time queue management app for Android/Google TV with multiple queue types, automatic audio announcements, and YouTube or local-media playback, published on Google Play.",
+      "qrGuestBook": "A QR-powered digital guestbook for fast check-in via QR scan or manual entry, complete with printable guest records for documentation.",
+      "beningsApp": "An integrated business app for managing Purchase Orders, Sales Orders, Delivery Orders, and shipment tracking in one streamlined workflow.",
+      "aestechCustomer": "A unified customer app for ordering products, booking services, taking digital queue numbers, finding nearby locations, downloading membership cards, and receiving real-time updates."
     }
   },
   "certificateSection": {
-    "title": "Licenses & Certifications",
+    "title": "Certificates & Achievements",
     "issued": "Issued",
     "credentialId": "Credential ID",
-    "showCredential": "Show credential",
+    "showCredential": "View Credential",
     "certificates": {
       "engineeringAward": {
         "title": "Engineering Professional Development Award",
@@ -96,13 +123,31 @@
         "issueDate": "Jul 2026"
       },
       "claudeCertification": {
-        "title": "Claude",
+        "title": "Claude Certification",
         "issueDate": "Jul 2026"
       }
     }
   },
   "contactSection": {
-    "title": "Let's Connect",
-    "desc": "I'm here to help. Whether you have questions or want to discuss how we can collaborate, feel free to reach out through any of the options below. I'm always ready to listen and provide the best solutions for your needs. Get in touch now, I'd love to hear your story!"
+    "title": "Let's Start a Conversation",
+    "desc": "Have a project in mind, a role to fill, or just want to say hi? Pick a channel below or send me a quick message—I'll get back to you soon.",
+    "form": {
+      "emailLabel": "Email",
+      "emailPlaceholder": "name@example.com",
+      "subjectLabel": "Subject",
+      "subjectPlaceholder": "Project inquiry",
+      "messageLabel": "Message",
+      "messagePlaceholder": "Tell me about your project...",
+      "submit": "Send Message",
+      "fromLabel": "From",
+      "defaultSubject": "New message from {email}"
+    }
+  },
+  "footerSection": {
+    "copyright": "© {year} Farhan Abdul Ghani. All rights reserved."
+  },
+  "common": {
+    "backToTop": "Back to top",
+    "loading": "Loading"
   }
 }

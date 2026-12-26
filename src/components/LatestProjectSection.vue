@@ -2,14 +2,14 @@
   <section class="text-white mt-20" id="projects">
     <div class="px-4 xl:pl-16">
       <div class="mb-4 md:flex md:justify-between xl:pr-16">
-        <h2 class="text-4xl font-bold text-white">My Latest Projects</h2>
+        <h2 class="text-4xl font-bold text-white">{{ t("title") }}</h2>
         <div class="flex space-x-4 mb-4 mt-5 md:mt-0">
           <button :class="{
-            'text-primary': selectedCategory === category,
-            'text-white': selectedCategory !== category,
-          }" class="hover:text-primary" v-for="category in ['all', 'Web Development', 'Mobile App']" :key="category"
-            @click="selectedCategory = category">
-            {{ category }}
+            'text-primary': selectedCategory === category.value,
+            'text-white': selectedCategory !== category.value,
+          }" class="hover:text-primary" v-for="category in categoryFilters" :key="category.value"
+            @click="selectedCategory = category.value">
+            {{ t(category.labelKey) }}
           </button>
         </div>
       </div>
@@ -71,7 +71,8 @@
       <div v-if="previewProject" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80"
         @click.self="closePreview">
         <div class="relative max-w-3xl w-full mx-4">
-          <button class="absolute -top-10 right-0 text-white text-3xl hover:text-gray-300" @click="closePreview">
+          <button class="absolute -top-10 right-0 text-white text-3xl hover:text-gray-300"
+            :aria-label="t('preview.close')" @click="closePreview">
             &times;
           </button>
           <div class="overflow-hidden max-h-[70vh] flex items-center justify-center rounded-xl select-none" :class="isDragging
@@ -90,7 +91,7 @@
             {{ previewProject.title }}
           </p>
           <div class="flex items-center justify-center gap-3 mt-3">
-            <button @click="zoomOut" :disabled="zoomLevel <= 0.5"
+            <button @click="zoomOut" :disabled="zoomLevel <= 0.5" :aria-label="t('preview.zoomOut')"
               class="h-9 w-9 flex items-center justify-center rounded-full border-2 border-[#ADB7BE] hover:border-white text-white disabled:opacity-30 disabled:cursor-not-allowed text-xl font-bold">
               −
             </button>
@@ -98,14 +99,14 @@
               class="px-3 py-1 rounded-full border-2 border-[#ADB7BE] hover:border-white text-white text-sm">
               {{ Math.round(zoomLevel * 100) }}%
             </button>
-            <button @click="zoomIn" :disabled="zoomLevel >= 3"
+            <button @click="zoomIn" :disabled="zoomLevel >= 3" :aria-label="t('preview.zoomIn')"
               class="h-9 w-9 flex items-center justify-center rounded-full border-2 border-[#ADB7BE] hover:border-white text-white disabled:opacity-30 disabled:cursor-not-allowed text-xl font-bold">
               +
             </button>
-            <button @click="zoomReset" :disabled="zoomLevel === 1 && translateX === 0 && translateY === 0
-              "
+            <button @click="zoomReset" :disabled="zoomLevel === 1 && translateX === 0 && translateY === 0"
+              :aria-label="t('preview.reset')"
               class="px-3 py-1 rounded-full border-2 border-[#ADB7BE] hover:border-white text-white text-sm disabled:opacity-30 disabled:cursor-not-allowed">
-              Reset
+              {{ t("preview.reset") }}
             </button>
           </div>
         </div>
@@ -136,6 +137,12 @@ interface DragPosition {
 }
 
 type CategoryFilter = 'all' | 'Mobile App' | 'Web Development';
+
+const categoryFilters: { value: CategoryFilter; labelKey: string }[] = [
+  { value: 'all', labelKey: 'categories.all' },
+  { value: 'Mobile App', labelKey: 'categories.mobileApp' },
+  { value: 'Web Development', labelKey: 'categories.webDevelopment' },
+];
 
 const previewProject = ref<Project | null>(null);
 const zoomLevel = ref(1);

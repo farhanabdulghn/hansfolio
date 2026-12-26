@@ -1,110 +1,153 @@
 {
   "navBar": {
     "service": "Layanan",
-    "aboutMe": "Tentang saya",
-    "skills": "Skill",
-    "projects": "Project",
+    "aboutMe": "Tentang Saya",
+    "skills": "Keahlian",
+    "projects": "Proyek",
     "contact": "Kontak"
   },
   "heroSection": {
-    "hi": "Hallo, saya",
-    "desc": "Flutter Mobile Developer dengan keahlian dalam membangun aplikasi mobile modern yang scalable dan berkinerja tinggi. Berpengalaman menggunakan Clean Architecture, Riverpod, BLoC, REST API, Firebase, serta mengembangkan antarmuka yang responsif dan mudah dipelihara. Berkomitmen menghadirkan solusi yang efisien, andal, dan berkualitas",
+    "hi": "Halo, saya",
+    "desc": "Flutter Mobile Developer yang fokus membangun pengalaman mobile modern, scalable, dan berkinerja tinggi. Saya menggunakan Clean Architecture, Riverpod, BLoC, REST API, dan Firebase untuk menghadirkan produk yang andal lewat kode yang bersih dan mudah dipelihara.",
+    "actions": {
+      "hireMe": "Rekrut Saya",
+      "downloadResume": "Unduh Resume",
+      "previewCv": "Pratinjau CV",
+      "downloadCv": "Unduh CV",
+      "downloadPortfolio": "Unduh Portofolio",
+      "downloadFormat": "Unduh {format}"
+    },
     "modal": {
-      "title": "Pilih Format File",
-      "subtitle": "Pilih format untuk file portofolio:",
+      "title": "Pilih Format Portofolio",
+      "subtitle": "Pilih format file yang paling cocok untuk Anda:",
       "cancel": "Batal"
     },
     "resumePreview": {
-      "title": "Preview Resume",
+      "title": "Pratinjau Resume",
       "openLink": "Buka Link",
       "openLinkTitle": "Buka di tab baru"
     }
   },
   "serviceSection": {
-    "title": "Layanan Saya",
-    "list": [
-      {
-        "name": "Pengembang Mobile",
-        "description": "Mengembangkan aplikasi mobile menggunakan Flutter untuk pengembangan lintas platform."
+    "title": "Cara Saya Bisa Membantu",
+    "services": {
+      "mobileDeveloper": {
+        "name": "Pengembangan Aplikasi Mobile",
+        "description": "Membangun pengalaman mobile lintas platform dengan Flutter—cepat, rapi, dan siap berkembang di Android maupun iOS."
       },
-      {
+      "webDevelopment": {
         "name": "Pengembangan Web",
-        "description": "Membangun aplikasi web modern menggunakan Vue.js untuk antarmuka pengguna yang dinamis."
+        "description": "Menciptakan aplikasi web modern dan responsif dengan Vue.js, dengan fokus pada interaksi yang halus dan arsitektur yang mudah dipelihara."
       }
-    ]
+    }
   },
   "aboutSection": {
     "titleEdu": "Pendidikan Saya",
     "titleAbout": [
-      "Lebih lanjut",
-      "tentang",
+      "Tentang",
+      "diri",
       "saya"
     ],
     "educations": [
       {
         "title": "D3 - Manajemen Informatika",
-        "years": "Aug 2020 - Des 2023"
+        "years": "Agu 2020 - Des 2023"
       }
     ],
-    "desc": "Saya adalah seorang profesional di bidang teknologi informasi dengan pengalaman dalam pengembangan perangkat lunak. Sejak memulai karir saya di dunia IT, saya telah terlibat dalam berbagai proyek yang membantu perusahaan dan klien dalam meningkatkan efisiensi operasional melalui solusi berbasis teknologi. Saya sangat bersemangat untuk terus belajar dan mengembangkan diri, serta memberikan kontribusi terbaik dalam setiap proyek yang saya kerjakan. Dengan lebih dari 3+ tahun pengalaman, saya memiliki keterampilan dalam manajemen proyek, pengembangan perangkat lunak, dan penerapan solusi teknologi yang inovatif."
+    "desc": "Saya developer dengan pengalaman 3+ tahun mengubah masalah kompleks menjadi solusi teknologi yang praktis. Saya menikmati clean architecture, kolaborasi tim, dan continuous learning—selalu berusaha menghadirkan produk yang andal, bermanfaat, dan tahan lama.",
+    "stats": {
+      "happyClients": "Klien Puas",
+      "projects": "Proyek",
+      "yearsExperience": "Tahun Pengalaman"
+    }
   },
   "experienceAndSkillSection": {
     "titleSkill": [
-      "Kemampuan",
+      "Keahlian",
       "Saya"
     ],
-    "titleExperience": "Pengalaman Saya",
+    "titleExperience": "Pengalaman Kerja",
+    "roles": {
+      "mobileDeveloper": "Mobile Developer",
+      "fullstackDeveloperIntern": "Full-stack Developer Intern"
+    },
     "periods": {
       "mcn": "Nov 2026 - Sekarang",
-      "kabayan": "Aug 2026 - Nov 2026",
-      "aestech": "Aug 2023 - Jul 2026",
-      "konsulin": "Jan 2023 - Aug 2023",
-      "bigio": "Aug 2022 - Des 2022"
+      "kabayan": "Agu 2026 - Nov 2026",
+      "aestech": "Agu 2023 - Jul 2026",
+      "konsulin": "Jan 2023 - Agu 2023",
+      "bigio": "Agu 2022 - Des 2022"
     }
   },
   "techStackSection": {
-    "title": "Sedang Dipelajari",
+    "title": "Yang Sedang Saya Pelajari",
     "subtitle": "Teknologi dan tools yang sedang aktif saya pelajari untuk terus berkembang sebagai developer."
   },
   "latestProjectSection": {
-    "title": "Project Terbaru Saya",
-    "projects": {
-      "desc": [
-        "Aplikasi Al-Qur’an digital yang menyediakan fitur lengkap seperti terjemahan, murotal, jadwal sholat, dan arah kiblat untuk menunjang ibadah sehari-hari, serta telah dipublikasikan di Google Play Store",
-        "Aplikasi antrian digital untuk Android/Google TV yang menampilkan nomor antrian secara real-time dengan berbagai jenis antrian, dilengkapi pemanggilan antrian dengan audio otomatis, serta mendukung penayangan konten dari YouTube maupun video lokal (storage/flashdisk), dan telah dipublikasikan di Google Play Store.",
-        "Aplikasi buku tamu digital berbasis QR yang memungkinkan pengguna melakukan check-in dengan scan QR, input manual, serta mendukung fitur pencetakan data tamu untuk kebutuhan dokumentasi",
-        "Aplikasi bisnis yang digunakan untuk mengelola Purchase Order (PO), Sales Order (SO), Delivery Order, serta tracking resi secara terintegrasi untuk mempermudah proses operasional dan distribusi.",
-        "Aplikasi layanan pelanggan yang memungkinkan pengguna melakukan pemesanan produk, booking layanan, mengambil antrian digital, melacak lokasi terdekat, mengunduh member digital, serta menerima notifikasi secara real-time dalam satu platform terintegrasi."
-      ]
+    "title": "Proyek yang Sudah Saya Bangun",
+    "categories": {
+      "all": "Semua",
+      "mobileApp": "Aplikasi Mobile",
+      "webDevelopment": "Aplikasi Web"
     },
-    "all": "semua"
+    "preview": {
+      "close": "Tutup pratinjau",
+      "zoomIn": "Perbesar",
+      "zoomOut": "Perkecil",
+      "reset": "Reset"
+    },
+    "projectDescriptions": {
+      "quranAlBarkah": "Teman digital Al-Qur’an lengkap dengan terjemahan, murotal, jadwal sholat, dan arah kiblat—dirancang agar ibadah harian terasa lebih mudah, dan telah tayang di Google Play Store.",
+      "aeslineDisplay": "Aplikasi manajemen antrian real-time untuk Android/Google TV dengan berbagai jenis antrian, pemanggilan audio otomatis, serta pemutaran konten YouTube atau media lokal, dan telah tayang di Google Play Store.",
+      "qrGuestBook": "Buku tamu digital berbasis QR untuk check-in cepat melalui scan QR atau input manual, lengkap dengan fitur cetak data tamu untuk dokumentasi.",
+      "beningsApp": "Aplikasi bisnis terintegrasi untuk mengelola Purchase Order, Sales Order, Delivery Order, dan pelacakan pengiriman dalam satu alur kerja yang lebih ringkas.",
+      "aestechCustomer": "Aplikasi pelanggan all-in-one untuk memesan produk, booking layanan, mengambil antrian digital, mencari lokasi terdekat, mengunduh kartu member, dan menerima notifikasi real-time."
+    }
   },
   "certificateSection": {
-    "title": "Lisensi & Sertifikasi",
+    "title": "Sertifikat & Pencapaian",
     "issued": "Diterbitkan",
     "credentialId": "ID Kredensial",
-    "showCredential": "Lihat kredensial",
-    "list": [
-      {
-        "title": "Penghargaan Pertumbuhan Profesional Engineering",
+    "showCredential": "Lihat Kredensial",
+    "certificates": {
+      "engineeringAward": {
+        "title": "Penghargaan Pengembangan Profesional Bidang Engineering",
         "issueDate": "Jul 2026"
       },
-      {
+      "claudeVibeCoding": {
         "title": "Claude Vibe Coding",
         "issueDate": "Jul 2026"
       },
-      {
+      "claudeAdvancedWorkflows": {
         "title": "Claude Advanced Workflows",
         "issueDate": "Jul 2026"
       },
-      {
-        "title": "Claude",
+      "claudeCertification": {
+        "title": "Sertifikasi Claude",
         "issueDate": "Jul 2026"
       }
-    ]
+    }
   },
   "contactSection": {
-    "title": "Mari Terhubung",
-    "desc": "Saya di sini untuk membantu. Jika Anda memiliki pertanyaan atau ingin mendiskusikan bagaimana kita dapat berkolaborasi, jangan ragu untuk menghubungi saya melalui salah satu opsi di bawah ini. Saya selalu siap untuk mendengarkan dan memberikan solusi terbaik untuk kebutuhan Anda. Hubungi saya sekarang, saya ingin sekali mendengar cerita Anda!"
+    "title": "Mari Mulai Percakapan",
+    "desc": "Punya proyek, sedang mencari talenta, atau sekadar ingin menyapa? Pilih salah satu kanal di bawah atau kirim pesan singkat—saya akan segera membalas.",
+    "form": {
+      "emailLabel": "Email",
+      "emailPlaceholder": "nama@contoh.com",
+      "subjectLabel": "Subjek",
+      "subjectPlaceholder": "Pertanyaan proyek",
+      "messageLabel": "Pesan",
+      "messagePlaceholder": "Ceritakan proyek Anda...",
+      "submit": "Kirim Pesan",
+      "fromLabel": "Dari",
+      "defaultSubject": "Pesan baru dari {email}"
+    }
+  },
+  "footerSection": {
+    "copyright": "© {year} Farhan Abdul Ghani. Hak cipta dilindungi."
+  },
+  "common": {
+    "backToTop": "Kembali ke atas",
+    "loading": "Memuat"
   }
 }

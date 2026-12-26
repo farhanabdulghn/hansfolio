@@ -38,12 +38,12 @@
                 </p>
                 <div class="flex justify-center items-center pt-8">
                     <div ref="statsRef" class="grid grid-cols-3 gap-4 max-w-lg">
-                        <div v-for="(stat, index) in stats" :key="stat.label"
+                        <div v-for="(stat, index) in stats" :key="stat.labelKey"
                             class="text-center rounded-xl bg-[#111a3e] shadow-lg border border-[#1f1641] p-3">
                             <h3 class="text-white font-bold text-xl sm:text-2xl lg:text-3xl">
                                 +{{ displayedValues[index] }}
                             </h3>
-                            <p class="text-sm sm:text-base text-gray-300">{{ stat.label }}</p>
+                            <p class="text-sm sm:text-base text-gray-300">{{ t(stat.labelKey) }}</p>
                         </div>
                     </div>
                 </div>
@@ -59,7 +59,7 @@ import { useSectionT } from '@/composables/useSectionT';
 const t = useSectionT('aboutSection');
 
 interface Education { school: string; }
-interface Stat { target: number; label: string; }
+interface Stat { target: number; labelKey: string; }
 
 const startDate = new Date(2022, 8);
 
@@ -82,9 +82,9 @@ const educations = ref<Education[]>([
 ])
 
 const stats = ref<Stat[]>([
-    { target: 5, label: 'Happy Client' },
-    { target: 25, label: 'Projects' },
-    { target: yearsExperience.value, label: 'Years Experience' },
+    { target: 5, labelKey: 'stats.happyClients' },
+    { target: 25, labelKey: 'stats.projects' },
+    { target: yearsExperience.value, labelKey: 'stats.yearsExperience' },
 ]);
 
 const displayedValues = ref<number[]>(stats.value.map(() => 0));

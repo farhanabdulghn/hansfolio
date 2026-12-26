@@ -1,6 +1,7 @@
 <template>
     <div class="flex justify-center items-center h-full">
-        <svg class="animate-spin h-16 w-16 text-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <svg class="animate-spin h-16 w-16 text-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+            role="status" :aria-label="t('loading')">
             <defs>
                 <linearGradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" stop-color="#f59e0b" />
@@ -13,3 +14,9 @@
         </svg>
     </div>
 </template>
+
+<script setup lang="ts">
+import { useSectionT } from "@/composables/useSectionT";
+
+const t = useSectionT("common");
+</script>

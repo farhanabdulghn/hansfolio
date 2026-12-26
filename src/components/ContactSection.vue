@@ -63,26 +63,29 @@
                 style="background: #111a3e; width: 100%; height: 400px; border-radius: 20px; overflow: hidden; border: 1px solid#111a3e; backdrop-filter: blur(9px); -webkit-backdrop-filter: blur(9px);">
                 <form class="flex flex-col p-4" data-aos="zoom-in-up" @submit.prevent="sendMessage">
                     <div class="mb-6">
-                        <label for="email" class="text-white block mb-2 text-sm font-medium">email</label>
+                        <label for="email" class="text-white block mb-2 text-sm font-medium">{{
+                            t("form.emailLabel") }}</label>
                         <input type="email" id="email" v-model="form.email"
                             class="bg-[#111827] placeholder-[#9CA2A9] text-gray-100 text-sm rounded-lg block w-full p-2.5"
-                            placeholder="email@gmail.com" name="email" required>
+                            :placeholder="t('form.emailPlaceholder')" name="email" required>
                     </div>
                     <div class="mb-6">
-                        <label for="subject" class="text-white block mb-2 text-sm font-medium">Subject</label>
+                        <label for="subject" class="text-white block mb-2 text-sm font-medium">{{
+                            t("form.subjectLabel") }}</label>
                         <input type="text" id="subject" v-model="form.subject"
                             class="bg-[#111827] placeholder-[#9CA2A9] text-gray-100 text-sm rounded-lg block w-full p-2.5"
-                            placeholder="subject" name="subject">
+                            :placeholder="t('form.subjectPlaceholder')" name="subject">
                     </div>
                     <div class="mb-6">
-                        <label for="message" class="text-white block mb-2 text-sm font-medium">Message</label>
+                        <label for="message" class="text-white block mb-2 text-sm font-medium">{{
+                            t("form.messageLabel") }}</label>
                         <textarea id="message" v-model="form.message"
                             class="bg-[#111827] placeholder-[#9CA2A9] text-gray-100 text-sm rounded-lg block w-full p-2.5"
-                            placeholder="Let's talk about..." name="message" required></textarea>
+                            :placeholder="t('form.messagePlaceholder')" name="message" required></textarea>
                     </div>
                     <button type="submit"
                         class="z-1 w-[100%!important] px-6 md:px-7 py-3 rounded-full sm:w-max flex justify-center text-white bg-primary border-2 border-transparent">
-                        Send Message
+                        {{ t("form.submit") }}
                     </button>
                 </form>
             </div>
@@ -129,10 +132,10 @@ const buildGmailUrl = ({ to, subject = '', body = '' }: GmailUrlParams): string 
 
 const contacts = ref<Contact[]>([
     { id: '12623', title: 'Email', subtitle: myEmail, icon: 'email', onclick(): string { return buildGmailUrl({ to: this.subtitle }); } },
-    { id: '106562', title: 'Github', subtitle: 'farhanabdulghn', icon: 'github', onclick(): string { return `https://github.com/${this.subtitle}`; } },
+    { id: '106562', title: 'GitHub', subtitle: 'farhanabdulghn', icon: 'github', onclick(): string { return `https://github.com/${this.subtitle}`; } },
     { id: '17950', title: 'Google Dev', subtitle: 'farhanabdulghn', icon: 'google-developers', onclick(): string { return `https://g.dev/${this.subtitle}`; } },
-    { id: '16733', title: 'Whatsapp', subtitle: '+6285117115655', icon: 'whatsapp', onclick(): string { return `https://wa.me/${this.subtitle}`; } },
-    { id: '8808', title: 'Linkedin', subtitle: 'farhanabdulghn', icon: 'linkedin', onclick(): string { return `https://www.linkedin.com/in/${this.subtitle}/`; } },
+    { id: '16733', title: 'WhatsApp', subtitle: '+6285117115655', icon: 'whatsapp', onclick(): string { return `https://wa.me/${this.subtitle}`; } },
+    { id: '8808', title: 'LinkedIn', subtitle: 'farhanabdulghn', icon: 'linkedin', onclick(): string { return `https://www.linkedin.com/in/${this.subtitle}/`; } },
     { id: '32309', title: 'Instagram', subtitle: '@farhanabdulghn', icon: 'instagram-new', onclick(): string { return `https://www.instagram.com/${this.subtitle.substring(1)}`; } },
     { id: '118467', title: 'Facebook', subtitle: 'farhan.a.ghani.90', icon: 'facebook-new', onclick(): string { return `https://www.facebook.com/${this.subtitle}`; } },
     { id: 'phOKFKYpe00C', title: 'X', subtitle: 'Farhan180202', icon: 'twitterx', onclick(): string { return `https://x.com/${this.subtitle}`; } },
@@ -141,8 +144,12 @@ const contacts = ref<Contact[]>([
 const form = reactive<ContactForm>({ email: '', subject: '', message: '' });
 
 const sendMessage = (): void => {
-    const body = `Dari: ${form.email}\n\n${form.message}`;
-    const url = buildGmailUrl({ to: myEmail, subject: form.subject || `Pesan dari ${form.email}`, body });
+    const body = `${t('form.fromLabel')}: ${form.email}\n\n${form.message}`;
+    const url = buildGmailUrl({
+        to: myEmail,
+        subject: form.subject || t('form.defaultSubject', { email: form.email }),
+        body,
+    });
     window.open(url, '_blank', 'noopener,noreferrer');
 };
 </script>

@@ -21,7 +21,7 @@
                 <div class="text-center">
                     <h3
                         class="pt-8 text-lg font-semibold uppercase text-transparent bg-clip-text bg-linear-to-r from-primary to-secondary lg:text-xl">
-                        {{ service.name }}
+                        {{ t(`services.${service.slug}.name`) }}
                     </h3>
                     <p class="text-gray pt-4 text-sm group-hover:text-white md:text-base">
                         <span v-html="t(`services.${service.slug}.description`)
@@ -49,12 +49,11 @@ const t = useSectionT("serviceSection");
 
 interface Service {
     icon: "mobile" | "web";
-    name: string;
     slug: string;
 }
 
 const services = ref<Service[]>([
-    { icon: "mobile", name: "Mobile Developer", slug: "mobileDeveloper" },
-    { icon: "web", name: "Web Development", slug: "webDevelopment" },
+    { icon: "mobile", slug: "mobileDeveloper" },
+    { icon: "web", slug: "webDevelopment" },
 ]);
 </script>

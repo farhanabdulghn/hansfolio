@@ -24,7 +24,8 @@
                             class="px-6 md:px-7 py-3 rounded-full relative group w-full sm:w-max flex justify-center">
                             <span
                                 class="absolute inset-0 rounded-3xl group-hover:scale-105 origin-center transition-all ease-in-out bg-primary border-2 border-transparent"></span>
-                            <span class="relative flex items-center justify-center text-white">Hire Me</span>
+                            <span class="relative flex items-center justify-center text-white">{{
+                                t("actions.hireMe") }}</span>
                         </button>
                         <div class="relative" @mouseenter="showMenu = true" @mouseleave="showMenu = false">
                             <button
@@ -38,7 +39,7 @@
                                             d="M1 17V18C1 18.7956 1.31607 19.5587 1.87868 20.1213C2.44129 20.6839 3.20435 21 4 21H14C14.7956 21 15.5587 20.6839 16.1213 20.1213C16.6839 19.5587 17 18.7956 17 18V17"
                                             stroke="#f59e0b" stroke-width="2" stroke-linecap="round" />
                                     </svg>
-                                    <span class="pl-2 text-primary">Download Resume</span>
+                                    <span class="pl-2 text-primary">{{ t("actions.downloadResume") }}</span>
                                 </div>
                             </button>
                             <transition enter-active-class="transition ease-out duration-150"
@@ -49,15 +50,15 @@
                                     class="absolute top-12 left-0 w-max rounded-xl bg-[#111a3e] border border-[#1f1641] shadow-lg overflow-hidden z-50">
                                     <button @click="openResumePreview"
                                         class="block px-4 py-2.5 w-full text-left text-white text-sm transition hover:bg-[#1a1650]">
-                                        Preview CV
+                                        {{ t("actions.previewCv") }}
                                     </button>
                                     <a :href="resumePath" :download="resume"
                                         class="block px-4 py-2.5 w-full text-left text-white text-sm transition hover:bg-[#1a1650]">
-                                        Download CV
+                                        {{ t("actions.downloadCv") }}
                                     </a>
                                     <button @click="downloadPortfolio"
                                         class="block px-4 py-2.5 w-full text-left text-white text-sm transition hover:bg-[#1a1650]">
-                                        Download Portfolio
+                                        {{ t("actions.downloadPortfolio") }}
                                     </button>
                                 </div>
                             </transition>
@@ -71,7 +72,7 @@
                         </div>
                         <div
                             class="absolute h-full z-10 p-2 -translate-y-1/2 top-1/2 lg:right-3 md:right-40 sm:right-16 rounded-full shadow-lg border border-primary">
-                            <img src="/assets/images/top_picture.jpg" alt="Hero pic" width="500" height="auto"
+                            <img src="/assets/images/top_picture.jpg" alt="Farhan Abdul Ghani" width="500" height="auto"
                                 loading="lazy" class="w-full h-full rounded-full object-cover">
                         </div>
                     </div>
@@ -101,7 +102,7 @@
                         <button v-for="(format, index) in fileFormats" :key="index"
                             @click="downloadPortfolioFile(format)" :class="getButtonClass(format)"
                             class="px-4 py-3 rounded-xl bg-[#0d1330] border border-[#1f1641] text-sm font-semibold transition duration-200 hover:scale-[1.02] text-center">
-                            Download {{ format.toUpperCase() }}
+                            {{ t("actions.downloadFormat", { format: format.toUpperCase() }) }}
                         </button>
                     </div>
                     <button @click="closeModal"

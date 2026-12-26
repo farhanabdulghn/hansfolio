@@ -1,7 +1,7 @@
 <template>
     <header class="flex justify-between items-center p-6 relative z-20">
         <div>
-            <img src="/assets/icons/logo.png" alt="logo-hans" class="h-20 w-auto">
+            <img src="/assets/icons/logo.png" alt="Farhan Abdul Ghani" class="h-20 w-auto">
         </div>
         <div class="md:hidden z-30">
             <button type="button" class="block focus:outline-hidden" @click="isMenuOpen = !isMenuOpen">
