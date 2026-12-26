@@ -6,7 +6,7 @@
                 :style="{ width: `${scrollProgress}%` }"></div>
         </div>
         <div class="relative z-50">
-            <img src="/assets/icons/logo.png" alt="Farhan Abdul Ghani" class="h-14 sm:h-20 w-auto">
+            <img src="/assets/icons/logo.png" alt="Farhan Abdul Ghani" width="512" height="512" class="h-14 sm:h-20 w-auto">
         </div>
         <nav id="primary-navigation" :class="['fixed inset-0 z-30 flex flex-col items-center justify-center bg-background/95 backdrop-blur-xl md:relative md:inset-auto md:bg-transparent md:backdrop-blur-none md:flex md:flex-row',
             isMenuOpen ? 'block' : 'hidden'
@@ -27,17 +27,8 @@
                 :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
                 :title="isDark ? 'Light mode' : 'Dark mode'"
                 class="flex items-center justify-center w-9 h-9 rounded-full bg-surface/80 backdrop-blur border border-surface-border text-foreground transition hover:border-primary hover:text-primary hover:shadow-primary/25 hover:shadow-lg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                <svg v-if="isDark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                    class="w-4 h-4 transition-transform duration-300 rotate-0">
-                    <circle cx="12" cy="12" r="4" />
-                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-                </svg>
-                <svg v-else xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                    class="w-4 h-4 transition-transform duration-300 rotate-0">
-                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-                </svg>
+                <PhSun v-if="isDark" class="w-4 h-4 transition-transform duration-300 rotate-0" weight="bold" aria-hidden="true" />
+                <PhMoon v-else class="w-4 h-4 transition-transform duration-300 rotate-0" weight="bold" aria-hidden="true" />
             </button>
             <div class="relative" v-click-outside="closeLangMenu">
                 <button ref="langTriggerRef" type="button"
@@ -49,13 +40,12 @@
                     class="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-full bg-surface/80 backdrop-blur border border-surface-border text-foreground text-xs transition hover:border-primary hover:shadow-primary/30 hover:shadow-lg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                     <span class="text-base leading-none">{{ currentLanguage.flag }}</span>
                     <span class="uppercase tracking-wide">{{ currentLanguage.code }}</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"
+                    <PhCaretDown
                         class="w-3.5 h-3.5 text-foreground-muted transition-transform duration-200"
-                        :class="{ 'rotate-180': isLangOpen }">
-                        <path fill-rule="evenodd"
-                            d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
-                            clip-rule="evenodd" />
-                    </svg>
+                        :class="{ 'rotate-180': isLangOpen }"
+                        weight="bold"
+                        aria-hidden="true"
+                    />
                 </button>
                 <transition enter-active-class="transition ease-out duration-150"
                     enter-from-class="opacity-0 -translate-y-1" enter-to-class="opacity-100 translate-y-0"
@@ -82,12 +72,7 @@
                                 }">
                                 <span class="text-base leading-none">{{ lang.flag }}</span>
                                 <span>{{ lang.name }}</span>
-                                <svg v-if="currentLocale === lang.code" xmlns="http://www.w3.org/2000/svg"
-                                    viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4 ml-auto text-primary">
-                                    <path fill-rule="evenodd"
-                                        d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
-                                        clip-rule="evenodd" />
-                                </svg>
+                                <PhCheck v-if="currentLocale === lang.code" class="w-4 h-4 ml-auto text-primary" weight="bold" aria-hidden="true" />
                             </button>
                         </li>
                     </ul>
@@ -100,14 +85,8 @@
                     aria-controls="primary-navigation"
                     :aria-label="isMenuOpen ? 'Close menu' : 'Open menu'"
                     @click="isMenuOpen = !isMenuOpen">
-                    <svg v-if="isMenuOpen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" class="w-8 h-8">
-                        <path d="M6 6l12 12M18 6L6 18" />
-                    </svg>
-                    <svg v-else xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                        stroke-width="2" stroke-linecap="round" class="w-8 h-8">
-                        <path d="M4 6h16M4 12h16M4 18h16" />
-                    </svg>
+                    <PhX v-if="isMenuOpen" class="w-7 h-7" weight="bold" aria-hidden="true" />
+                    <PhList v-else class="w-7 h-7" weight="bold" aria-hidden="true" />
                 </button>
             </div>
         </div>
@@ -118,6 +97,7 @@
 import { ref, computed, watch, onMounted, onUnmounted, nextTick } from 'vue';
 import { useI18n } from 'vue-i18n';
 import type { ObjectDirective } from 'vue';
+import { PhCaretDown, PhCheck, PhList, PhMoon, PhSun, PhX } from '@phosphor-icons/vue';
 import { useSectionT } from '@/composables/useSectionT';
 import { useTheme } from '@/composables/useTheme';
 

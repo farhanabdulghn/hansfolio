@@ -10,7 +10,7 @@
                 class="grid lg:grid-cols-2 gap-10 xl:gap-14 relative pt-24 lg:max-w-none max-w-2xl md:max-w-3xl mx-auto">
                 <div class="lg:py-6">
                     <div class="text-center lg:text-left hero-enter">
-                        <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 mb-4">
+                        <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2.5 mb-4">
                             <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25">
                                 <span class="relative flex h-2 w-2" aria-hidden="true">
                                     <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
@@ -18,20 +18,20 @@
                                 </span>
                                 {{ t("status") }}
                             </span>
-                            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-surface/80 text-foreground border border-surface-border backdrop-blur-sm">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-medium text-foreground-muted">
                                 <transition name="role-fade" mode="out-in">
-                                    <span :key="currentRole">{{ currentRole }}</span>
+                                    <span :key="currentRole" class="text-foreground">{{ currentRole }}</span>
                                 </transition>
-                            </span>
-                            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-surface/80 text-foreground-muted border border-surface-border backdrop-blur-sm">
-                                {{ t("since") }}
+                                <span aria-hidden="true">&bull;</span>
+                                <span>{{ t("since") }}</span>
                             </span>
                         </div>
-                        <h1 class="pt-2 text-foreground font-bold text-4xl md:text-5xl lg:text-6xl">
-                            {{ t("hi") }} <span
+                        <h1 class="pt-2 text-foreground font-bold text-4xl md:text-5xl lg:text-6xl inline-flex items-center gap-2 flex-wrap justify-center lg:justify-start">
+                            <span>{{ t("hi") }} <span
                                 class="gradient-sweep text-transparent bg-clip-text bg-linear-to-r from-primary via-secondary to-accent">
                                 Farhan
-                            </span>🤙🏻
+                            </span></span>
+                            <PhHandWaving class="w-9 h-9 md:w-11 md:h-11 text-primary inline-block shrink-0" weight="duotone" aria-hidden="true" />
                         </h1>
                     </div>
                     <p class="text-foreground-muted pt-8 text-center lg:text-left mx-auto max-w-xl hero-enter hero-enter-delay-1">
@@ -54,14 +54,7 @@
                             <button
                                 class="border border-primary/70 backdrop-blur-sm px-6 md:px-7 py-3 rounded-full relative group w-full sm:w-max flex justify-center transition hover:border-primary hover:bg-primary/10 cursor-pointer">
                                 <div class="flex items-center">
-                                    <svg class="download-icon transition-transform duration-300 group-hover:translate-y-0.5" width="18" height="22" viewBox="0 0 18 22" fill="none"
-                                        xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M13 9L9 13M9 13L5 9M9 13V1" stroke="#f97316" stroke-width="2"
-                                            stroke-linecap="round" stroke-linejoin="round" />
-                                        <path
-                                            d="M1 17V18C1 18.7956 1.31607 19.5587 1.87868 20.1213C2.44129 20.6839 3.20435 21 4 21H14C14.7956 21 15.5587 20.6839 16.1213 20.1213C16.6839 19.5587 17 18.7956 17 18V17"
-                                            stroke="#f97316" stroke-width="2" stroke-linecap="round" />
-                                    </svg>
+                                    <PhDownloadSimple class="download-icon w-5 h-5 text-primary transition-transform duration-300 group-hover:translate-y-0.5" weight="bold" aria-hidden="true" />
                                     <span class="pl-2 text-primary">{{ t("actions.downloadResume") }}</span>
                                 </div>
                             </button>
@@ -111,17 +104,8 @@
                         </div>
                         <div
                             class="absolute h-full z-10 p-1.5 -translate-y-1/2 top-1/2 lg:right-3 md:right-40 sm:right-16 rounded-full bg-linear-to-tr from-primary via-secondary to-accent shadow-xl shadow-primary/30 aspect-square">
-                            <img src="/assets/images/top_picture.jpg" alt="Farhan Abdul Ghani" width="500" height="500"
+                            <img src="/assets/images/top_picture.webp" alt="Farhan Abdul Ghani" width="500" height="500"
                                 fetchpriority="high" decoding="async" class="w-full h-full rounded-full object-cover ring-4 ring-background">
-                            <svg viewBox="0 0 100 100" aria-hidden="true"
-                                class="absolute -inset-5 sm:-inset-6 w-[calc(100%+2.5rem)] sm:w-[calc(100%+3rem)] h-[calc(100%+2.5rem)] sm:h-[calc(100%+3rem)] pointer-events-none motion-safe:animate-spin-slow">
-                                <defs>
-                                    <path id="hero-badge-ring" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" fill="none" />
-                                </defs>
-                                <text class="fill-foreground-muted" style="font-size:7px; letter-spacing:1.5px;">
-                                    <textPath href="#hero-badge-ring">{{ t("ringText") }}</textPath>
-                                </text>
-                            </svg>
                         </div>
                     </div>
                 </div>
@@ -162,8 +146,9 @@
                 <div v-if="showModal" ref="modalPanelRef"
                     class="relative bg-surface/95 backdrop-blur-xl border border-surface-border rounded-xl shadow-2xl shadow-primary/15 p-6 w-11/12 max-w-sm sm:max-w-md md:max-w-lg lg:max-w-xl overflow-y-auto">
                     <button @click="closeModal"
-                        class="absolute top-4 right-4 text-foreground-muted hover:text-foreground transition text-2xl leading-none cursor-pointer">
-                        &times;
+                        :aria-label="t('modal.cancel')"
+                        class="absolute top-4 right-4 text-foreground-muted hover:text-foreground transition cursor-pointer rounded-full p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                        <PhX class="w-5 h-5" weight="bold" aria-hidden="true" />
                     </button>
 
                     <h2 class="text-lg font-semibold mb-2 text-center text-foreground">{{ t("modal.title") }}</h2>
@@ -197,21 +182,16 @@
                 <div v-if="showResumePreview" ref="resumePanelRef"
                     class="relative bg-surface/95 backdrop-blur-xl border border-surface-border rounded-xl shadow-2xl shadow-primary/15 p-4 sm:p-6 w-11/12 max-w-3xl">
                     <button @click="closeResumePreview"
-                        class="absolute top-3 right-3 text-foreground-muted hover:text-foreground transition text-2xl leading-none z-10 cursor-pointer">
-                        &times;
+                        :aria-label="t('modal.cancel')"
+                        class="absolute top-3 right-3 text-foreground-muted hover:text-foreground transition z-10 cursor-pointer rounded-full p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                        <PhX class="w-5 h-5" weight="bold" aria-hidden="true" />
                     </button>
                     <div class="flex items-center justify-center gap-3 mb-4">
                         <h2 class="text-lg font-semibold text-foreground">{{ t("resumePreview.title") }}</h2>
                         <a :href="resumeFliplinkUrl" target="_blank" rel="noopener noreferrer"
                             :title="t('resumePreview.openLinkTitle')"
                             class="flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-full border border-primary text-primary hover:bg-primary hover:text-white transition">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                                class="w-3.5 h-3.5">
-                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                                <path d="M15 3h6v6" />
-                                <path d="M10 14 21 3" />
-                            </svg>
+                            <PhArrowSquareOut class="w-3.5 h-3.5" weight="bold" aria-hidden="true" />
                             {{ t("resumePreview.openLink") }}
                         </a>
                     </div>
@@ -228,6 +208,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { PhArrowSquareOut, PhDownloadSimple, PhHandWaving, PhX } from '@phosphor-icons/vue';
 import { useSectionT } from '@/composables/useSectionT';
 import { useFocusTrap } from '@/composables/useFocusTrap';
 import { heroSocials } from '@/data/socials';

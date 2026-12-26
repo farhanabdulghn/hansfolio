@@ -13,11 +13,7 @@
                     <div v-for="(education, index) in educations" :key="education.school"
                         class="glass-card flex items-center md:w-[80%] w-full p-5 rounded-xl">
                         <div class="w-1/4">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
-                                class="w-14 h-14 text-primary">
-                                <path
-                                    d="M12 2 1 7l11 5 9-4.09V17h2V7L12 2Zm0 7.18L4.24 6 12 3.82 19.76 6 12 9.18ZM5 13v3.5C5 18.98 8.13 21 12 21s7-2.02 7-4.5V13l-7 3.18L5 13Z" />
-                            </svg>
+                            <PhGraduationCap class="w-14 h-14 text-primary" weight="duotone" aria-hidden="true" />
                         </div>
                         <div class="w-3/4 pl-4">
                             <h3
@@ -57,6 +53,7 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted } from 'vue';
+import { PhGraduationCap } from '@phosphor-icons/vue';
 import { useSectionT } from '@/composables/useSectionT';
 
 const t = useSectionT('aboutSection');

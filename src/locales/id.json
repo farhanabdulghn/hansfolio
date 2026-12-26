@@ -12,7 +12,6 @@
     "status": "Tersedia untuk bekerja",
     "since": "Sejak 2022",
     "workedWith": "Pernah bekerja sama dengan",
-    "ringText": "TERBUKA UNTUK KERJA ✦ FLUTTER DEVELOPER ✦ PROBLEM SOLVER ✦ ",
     "roles": [
       "Flutter Developer",
       "Web Developer",
@@ -104,6 +103,7 @@
     "subtitle": "Teknologi dan tools yang sedang aktif saya pelajari untuk terus berkembang sebagai developer."
   },
   "latestProjectSection": {
+    "kicker": "05 — Proyek",
     "title": "Proyek yang Sudah Saya Bangun",
     "categories": {
       "all": "Semua",

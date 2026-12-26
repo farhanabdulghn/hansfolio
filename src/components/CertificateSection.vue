@@ -24,11 +24,7 @@
                         class="ml-1 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border border-surface-border bg-surface/70 text-foreground-muted hover:text-foreground hover:border-primary/40 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                         @click="sortOrder = sortOrder === 'desc' ? 'asc' : 'desc'"
                     >
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
-                            stroke="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                                d="M3 7.5 7.5 3m0 0L12 7.5M7.5 3v13.5m13.5 0L16.5 21m0 0L12 16.5m4.5 4.5V7.5" />
-                        </svg>
+                        <PhArrowsDownUp class="w-3.5 h-3.5" weight="bold" aria-hidden="true" />
                         {{ sortOrder === 'desc' ? t("sortNewest") : t("sortOldest") }}
                     </button>
                 </div>
@@ -90,6 +86,7 @@
 
 <script setup lang="ts">
 import { computed, nextTick, reactive, ref, watch } from "vue";
+import { PhArrowsDownUp } from "@phosphor-icons/vue";
 import Aos from "aos";
 import { useSectionT } from "@/composables/useSectionT";
 

@@ -12,7 +12,6 @@
     "status": "Available for work",
     "since": "Since 2022",
     "workedWith": "Worked with",
-    "ringText": "OPEN TO WORK ✦ FLUTTER DEVELOPER ✦ PROBLEM SOLVER ✦ ",
     "roles": [
       "Flutter Developer",
       "Web Developer",
@@ -104,6 +103,7 @@
     "subtitle": "Technologies and tools I'm actively learning to keep growing as a developer."
   },
   "latestProjectSection": {
+    "kicker": "05 — Projects",
     "title": "Projects I've Built",
     "categories": {
       "all": "All",

@@ -4,7 +4,7 @@
       <div class="mb-8 md:flex md:items-end md:justify-between gap-6" data-aos="fade-down">
         <div>
           <p class="text-xs font-semibold uppercase tracking-[0.22em] text-primary mb-2">
-            05 &mdash; {{ t('categories.all') }}
+            {{ t('kicker') }}
           </p>
           <h2 class="text-4xl font-bold text-foreground">{{ t("title") }}</h2>
         </div>
@@ -34,11 +34,7 @@
         data-aos="fade-up"
       >
         <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-primary/10 text-primary flex items-center justify-center">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-            stroke="currentColor" class="w-7 h-7" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round"
-              d="M2.25 12.75V12A2.25 2.25 0 0 1 4.5 9.75h15A2.25 2.25 0 0 1 21.75 12v.75m-8.69-6.44-2.12-2.12a1.5 1.5 0 0 0-1.061-.44H4.5A2.25 2.25 0 0 0 2.25 6v12a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18V9a2.25 2.25 0 0 0-2.25-2.25h-5.379a1.5 1.5 0 0 1-1.06-.44Z" />
-          </svg>
+          <PhFolder class="w-7 h-7" weight="duotone" aria-hidden="true" />
         </div>
         <h3 class="text-xl font-semibold text-foreground mb-2">{{ t('emptyState.title') }}</h3>
         <p class="text-foreground-muted max-w-md mx-auto mb-6">{{ t('emptyState.description') }}</p>
@@ -108,10 +104,7 @@
                 @click.stop="openCaseStudy(featuredProject)"
               >
                 {{ t('caseStudy.viewDetails') }}
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
-                  stroke="currentColor" class="w-4 h-4" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
-                </svg>
+                <PhArrowRight class="w-4 h-4" weight="bold" aria-hidden="true" />
               </button>
               <a
                 v-if="featuredProject.webURL"
@@ -151,7 +144,7 @@
                   @load="onImageLoad(project.slug)"
                 />
                 <div
-                  class="overlay items-center justify-center gap-3 absolute inset-0 bg-overlay/0 hidden group-hover:flex group-hover:bg-overlay/75 transition-all duration-300"
+                  class="overlay items-center justify-center gap-3 absolute inset-0 bg-overlay/0 hidden sm:group-hover:flex sm:group-hover:bg-overlay/75 transition-all duration-300"
                 >
                   <a
                     v-if="project.webURL"
@@ -162,11 +155,7 @@
                     :aria-label="`${t('caseStudy.visitStore')} — ${project.title}`"
                     @click.stop
                   >
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                      stroke="currentColor" aria-hidden="true" class="h-5 w-5">
-                      <path stroke-linecap="round" stroke-linejoin="round"
-                        d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
-                    </svg>
+                    <PhArrowSquareOut class="h-5 w-5" weight="bold" aria-hidden="true" />
                   </a>
                   <button
                     type="button"
@@ -174,12 +163,7 @@
                     :aria-label="`${t('caseStudy.zoomImage')} — ${project.title}`"
                     @click.stop="openPreview(project)"
                   >
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                      stroke="currentColor" aria-hidden="true" class="h-5 w-5">
-                      <path stroke-linecap="round" stroke-linejoin="round"
-                        d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-                    </svg>
+                    <PhEye class="h-5 w-5" weight="bold" aria-hidden="true" />
                   </button>
                 </div>
                 <span
@@ -210,17 +194,37 @@
                     {{ technology }}
                   </span>
                 </div>
-                <button
-                  type="button"
-                  class="mt-4 pt-3 border-t border-surface-border inline-flex items-center justify-between text-xs font-semibold text-primary hover:text-secondary transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded"
-                  @click.stop="openCaseStudy(project)"
-                >
-                  <span>{{ t('caseStudy.viewDetails') }}</span>
-                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
-                    stroke="currentColor" class="w-4 h-4" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
-                  </svg>
-                </button>
+                <div class="mt-4 pt-3 border-t border-surface-border flex items-center justify-between gap-2">
+                  <button
+                    type="button"
+                    class="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:text-secondary transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded"
+                    @click.stop="openCaseStudy(project)"
+                  >
+                    <span>{{ t('caseStudy.viewDetails') }}</span>
+                    <PhArrowRight class="w-4 h-4" weight="bold" aria-hidden="true" />
+                  </button>
+                  <div class="flex items-center gap-1.5 sm:hidden">
+                    <a
+                      v-if="project.webURL"
+                      :href="project.webURL"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      :aria-label="`${t('caseStudy.visitStore')} — ${project.title}`"
+                      class="h-8 w-8 rounded-full border border-surface-border flex items-center justify-center text-foreground-muted hover:text-primary hover:border-primary/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                      @click.stop
+                    >
+                      <PhArrowSquareOut class="w-4 h-4" weight="regular" aria-hidden="true" />
+                    </a>
+                    <button
+                      type="button"
+                      :aria-label="`${t('caseStudy.zoomImage')} — ${project.title}`"
+                      class="h-8 w-8 rounded-full border border-surface-border flex items-center justify-center text-foreground-muted hover:text-primary hover:border-primary/50 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                      @click.stop="openPreview(project)"
+                    >
+                      <PhEye class="w-4 h-4" weight="regular" aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
           </li>
@@ -242,11 +246,11 @@
           class="glass-card relative w-full max-w-4xl rounded-3xl overflow-hidden shadow-2xl my-auto max-h-[90vh] flex flex-col">
           <button
             type="button"
-            class="absolute top-4 right-4 z-10 h-10 w-10 rounded-full bg-overlay/65 text-white hover:bg-overlay/90 flex items-center justify-center text-2xl leading-none cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            class="absolute top-4 right-4 z-10 h-10 w-10 rounded-full bg-overlay/65 text-white hover:bg-overlay/90 flex items-center justify-center cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             :aria-label="t('caseStudy.close')"
             @click="closeCaseStudy"
           >
-            &times;
+            <PhX class="w-5 h-5" weight="bold" aria-hidden="true" />
           </button>
 
           <div class="overflow-y-auto">
@@ -264,11 +268,7 @@
                 class="absolute bottom-4 right-4 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-overlay/70 text-white text-xs font-medium backdrop-blur-sm hover:bg-overlay/90 transition-colors cursor-pointer"
                 @click.stop="openPreview(activeCaseStudy, displayedCaseImage)"
               >
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                  stroke="currentColor" class="w-4 h-4" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round"
-                    d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607ZM10.5 7.5v6m3-3h-6" />
-                </svg>
+                <PhMagnifyingGlassPlus class="w-4 h-4" weight="bold" aria-hidden="true" />
                 {{ t('caseStudy.zoomImage') }}
               </button>
               <div class="absolute bottom-4 left-6 right-40 text-white">
@@ -394,11 +394,7 @@
                   class="btn-shine inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-primary to-secondary text-white text-sm font-semibold shadow-md shadow-primary/25 hover:brightness-110 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 >
                   {{ t('caseStudy.visitStore') }}
-                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
-                    stroke="currentColor" class="w-4 h-4" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                      d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
-                  </svg>
+                  <PhArrowSquareOut class="w-4 h-4" weight="bold" aria-hidden="true" />
                 </a>
               </div>
             </div>
@@ -420,11 +416,11 @@
         <div ref="previewPanelRef" class="relative max-w-3xl w-full mx-4">
           <button
             type="button"
-            class="absolute -top-10 right-0 text-white text-3xl hover:text-white/70 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded"
+            class="absolute -top-10 right-0 text-white hover:text-white/70 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded p-1"
             :aria-label="t('preview.close')"
             @click="closePreview"
           >
-            &times;
+            <PhX class="w-6 h-6" weight="bold" aria-hidden="true" />
           </button>
           <div
             class="overflow-hidden max-h-[70vh] flex items-center justify-center rounded-xl select-none"
@@ -459,9 +455,9 @@
               @click="zoomOut"
               :disabled="zoomLevel <= 0.5"
               :aria-label="t('preview.zoomOut')"
-              class="h-9 w-9 flex items-center justify-center rounded-full border-2 border-white/60 hover:border-white text-white disabled:opacity-30 disabled:cursor-not-allowed text-xl font-bold cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              class="h-9 w-9 flex items-center justify-center rounded-full border-2 border-white/60 hover:border-white text-white disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
-              &minus;
+              <PhMinus class="w-4 h-4" weight="bold" aria-hidden="true" />
             </button>
             <button
               type="button"
@@ -475,9 +471,9 @@
               @click="zoomIn"
               :disabled="zoomLevel >= 3"
               :aria-label="t('preview.zoomIn')"
-              class="h-9 w-9 flex items-center justify-center rounded-full border-2 border-white/60 hover:border-white text-white disabled:opacity-30 disabled:cursor-not-allowed text-xl font-bold cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              class="h-9 w-9 flex items-center justify-center rounded-full border-2 border-white/60 hover:border-white text-white disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
-              +
+              <PhPlus class="w-4 h-4" weight="bold" aria-hidden="true" />
             </button>
             <button
               type="button"
@@ -498,6 +494,16 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
+import {
+  PhArrowRight,
+  PhArrowSquareOut,
+  PhEye,
+  PhFolder,
+  PhMagnifyingGlassPlus,
+  PhMinus,
+  PhPlus,
+  PhX,
+} from "@phosphor-icons/vue";
 import Aos from "aos";
 import { useSectionT } from "@/composables/useSectionT";
 import { useFocusTrap } from "@/composables/useFocusTrap";

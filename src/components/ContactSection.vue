@@ -29,11 +29,14 @@
                         <label for="email" class="text-foreground block mb-2 text-sm font-medium">{{
                             t("form.emailLabel") }}</label>
                         <input type="email" id="email" v-model="form.email"
+                            autocomplete="email"
+                            :aria-invalid="Boolean(emailError)"
+                            :aria-describedby="emailError ? 'email-error' : undefined"
                             @input="emailError = ''"
                             class="bg-background placeholder-foreground-muted/70 text-foreground text-sm rounded-lg block w-full p-2.5 border border-surface-border focus:border-primary focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/40 transition"
                             :class="emailError ? 'border-red-500' : ''"
                             :placeholder="t('form.emailPlaceholder')" name="email" required>
-                        <p v-if="emailError" class="mt-1.5 text-xs text-red-500" role="alert">
+                        <p v-if="emailError" id="email-error" class="mt-1.5 text-xs text-red-500" role="alert">
                             {{ emailError }}
                         </p>
                     </div>
@@ -57,14 +60,13 @@
                         aria-live="polite"
                         class="mb-5 flex items-center gap-2.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-700 dark:text-emerald-300"
                     >
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-5 h-5 shrink-0" aria-hidden="true">
-                            <path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clip-rule="evenodd" />
-                        </svg>
+                        <PhCheckCircle class="w-5 h-5 shrink-0" weight="fill" aria-hidden="true" />
                         <span>{{ t("form.successMessage") }}</span>
                     </div>
                     <button type="submit"
-                        class="btn-shine z-1 w-full px-6 md:px-7 py-3 rounded-full flex justify-center text-white bg-linear-to-r from-primary to-secondary shadow-lg shadow-primary/30 border-2 border-transparent transition hover:brightness-110 hover:shadow-primary/50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background">
-                        {{ t("form.submit") }}
+                        class="btn-shine z-1 w-full px-6 md:px-7 py-3 rounded-full flex items-center justify-center gap-2 text-white bg-linear-to-r from-primary to-secondary shadow-lg shadow-primary/30 border-2 border-transparent transition hover:brightness-110 hover:shadow-primary/50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+                        <PhPaperPlaneTilt class="w-4 h-4" weight="bold" aria-hidden="true" />
+                        <span>{{ t("form.submit") }}</span>
                     </button>
                     <a :href="mailtoHref"
                         class="mt-3 text-center text-xs text-foreground-muted hover:text-primary underline underline-offset-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
@@ -81,8 +83,9 @@
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, reactive, ref } from 'vue';
+import { PhCheckCircle, PhPaperPlaneTilt } from '@phosphor-icons/vue';
 import { useSectionT } from '@/composables/useSectionT';
-import { buildGmailUrl, CONTACT_EMAIL, socialChannels } from '@/data/socials';
+import { buildGmailUrl, CONTACT_EMAIL, contactSocials } from '@/data/socials';
 import SocialIcon from './SocialIcon.vue';
 
 const t = useSectionT('contactSection');
@@ -95,7 +98,7 @@ interface ContactForm {
 
 const myEmail = CONTACT_EMAIL;
 
-const contacts = socialChannels;
+const contacts = contactSocials;
 
 const form = reactive<ContactForm>({ email: '', subject: '', message: '' });
 const emailError = ref('');

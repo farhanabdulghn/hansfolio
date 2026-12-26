@@ -15,6 +15,7 @@ export interface SocialChannel {
   url: string;
   showInHero?: boolean;
   showInFooter?: boolean;
+  showInContact?: boolean;
 }
 
 export const CONTACT_EMAIL = 'abgfarhan18@gmail.com';
@@ -41,6 +42,7 @@ export const socialChannels: SocialChannel[] = [
     url: buildGmailUrl({ to: CONTACT_EMAIL }),
     showInHero: true,
     showInFooter: true,
+    showInContact: true,
   },
   {
     id: 'github',
@@ -49,6 +51,7 @@ export const socialChannels: SocialChannel[] = [
     url: 'https://github.com/farhanabdulghn',
     showInHero: true,
     showInFooter: true,
+    showInContact: true,
   },
   {
     id: 'google-developers',
@@ -57,6 +60,7 @@ export const socialChannels: SocialChannel[] = [
     url: 'https://g.dev/farhanabdulghn',
     showInHero: true,
     showInFooter: true,
+    showInContact: true,
   },
   {
     id: 'whatsapp',
@@ -65,6 +69,7 @@ export const socialChannels: SocialChannel[] = [
     url: 'https://wa.me/+6285117115655',
     showInHero: true,
     showInFooter: true,
+    showInContact: true,
   },
   {
     id: 'linkedin',
@@ -73,26 +78,31 @@ export const socialChannels: SocialChannel[] = [
     url: 'https://www.linkedin.com/in/farhanabdulghn/',
     showInHero: true,
     showInFooter: true,
+    showInContact: true,
   },
   {
     id: 'instagram',
     label: 'Instagram',
     handle: '@farhanabdulghn',
     url: 'https://www.instagram.com/farhanabdulghn',
+    showInContact: true,
   },
   {
     id: 'facebook',
     label: 'Facebook',
     handle: 'farhan.a.ghani.90',
     url: 'https://www.facebook.com/farhan.a.ghani.90',
+    showInContact: true,
   },
   {
     id: 'x',
     label: 'X',
     handle: 'Farhan180202',
     url: 'https://x.com/Farhan180202',
+    showInContact: true,
   },
 ];
 
 export const heroSocials = socialChannels.filter((s) => s.showInHero);
 export const footerSocials = socialChannels.filter((s) => s.showInFooter);
+export const contactSocials = socialChannels.filter((s) => s.showInContact);

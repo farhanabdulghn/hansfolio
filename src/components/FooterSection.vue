@@ -2,7 +2,7 @@
     <footer class="mt-20 border-t border-surface-border z-10 text-foreground">
         <div class="container mx-auto p-8 sm:p-12 flex flex-col sm:flex-row items-center justify-between gap-6" data-aos="fade-up">
             <div class="flex flex-col sm:flex-row items-center gap-4">
-                <img src="/assets/icons/logo.png" alt="Farhan Abdul Ghani" class="h-16 w-auto">
+                <img src="/assets/icons/logo.png" alt="Farhan Abdul Ghani" width="512" height="512" class="h-16 w-auto">
                 <p class="text-foreground-muted text-sm">{{ t("copyright", { year: currentYear }) }}</p>
             </div>
             <div class="flex items-center gap-3">
