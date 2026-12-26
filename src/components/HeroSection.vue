@@ -189,7 +189,6 @@ const downloadPortfolioFile = (format: FileFormat): void => {
     } else if (['png', 'svg', 'jpg'].includes(format)) {
         fileName = `hansfolio-${lang}-${format}.zip`;
     } else {
-        console.error('Unsupported format!');
         return;
     }
 
