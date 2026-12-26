@@ -99,6 +99,13 @@
   }
 }
 
+/* Prevent flash of wrong background before app mounts */
+html,
+body {
+  background-color: var(--theme-background);
+  color: var(--theme-foreground);
+}
+
 /* Reusable micro-interaction utilities */
 ::selection {
   background-color: color-mix(in srgb, var(--color-primary) 28%, transparent);

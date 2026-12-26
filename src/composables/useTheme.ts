@@ -34,6 +34,7 @@ function applyTheme(next: Theme) {
   const root = document.documentElement;
   root.classList.toggle('dark', next === 'dark');
   root.style.colorScheme = next;
+  root.style.backgroundColor = '';
 
   const themeColorMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
   if (themeColorMeta) {

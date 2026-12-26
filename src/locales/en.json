@@ -129,7 +129,10 @@
       "overview": "Overview",
       "highlights": "Key Features",
       "close": "Close case study",
-      "screenshots": "Screenshots"
+      "screenshots": "Screenshots",
+      "previous": "Previous project",
+      "next": "Next project",
+      "related": "More Case Studies"
     },
     "emptyState": {
       "title": "No projects in this category yet",

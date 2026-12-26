@@ -60,8 +60,11 @@
           <div class="lg:col-span-7 relative h-64 sm:h-80 lg:h-[420px] overflow-hidden img-skeleton">
             <img
               :src="featuredProject.image"
+              :srcset="getImageSrcset(featuredProject.image)"
+              sizes="(max-width: 1024px) 100vw, 58vw"
               :alt="featuredProject.title"
               loading="lazy"
+              decoding="async"
               class="w-full h-full object-cover transition-all duration-500 group-hover:scale-105"
               :class="loadedImages[featuredProject.slug] ? 'opacity-100' : 'opacity-0'"
               @load="onImageLoad(featuredProject.slug)"
@@ -121,12 +124,15 @@
         </article>
 
         <!-- Remaining Projects Grid -->
-        <ul class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 md:gap-8">
+        <ul
+          class="grid grid-cols-1 gap-6 sm:grid-cols-2 md:gap-8"
+          :class="featuredProject ? 'lg:grid-cols-2' : 'lg:grid-cols-2 xl:grid-cols-3'"
+        >
           <li
             v-for="(project, index) in gridProjects"
             :key="project.slug"
             data-aos="fade-up"
-            :data-aos-delay="(index % 4) * 80"
+            :data-aos-delay="(index % 2) * 80"
           >
             <div
               class="spotlight-surface h-full flex flex-col glass-card rounded-2xl overflow-hidden transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-primary/15 hover:border-primary/50 cursor-pointer"
@@ -134,11 +140,14 @@
               @click="openCaseStudy(project)"
             >
               <div class="spotlight-glow" aria-hidden="true"></div>
-              <div class="h-52 relative group overflow-hidden img-skeleton shrink-0">
+              <div class="h-56 sm:h-64 relative group overflow-hidden img-skeleton shrink-0">
                 <img
                   :src="project.image"
+                  :srcset="getImageSrcset(project.image)"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
                   :alt="project.title"
                   loading="lazy"
+                  decoding="async"
                   class="w-full h-full object-cover transition-all duration-500 group-hover:scale-105"
                   :class="loadedImages[project.slug] ? 'opacity-100' : 'opacity-0'"
                   @load="onImageLoad(project.slug)"
@@ -244,6 +253,11 @@
       >
         <div ref="caseStudyPanelRef"
           class="glass-card relative w-full max-w-4xl rounded-3xl overflow-hidden shadow-2xl my-auto max-h-[90vh] flex flex-col">
+          <div class="absolute top-4 left-4 z-10 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-overlay/65 text-white text-xs font-semibold backdrop-blur-sm">
+            <span>{{ activeProjectIndex + 1 }}</span>
+            <span class="opacity-60">/</span>
+            <span class="opacity-80">{{ projects.length }}</span>
+          </div>
           <button
             type="button"
             class="absolute top-4 right-4 z-10 h-10 w-10 rounded-full bg-overlay/65 text-white hover:bg-overlay/90 flex items-center justify-center cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
@@ -253,13 +267,16 @@
             <PhX class="w-5 h-5" weight="bold" aria-hidden="true" />
           </button>
 
-          <div class="overflow-y-auto">
+          <div ref="caseStudyScrollRef" class="overflow-y-auto">
             <!-- Hero Image -->
             <div class="relative h-64 sm:h-80 md:h-96 bg-surface-hover overflow-hidden group cursor-zoom-in"
               @click="openPreview(activeCaseStudy, displayedCaseImage)">
               <img
                 :src="displayedCaseImage"
+                :srcset="getImageSrcset(displayedCaseImage)"
+                sizes="(max-width: 896px) 100vw, 896px"
                 :alt="activeCaseStudy.title"
+                decoding="async"
                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
               <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
@@ -377,25 +394,77 @@
                 </div>
               </div>
 
+              <!-- Related projects -->
+              <div v-if="relatedProjects.length" class="pt-2">
+                <h4 class="text-sm font-semibold uppercase tracking-wider text-primary mb-3">
+                  {{ t('caseStudy.related') }}
+                </h4>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <button
+                    v-for="related in relatedProjects"
+                    :key="related.slug"
+                    type="button"
+                    class="flex items-center gap-3 p-2.5 rounded-2xl border border-surface-border bg-surface/50 hover:border-primary/50 hover:bg-surface-hover/70 transition-all text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    @click="openCaseStudy(related)"
+                  >
+                    <img
+                      :src="related.image"
+                      :srcset="getImageSrcset(related.image)"
+                      sizes="64px"
+                      :alt="related.title"
+                      loading="lazy"
+                      decoding="async"
+                      class="w-16 h-12 rounded-xl object-cover shrink-0 bg-surface-hover"
+                    />
+                    <div class="min-w-0">
+                      <p class="text-sm font-semibold text-foreground truncate">{{ related.title }}</p>
+                      <p class="text-xs text-foreground-muted">{{ related.category }} &bull; {{ related.year }}</p>
+                    </div>
+                  </button>
+                </div>
+              </div>
+
               <!-- Footer actions -->
-              <div class="flex flex-wrap items-center justify-end gap-3 pt-4 border-t border-surface-border">
-                <button
-                  type="button"
-                  class="px-5 py-2.5 rounded-full border border-surface-border text-foreground text-sm font-medium hover:bg-surface-hover transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                  @click="closeCaseStudy"
-                >
-                  {{ t('caseStudy.close') }}
-                </button>
-                <a
-                  v-if="activeCaseStudy.webURL"
-                  :href="activeCaseStudy.webURL"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn-shine inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-primary to-secondary text-white text-sm font-semibold shadow-md shadow-primary/25 hover:brightness-110 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-                >
-                  {{ t('caseStudy.visitStore') }}
-                  <PhArrowSquareOut class="w-4 h-4" weight="bold" aria-hidden="true" />
-                </a>
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-surface-border">
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-surface-border text-foreground text-xs sm:text-sm font-medium hover:border-primary/50 hover:text-primary transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    :aria-label="t('caseStudy.previous')"
+                    @click="goToAdjacentProject(-1)"
+                  >
+                    <PhCaretLeft class="w-4 h-4" weight="bold" aria-hidden="true" />
+                    <span class="hidden sm:inline">{{ t('caseStudy.previous') }}</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-surface-border text-foreground text-xs sm:text-sm font-medium hover:border-primary/50 hover:text-primary transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    :aria-label="t('caseStudy.next')"
+                    @click="goToAdjacentProject(1)"
+                  >
+                    <span class="hidden sm:inline">{{ t('caseStudy.next') }}</span>
+                    <PhCaretRight class="w-4 h-4" weight="bold" aria-hidden="true" />
+                  </button>
+                </div>
+                <div class="flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    class="px-5 py-2.5 rounded-full border border-surface-border text-foreground text-sm font-medium hover:bg-surface-hover transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    @click="closeCaseStudy"
+                  >
+                    {{ t('caseStudy.close') }}
+                  </button>
+                  <a
+                    v-if="activeCaseStudy.webURL"
+                    :href="activeCaseStudy.webURL"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-shine inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-primary to-secondary text-white text-sm font-semibold shadow-md shadow-primary/25 hover:brightness-110 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                  >
+                    {{ t('caseStudy.visitStore') }}
+                    <PhArrowSquareOut class="w-4 h-4" weight="bold" aria-hidden="true" />
+                  </a>
+                </div>
               </div>
             </div>
           </div>
@@ -497,6 +566,8 @@ import { useI18n } from "vue-i18n";
 import {
   PhArrowRight,
   PhArrowSquareOut,
+  PhCaretLeft,
+  PhCaretRight,
   PhEye,
   PhFolder,
   PhMagnifyingGlassPlus,
@@ -547,10 +618,33 @@ const dragStart = ref<DragPosition>({ x: 0, y: 0 });
 const activeShotIndex = ref(0);
 const previewImage = ref('');
 const caseStudyPanelRef = ref<HTMLElement | null>(null);
+const caseStudyScrollRef = ref<HTMLElement | null>(null);
 const previewPanelRef = ref<HTMLElement | null>(null);
 
 useFocusTrap(caseStudyPanelRef, computed(() => activeCaseStudy.value !== null));
 useFocusTrap(previewPanelRef, computed(() => previewProject.value !== null));
+
+const getImageSrcset = (imagePath: string): string => {
+  if (!imagePath.includes('/assets/images/projects/') || !imagePath.endsWith('.webp')) {
+    return '';
+  }
+  const base = imagePath.slice(0, -'.webp'.length);
+  return `${base}_800.webp 800w, ${base}_1200.webp 1200w`;
+};
+
+const activeProjectIndex = computed(() => {
+  if (!activeCaseStudy.value) return -1;
+  return projects.value.findIndex((p) => p.slug === activeCaseStudy.value?.slug);
+});
+
+const relatedProjects = computed(() => {
+  if (!activeCaseStudy.value) return [];
+  const currentIdx = activeProjectIndex.value;
+  if (currentIdx === -1) return [];
+  return projects.value
+    .filter((p) => p.slug !== activeCaseStudy.value?.slug)
+    .slice(0, 2);
+});
 
 const displayedCaseImage = computed(() => {
   const shots = activeCaseStudy.value?.screenshots;
@@ -569,6 +663,20 @@ const getHighlights = (slug: string): string[] => {
 const openCaseStudy = (project: Project) => {
   activeShotIndex.value = 0;
   activeCaseStudy.value = project;
+  nextTick(() => {
+    caseStudyScrollRef.value?.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+};
+
+const goToAdjacentProject = (direction: -1 | 1) => {
+  if (!activeCaseStudy.value || !projects.value.length) return;
+  const total = projects.value.length;
+  const currentIdx = activeProjectIndex.value === -1 ? 0 : activeProjectIndex.value;
+  const nextIdx = (currentIdx + direction + total) % total;
+  const nextProject = projects.value[nextIdx];
+  if (nextProject) {
+    openCaseStudy(nextProject);
+  }
 };
 
 const closeCaseStudy = () => {
@@ -592,11 +700,23 @@ const closePreview = () => {
 };
 
 const onKeydown = (e: KeyboardEvent) => {
-  if (e.key !== 'Escape') return;
-  if (previewProject.value) {
-    closePreview();
-  } else if (activeCaseStudy.value) {
-    closeCaseStudy();
+  if (e.key === 'Escape') {
+    if (previewProject.value) {
+      closePreview();
+    } else if (activeCaseStudy.value) {
+      closeCaseStudy();
+    }
+    return;
+  }
+
+  if (activeCaseStudy.value && !previewProject.value) {
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      goToAdjacentProject(-1);
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      goToAdjacentProject(1);
+    }
   }
 };
 

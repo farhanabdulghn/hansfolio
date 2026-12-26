@@ -129,7 +129,10 @@
       "overview": "Ringkasan",
       "highlights": "Fitur Utama",
       "close": "Tutup studi kasus",
-      "screenshots": "Tangkapan Layar"
+      "screenshots": "Tangkapan Layar",
+      "previous": "Proyek sebelumnya",
+      "next": "Proyek berikutnya",
+      "related": "Studi Kasus Lainnya"
     },
     "emptyState": {
       "title": "Belum ada proyek di kategori ini",
