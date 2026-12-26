@@ -12,6 +12,8 @@
     "status": "Available for work",
     "since": "Since 2022",
     "workedWith": "Worked with",
+    "selectedWork": "Selected Work",
+    "viewAllProjects": "View all projects",
     "roles": [
       "Flutter Developer",
       "Web Developer",
@@ -41,14 +43,22 @@
   "serviceSection": {
     "kicker": "01 — Services",
     "title": "How I Can Help",
+    "labels": {
+      "deliverables": "Deliverables",
+      "outcomes": "Outcomes"
+    },
     "services": {
       "mobileDeveloper": {
         "name": "Mobile App Development",
-        "description": "Crafting cross-platform mobile experiences with Flutter—fast, polished, and built to scale across Android and iOS."
+        "description": "Crafting cross-platform mobile experiences with Flutter—fast, polished, and built to scale across Android and iOS.",
+        "deliverables": ["TBD"],
+        "outcomes": ["TBD"]
       },
       "webDevelopment": {
         "name": "Web Development",
-        "description": "Creating modern, responsive web applications with Vue.js, focused on smooth interactions and maintainable architecture."
+        "description": "Creating modern, responsive web applications with Vue.js, focused on smooth interactions and maintainable architecture.",
+        "deliverables": ["TBD"],
+        "outcomes": ["TBD"]
       }
     }
   },
@@ -68,9 +78,10 @@
     ],
     "desc": "I'm a software developer with 3+ years of experience turning complex problems into practical, technology-driven solutions. I enjoy clean architecture, collaborative delivery, and continuous learning—always aiming to ship products that are reliable, useful, and built to last.",
     "stats": {
-      "happyClients": "Happy Clients",
-      "projects": "Projects",
-      "yearsExperience": "Years of Experience"
+      "companies": "Companies",
+      "projects": "Case Studies",
+      "certificates": "Certificates",
+      "yearsExperience": "Years Experience"
     }
   },
   "experienceAndSkillSection": {
@@ -221,6 +232,11 @@
         "issueDate": "Jul 2026"
       }
     }
+  },
+  "testimonialsSection": {
+    "kicker": "Recommendations",
+    "title": "What People Say",
+    "viewSource": "View recommendation"
   },
   "contactSection": {
     "kicker": "07 — Contact",

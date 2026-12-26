@@ -1,10 +1,6 @@
 <template>
     <section class="spotlight-surface relative w-full overflow-x-clip" @mousemove="onHeroMove">
         <div class="spotlight-glow" aria-hidden="true"></div>
-        <div class="absolute top-0 inset-x-0 h-64 flex items-start pointer-events-none">
-            <div class="h-32 w-2/3 bg-linear-to-br from-accent-800 via-secondary/40 to-transparent blur-3xl opacity-45 animate-float-slow"></div>
-            <div class="h-28 w-3/5 bg-linear-to-l from-primary/50 via-accent-600 to-transparent opacity-35 blur-3xl animate-float-slower"></div>
-        </div>
         <div class="w-full px-5 sm:px-8 md:px-12 lg:px-8 max-w-5xl lg:max-w-7xl mx-auto relative">
             <div
                 class="grid lg:grid-cols-2 gap-10 xl:gap-14 relative pt-24 lg:max-w-none max-w-2xl md:max-w-3xl mx-auto">
@@ -26,11 +22,8 @@
                                 <span>{{ t("since") }}</span>
                             </span>
                         </div>
-                        <h1 class="pt-2 text-foreground font-bold text-4xl md:text-5xl lg:text-6xl inline-flex items-center gap-2 flex-wrap justify-center lg:justify-start">
-                            <span>{{ t("hi") }} <span
-                                class="gradient-sweep text-transparent bg-clip-text bg-linear-to-r from-primary via-secondary to-accent">
-                                Farhan
-                            </span></span>
+                        <h1 class="pt-2 text-foreground font-bold tracking-tight leading-[1.05] text-5xl md:text-6xl lg:text-7xl inline-flex items-center gap-3 flex-wrap justify-center lg:justify-start">
+                            <span>{{ t("hi") }} <span class="text-foreground">Farhan</span></span>
                             <PhHandWaving class="w-9 h-9 md:w-11 md:h-11 text-primary inline-block shrink-0" weight="duotone" aria-hidden="true" />
                         </h1>
                     </div>
@@ -40,22 +33,22 @@
                     <div class="flex items-center gap-3 pt-9 flex-col sm:flex-row sm:w-max sm:mx-auto lg:mx-0 hero-enter hero-enter-delay-2">
                         <button
                             type="button"
-                            class="btn-shine px-6 md:px-7 py-3 rounded-full relative group w-full sm:w-max flex justify-center cursor-pointer transition-transform duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                            class="btn-shine px-6 md:px-7 py-3 rounded-full relative group w-full sm:w-max flex justify-center cursor-pointer transition-transform duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                             :style="magneticStyle"
                             @click="scrollToContact"
                             @mousemove="onMagneticMove"
                             @mouseleave="onMagneticLeave">
                             <span
-                                class="absolute inset-0 rounded-full group-hover:scale-105 origin-center transition-all ease-in-out bg-linear-to-r from-primary to-secondary shadow-lg shadow-primary/40 border-2 border-transparent"></span>
-                            <span class="relative flex items-center justify-center text-white">{{
+                                class="absolute inset-0 rounded-full group-hover:opacity-90 origin-center transition-all ease-in-out bg-foreground"></span>
+                            <span class="relative flex items-center justify-center font-medium text-background">{{
                                 t("actions.hireMe") }}</span>
                         </button>
                         <div class="relative" @mouseenter="showMenu = true" @mouseleave="showMenu = false">
                             <button
-                                class="border border-primary/70 backdrop-blur-sm px-6 md:px-7 py-3 rounded-full relative group w-full sm:w-max flex justify-center transition hover:border-primary hover:bg-primary/10 cursor-pointer">
+                                class="border border-surface-border px-6 md:px-7 py-3 rounded-full relative group w-full sm:w-max flex justify-center transition hover:border-foreground/40 hover:bg-surface-hover cursor-pointer">
                                 <div class="flex items-center">
-                                    <PhDownloadSimple class="download-icon w-5 h-5 text-primary transition-transform duration-300 group-hover:translate-y-0.5" weight="bold" aria-hidden="true" />
-                                    <span class="pl-2 text-primary">{{ t("actions.downloadResume") }}</span>
+                                    <PhDownloadSimple class="download-icon w-5 h-5 text-foreground transition-transform duration-300 group-hover:translate-y-0.5" weight="bold" aria-hidden="true" />
+                                    <span class="pl-2 font-medium text-foreground">{{ t("actions.downloadResume") }}</span>
                                 </div>
                             </button>
                             <transition enter-active-class="transition ease-out duration-150"
@@ -80,6 +73,13 @@
                             </transition>
                         </div>
                     </div>
+                    <!-- Profile meta strip (rendered only when fields are filled beyond TBD) -->
+                    <div
+                        v-if="profileMetaItems.length"
+                        class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-1 text-xs text-foreground-muted hero-enter hero-enter-delay-3"
+                    >
+                        <span v-for="meta in profileMetaItems" :key="meta">{{ meta }}</span>
+                    </div>
                     <!-- Social strip -->
                     <div class="pt-7 flex items-center justify-center lg:justify-start gap-3 hero-enter hero-enter-delay-3">
                         <span class="text-xs font-medium text-foreground-muted uppercase tracking-wider mr-1">{{ t("socialLabel") }}</span>
@@ -100,15 +100,52 @@
                 <div class="lg:h-full md:flex hero-enter hero-enter-delay-3">
                     <div class="flex w-full h-80 min-h-80 sm:h-96 sm:min-h-96 lg:min-h-[none] lg:w-full lg:h-full items-center relative">
                         <div
-                            class="absolute z-0 top-1/2 -translate-y-1/2 w-5/6 right-0 h-[calc(80%+20px)] bg-linear-to-tr opacity-30 from-accent-800 via-secondary/50 to-primary blur-3xl animate-pulse-soft pointer-events-none">
-                        </div>
-                        <div
-                            class="absolute h-full z-10 p-1.5 -translate-y-1/2 top-1/2 lg:right-3 md:right-40 sm:right-16 rounded-full bg-linear-to-tr from-primary via-secondary to-accent shadow-xl shadow-primary/30 aspect-square">
+                            class="absolute h-full z-10 p-1.5 -translate-y-1/2 top-1/2 lg:right-3 md:right-40 sm:right-16 rounded-full border border-surface-border bg-surface shadow-sm aspect-square">
                             <img src="/assets/images/top_picture.webp" alt="Farhan Abdul Ghani" width="500" height="500"
-                                fetchpriority="high" decoding="async" class="w-full h-full rounded-full object-cover ring-4 ring-background">
+                                fetchpriority="high" decoding="async" class="w-full h-full rounded-full object-cover">
                         </div>
                     </div>
                 </div>
+            </div>
+        </div>
+        <!-- Selected Work preview strip -->
+        <div class="w-full max-w-5xl lg:max-w-7xl mx-auto px-5 sm:px-8 md:px-12 lg:px-8 mt-12 sm:mt-16" data-aos="fade-up">
+            <div class="flex items-center justify-between gap-4 mb-4">
+                <p class="text-xs font-semibold uppercase tracking-[0.22em] text-foreground-muted">
+                    {{ t("selectedWork") }}
+                </p>
+                <a href="#projects"
+                    class="inline-flex items-center gap-1.5 text-xs font-semibold text-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+                    <span>{{ t("viewAllProjects") }}</span>
+                    <PhArrowRight class="w-3.5 h-3.5" weight="bold" aria-hidden="true" />
+                </a>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <button
+                    v-for="project in selectedWorkProjects"
+                    :key="project.slug"
+                    type="button"
+                    class="group flex items-center gap-3.5 p-3 rounded-2xl border border-surface-border bg-surface/70 hover:border-foreground/30 transition-all text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    @click="openSelectedProject(project.slug)"
+                >
+                    <img
+                        :src="project.image"
+                        :srcset="getProjectImageSrcset(project.image)"
+                        sizes="64px"
+                        :alt="project.title"
+                        loading="lazy"
+                        decoding="async"
+                        class="w-16 h-12 rounded-lg object-cover shrink-0 bg-surface-hover transition-transform duration-300 group-hover:scale-105"
+                    />
+                    <div class="min-w-0 flex-1">
+                        <p class="text-sm font-semibold text-foreground truncate group-hover:text-primary transition-colors">
+                            {{ project.title }}
+                        </p>
+                        <p class="text-xs text-foreground-muted truncate">
+                            {{ project.category }} &bull; {{ project.year }}
+                        </p>
+                    </div>
+                </button>
             </div>
         </div>
         <!-- Worked-with logo strip -->
@@ -208,10 +245,12 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { PhArrowSquareOut, PhDownloadSimple, PhHandWaving, PhX } from '@phosphor-icons/vue';
+import { PhArrowRight, PhArrowSquareOut, PhDownloadSimple, PhHandWaving, PhX } from '@phosphor-icons/vue';
 import { useSectionT } from '@/composables/useSectionT';
 import { useFocusTrap } from '@/composables/useFocusTrap';
 import { heroSocials } from '@/data/socials';
+import { getProjectImageSrcset, projectsData } from '@/data/projects';
+import { isProfileFieldFilled, profileData } from '@/data/profile';
 import SocialIcon from './SocialIcon.vue';
 
 type FileFormat = 'pdf' | 'svg' | 'pptx' | 'jpg' | 'png';
@@ -220,8 +259,16 @@ type LangCode = 'en' | 'id';
 const { locale, tm, rt } = useI18n();
 const t = useSectionT('heroSection');
 
-const resume = ref<string>('Resume_Farhan_Abdul_Ghani.pdf');
-const resumeFliplinkUrl = ref<string>('https://go.fliplink.me/view/048C2B19-37F4-4579-B60A-EF8D695EA2E5');
+const resume = ref<string>(profileData.resumeFile);
+const resumeFliplinkUrl = ref<string>(profileData.resumeFliplinkUrl);
+const profileMetaItems = computed(() =>
+    [
+        profileData.location,
+        profileData.timezone,
+        profileData.responseTime,
+        ...profileData.spokenLanguages,
+    ].filter((item) => isProfileFieldFilled(item)),
+);
 const showMenu = ref<boolean>(false);
 const showModal = ref<boolean>(false);
 const showResumePreview = ref<boolean>(false);
@@ -238,6 +285,16 @@ const roles = computed<string[]>(() => {
 const roleIndex = ref(0);
 const currentRole = computed(() => roles.value[roleIndex.value % roles.value.length] ?? '');
 let roleTimer: ReturnType<typeof setInterval> | null = null;
+
+const selectedWorkProjects = computed(() => projectsData.slice(0, 3));
+
+const openSelectedProject = (slug: string): void => {
+    const el = document.getElementById('projects');
+    el?.scrollIntoView({ behavior: 'smooth' });
+    window.setTimeout(() => {
+        window.dispatchEvent(new CustomEvent('open-project-case-study', { detail: { slug } }));
+    }, 150);
+};
 
 const companyLogos = [
     { name: 'Aestech', src: '/hansfolio/assets/icons/companies/aestech.webp' },

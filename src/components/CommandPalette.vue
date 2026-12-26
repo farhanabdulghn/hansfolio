@@ -114,6 +114,7 @@ import {
 import { useFocusTrap } from '@/composables/useFocusTrap';
 import { useSectionT } from '@/composables/useSectionT';
 import { useTheme } from '@/composables/useTheme';
+import { projectsData } from '@/data/projects';
 
 type GroupKey = 'sections' | 'projects' | 'actions';
 
@@ -154,13 +155,12 @@ const openProjectCaseStudy = (slug: string) => {
   }, 150);
 };
 
-const projectItemsMeta = [
-  { slug: 'quranAlBarkah', title: 'Quran Al Barkah', year: '2024', tech: 'Flutter Android' },
-  { slug: 'aeslineDisplay', title: 'AESLINE DISPLAY', year: '2025', tech: 'Flutter Android TV Google TV' },
-  { slug: 'qrGuestBook', title: 'QR Guest Book', year: '2024', tech: 'Flutter Android' },
-  { slug: 'beningsApp', title: 'Benings App', year: '2024', tech: 'Flutter Android iOS' },
-  { slug: 'aestechCustomer', title: 'Aestech Customer App', year: '2025', tech: 'Flutter Android iOS' },
-];
+const projectItemsMeta = projectsData.map((p) => ({
+  slug: p.slug,
+  title: p.title,
+  year: p.year,
+  tech: p.technologies.join(' '),
+}));
 
 const allItems = computed<CommandItem[]>(() => {
   const sections: CommandItem[] = [

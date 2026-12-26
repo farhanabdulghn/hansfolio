@@ -3,27 +3,27 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --theme-background: #fafbff;
+  --theme-background: #fafafa;
   --theme-surface: #ffffff;
-  --theme-surface-hover: #f1f5f9;
-  --theme-surface-border: rgba(15, 23, 42, 0.1);
-  --theme-foreground: #0f172a;
-  --theme-foreground-muted: #475569;
-  --theme-overlay: #0f172a;
-  --scrollbar-thumb: rgba(100, 116, 139, 0.45);
-  --scrollbar-track: #f1f5f9;
+  --theme-surface-hover: #f4f4f5;
+  --theme-surface-border: rgba(24, 24, 27, 0.1);
+  --theme-foreground: #09090b;
+  --theme-foreground-muted: #52525b;
+  --theme-overlay: #09090b;
+  --scrollbar-thumb: rgba(113, 113, 122, 0.35);
+  --scrollbar-track: #f4f4f5;
 }
 
 .dark {
-  --theme-background: #0b1120;
-  --theme-surface: #111a3e;
-  --theme-surface-hover: #1a1650;
+  --theme-background: #09090b;
+  --theme-surface: #111113;
+  --theme-surface-hover: #18181b;
   --theme-surface-border: rgba(255, 255, 255, 0.1);
-  --theme-foreground: #f8fafc;
-  --theme-foreground-muted: #adb7be;
-  --theme-overlay: #020617;
-  --scrollbar-thumb: rgba(148, 163, 184, 0.4);
-  --scrollbar-track: #0b1120;
+  --theme-foreground: #fafafa;
+  --theme-foreground-muted: #a1a1aa;
+  --theme-overlay: #000000;
+  --scrollbar-thumb: rgba(161, 161, 170, 0.3);
+  --scrollbar-track: #09090b;
 }
 
 @theme inline {
@@ -113,16 +113,15 @@ body {
 }
 
 .glass-card {
-  background-color: color-mix(in srgb, var(--color-surface) 72%, transparent);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.65);
-  box-shadow: 0 10px 30px -10px color-mix(in srgb, var(--color-primary) 12%, transparent);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-surface-border);
+  box-shadow: 0 1px 2px rgba(9, 9, 11, 0.04);
 }
 
 .dark .glass-card {
-  border-color: rgba(255, 255, 255, 0.1);
-  box-shadow: 0 12px 32px -12px rgba(2, 6, 23, 0.65);
+  background-color: color-mix(in srgb, var(--color-surface) 92%, transparent);
+  border-color: var(--color-surface-border);
+  box-shadow: none;
 }
 
 .nav-link {
@@ -135,9 +134,9 @@ body {
   left: 0;
   bottom: -4px;
   width: 100%;
-  height: 2px;
+  height: 1.5px;
   border-radius: 9999px;
-  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+  background: var(--color-foreground);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.25s ease;
@@ -260,7 +259,7 @@ body {
   transition: opacity 0.25s ease;
   background: radial-gradient(
     360px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-    color-mix(in srgb, var(--color-primary) 18%, transparent),
+    color-mix(in srgb, var(--color-foreground) 6%, transparent),
     transparent 65%
   );
 }

@@ -12,6 +12,8 @@
     "status": "Tersedia untuk bekerja",
     "since": "Sejak 2022",
     "workedWith": "Pernah bekerja sama dengan",
+    "selectedWork": "Karya Pilihan",
+    "viewAllProjects": "Lihat semua proyek",
     "roles": [
       "Flutter Developer",
       "Web Developer",
@@ -41,14 +43,22 @@
   "serviceSection": {
     "kicker": "01 — Layanan",
     "title": "Cara Saya Bisa Membantu",
+    "labels": {
+      "deliverables": "Hasil Kerja",
+      "outcomes": "Dampak"
+    },
     "services": {
       "mobileDeveloper": {
         "name": "Pengembangan Aplikasi Mobile",
-        "description": "Membangun pengalaman mobile lintas platform dengan Flutter—cepat, rapi, dan siap berkembang di Android maupun iOS."
+        "description": "Membangun pengalaman mobile lintas platform dengan Flutter—cepat, rapi, dan siap berkembang di Android maupun iOS.",
+        "deliverables": ["TBD"],
+        "outcomes": ["TBD"]
       },
       "webDevelopment": {
         "name": "Pengembangan Web",
-        "description": "Menciptakan aplikasi web modern dan responsif dengan Vue.js, dengan fokus pada interaksi yang halus dan arsitektur yang mudah dipelihara."
+        "description": "Menciptakan aplikasi web modern dan responsif dengan Vue.js, dengan fokus pada interaksi yang halus dan arsitektur yang mudah dipelihara.",
+        "deliverables": ["TBD"],
+        "outcomes": ["TBD"]
       }
     }
   },
@@ -68,8 +78,9 @@
     ],
     "desc": "Saya developer dengan pengalaman 3+ tahun mengubah masalah kompleks menjadi solusi teknologi yang praktis. Saya menikmati clean architecture, kolaborasi tim, dan continuous learning—selalu berusaha menghadirkan produk yang andal, bermanfaat, dan tahan lama.",
     "stats": {
-      "happyClients": "Klien Puas",
-      "projects": "Proyek",
+      "companies": "Perusahaan",
+      "projects": "Studi Kasus",
+      "certificates": "Sertifikat",
       "yearsExperience": "Tahun Pengalaman"
     }
   },
@@ -221,6 +232,11 @@
         "issueDate": "Jul 2026"
       }
     }
+  },
+  "testimonialsSection": {
+    "kicker": "Rekomendasi",
+    "title": "Kata Mereka",
+    "viewSource": "Lihat rekomendasi"
   },
   "contactSection": {
     "kicker": "07 — Kontak",

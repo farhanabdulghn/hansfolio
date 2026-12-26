@@ -1,21 +1,21 @@
 <template>
-  <section class="text-foreground mt-20 scroll-mt-24" id="projects">
+  <section class="text-foreground mt-24 sm:mt-28 scroll-mt-24" id="projects">
     <div class="px-4 xl:px-16">
-      <div class="mb-8 md:flex md:items-end md:justify-between gap-6" data-aos="fade-down">
+      <div class="mb-10 md:flex md:items-end md:justify-between gap-6" data-aos="fade-down">
         <div>
-          <p class="text-xs font-semibold uppercase tracking-[0.22em] text-primary mb-2">
+          <p class="text-xs font-semibold uppercase tracking-[0.22em] text-foreground-muted mb-2">
             {{ t('kicker') }}
           </p>
-          <h2 class="text-4xl font-bold text-foreground">{{ t("title") }}</h2>
+          <h2 class="text-4xl sm:text-5xl font-bold tracking-tight text-foreground">{{ t("title") }}</h2>
         </div>
         <div class="flex flex-wrap gap-2 mt-5 md:mt-0" role="tablist" :aria-label="t('title')">
           <button v-for="category in categoryFilters" :key="category.value" role="tab"
             :aria-selected="selectedCategory === category.value" :class="[
               selectedCategory === category.value
-                ? 'bg-linear-to-r from-primary to-secondary text-white shadow-md shadow-primary/25 border-transparent'
-                : 'bg-surface/70 text-foreground-muted border-surface-border hover:text-primary hover:border-primary/40',
+                ? 'bg-foreground text-background border-foreground'
+                : 'bg-surface text-foreground-muted border-surface-border hover:text-foreground hover:border-foreground/30',
             ]"
-            class="px-4 py-2 rounded-full text-sm font-medium border transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            class="px-4 py-2 rounded-full text-sm font-medium border transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             @click="selectedCategory = category.value">
             {{ t(category.labelKey) }}
           </button>
@@ -52,8 +52,7 @@
               class="absolute inset-0 bg-linear-to-t from-black/45 via-transparent to-transparent pointer-events-none">
             </div>
             <span
-              class="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-linear-to-r from-primary to-secondary text-white shadow-lg shadow-primary/30">
-              <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+              class="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-overlay/75 text-white backdrop-blur-sm">
               {{ t('featuredBadge') }}
             </span>
           </div>
@@ -80,7 +79,7 @@
             </div>
             <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-surface-border">
               <button type="button"
-                class="btn-shine inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-linear-to-r from-primary to-secondary text-white text-sm font-semibold shadow-md shadow-primary/25 hover:brightness-110 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                class="btn-shine inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-foreground text-background text-sm font-medium hover:opacity-90 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 @click.stop="openCaseStudy(featuredProject)">
                 {{ t('caseStudy.viewDetails') }}
                 <PhArrowRight class="w-4 h-4" weight="bold" aria-hidden="true" />
@@ -425,29 +424,22 @@ import {
 import Aos from "aos";
 import { useSectionT } from "@/composables/useSectionT";
 import { useFocusTrap } from "@/composables/useFocusTrap";
+import {
+  getProjectImageSrcset,
+  projectsData,
+  type Project,
+  type ProjectCategory,
+} from "@/data/projects";
 
 const t = useSectionT("latestProjectSection");
 const { tm, rt } = useI18n();
-
-interface Project {
-  category: 'Mobile App' | 'Web Development';
-  image: string;
-  title: string;
-  technologies: string[];
-  webURL: string;
-  slug: string;
-  year: string;
-  featured?: boolean;
-  screenshots?: string[];
-  order: number;
-}
 
 interface DragPosition {
   x: number;
   y: number;
 }
 
-type CategoryFilter = 'all' | 'Mobile App' | 'Web Development';
+type CategoryFilter = 'all' | ProjectCategory;
 
 const categoryFilters: { value: CategoryFilter; labelKey: string }[] = [
   { value: 'all', labelKey: 'categories.all' },
@@ -471,13 +463,7 @@ const previewPanelRef = ref<HTMLElement | null>(null);
 useFocusTrap(caseStudyPanelRef, computed(() => activeCaseStudy.value !== null));
 useFocusTrap(previewPanelRef, computed(() => previewProject.value !== null));
 
-const getImageSrcset = (imagePath: string): string => {
-  if (!imagePath.includes('/assets/images/projects/') || !imagePath.endsWith('.webp')) {
-    return '';
-  }
-  const base = imagePath.slice(0, -'.webp'.length);
-  return `${base}_800.webp 800w, ${base}_1200.webp 1200w`;
-};
+const getImageSrcset = getProjectImageSrcset;
 
 const activeProjectIndex = computed(() => {
   if (!activeCaseStudy.value) return -1;
@@ -643,63 +629,7 @@ const onMouseUp = () => {
   isDragging.value = false;
 };
 
-const rawProjects: Omit<Project, 'order'>[] = [
-  {
-    category: "Mobile App",
-    image: "/hansfolio/assets/images/projects/quran_al_barkah.webp",
-    title: "Quran Al Barkah",
-    technologies: ["Flutter", "Android"],
-    webURL:
-      "https://play.google.com/store/apps/details?id=com.gridiyansapps.quran_al_barkah&pcampaignid=web_share",
-    slug: 'quranAlBarkah',
-    year: '2024',
-    featured: true,
-  },
-  {
-    category: "Mobile App",
-    image: "/hansfolio/assets/images/projects/aesline.webp",
-    title: "AESLINE DISPLAY",
-    technologies: ["Flutter", "Android TV", "Google TV"],
-    webURL:
-      "https://play.google.com/store/apps/details?id=io.aestech.aesline&pcampaignid=web_share",
-    slug: 'aeslineDisplay',
-    year: '2025',
-  },
-  {
-    category: "Mobile App",
-    image: "/hansfolio/assets/images/projects/qr_guest_book.webp",
-    title: "QR Guest Book",
-    technologies: ["Flutter", "Android"],
-    webURL: "",
-    slug: 'qrGuestBook',
-    year: '2024',
-  },
-  {
-    category: "Mobile App",
-    image: "/hansfolio/assets/images/projects/benings_app.webp",
-    title: "Benings App",
-    technologies: ["Flutter", "Android", "iOS"],
-    webURL: "",
-    slug: 'beningsApp',
-    year: '2024',
-  },
-  {
-    category: "Mobile App",
-    image: "/hansfolio/assets/images/projects/aestech.webp",
-    title: "Aestech Customer App",
-    technologies: ["Flutter", "Android", "iOS"],
-    webURL: "",
-    slug: 'aestechCustomer',
-    year: '2025',
-  },
-];
-
-const projects = ref<Project[]>(
-  rawProjects.map((item, index) => ({
-    ...item,
-    order: index,
-  })),
-);
+const projects = ref<Project[]>(projectsData);
 
 const selectedCategory = ref<CategoryFilter>("all");
 const filteredProjects = computed(() => {

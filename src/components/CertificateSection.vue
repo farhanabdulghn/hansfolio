@@ -1,20 +1,20 @@
 <template>
-    <section class="text-foreground mt-20 scroll-mt-24" id="certificates">
+    <section class="text-foreground mt-24 sm:mt-28 scroll-mt-24" id="certificates">
         <div class="px-4 xl:px-16">
             <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-6" data-aos="fade-down">
                 <div>
-                    <p class="text-xs font-semibold uppercase tracking-[0.22em] text-primary mb-2">{{ t("kicker") }}</p>
-                    <h2 class="text-4xl font-bold text-foreground">{{ t("title") }}</h2>
+                    <p class="text-xs font-semibold uppercase tracking-[0.22em] text-foreground-muted mb-2">{{ t("kicker") }}</p>
+                    <h2 class="text-4xl sm:text-5xl font-bold tracking-tight text-foreground">{{ t("title") }}</h2>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
                     <button
                         v-for="issuer in issuerOptions"
                         :key="issuer"
                         type="button"
-                        class="px-3.5 py-1.5 rounded-full text-xs font-medium border transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                        class="px-3.5 py-1.5 rounded-full text-xs font-medium border transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground"
                         :class="selectedIssuer === issuer
-                            ? 'bg-linear-to-r from-primary to-secondary text-white border-transparent shadow-sm shadow-primary/25'
-                            : 'bg-surface/70 text-foreground-muted border-surface-border hover:text-primary hover:border-primary/40'"
+                            ? 'bg-foreground text-background border-foreground'
+                            : 'bg-surface text-foreground-muted border-surface-border hover:text-foreground hover:border-foreground/30'"
                         @click="selectedIssuer = issuer"
                     >
                         {{ issuer === 'all' ? t("filterAll") : issuer }}
@@ -65,10 +65,29 @@
                     <p class="text-foreground-muted text-sm">{{ certificate.issuer }}</p>
                     <p class="text-foreground-muted text-xs mt-1">
                         {{ t("issued") }} {{ t(`certificates.${certificate.slug}.issueDate`) }}
+                        <template v-if="isFilled(certificate.expiryDate)">
+                            <span aria-hidden="true"> &bull; </span>{{ certificate.expiryDate }}
+                        </template>
                     </p>
                     <p v-if="certificate.id" class="text-foreground-muted text-xs break-all">
                         {{ t("credentialId") }} {{ certificate.id }}
                     </p>
+                    <div v-if="filledSkills(certificate.skills).length" class="flex flex-wrap gap-1.5 mt-2">
+                        <span
+                            v-for="skill in filledSkills(certificate.skills)"
+                            :key="skill"
+                            class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-surface-hover border border-surface-border text-foreground-muted"
+                        >
+                            {{ skill }}
+                        </span>
+                    </div>
+                    <img
+                        v-if="isFilled(certificate.thumbnail)"
+                        :src="certificate.thumbnail"
+                        :alt="t(`certificates.${certificate.slug}.title`)"
+                        loading="lazy"
+                        class="mt-3 w-full h-28 object-cover rounded-lg border border-surface-border"
+                    />
                     <a
                         v-if="certificate.credentialUrl"
                         :href="certificate.credentialUrl"
@@ -89,49 +108,15 @@ import { computed, nextTick, reactive, ref, watch } from "vue";
 import { PhArrowsDownUp } from "@phosphor-icons/vue";
 import Aos from "aos";
 import { useSectionT } from "@/composables/useSectionT";
+import { certificatesData, type Certificate } from "@/data/certificates";
 
 const t = useSectionT("certificateSection");
 
-const logoBase = "/hansfolio/assets/icons";
+const isFilled = (value?: string): boolean => Boolean(value && value !== "TBD");
+const filledSkills = (skills?: string[]): string[] =>
+    (skills ?? []).filter((skill) => skill && skill !== "TBD");
 
-const certificates = ref([
-    {
-        id: "f886ce0f-69f8-48ad-ae2f-de3e2498aaea",
-        issuer: "Aestech",
-        logo: `${logoBase}/companies/aestech.webp`,
-        credentialUrl:
-            "https://cert.aestech.co.id/f886ce0f-69f8-48ad-ae2f-de3e2498aaea?sig=CsuIZTFUpbR2-QtYorISscv5fL0XpgPRB1MS51sO55c",
-        slug: "engineeringAward",
-        sortDate: "2026-07-04",
-    },
-    {
-        id: "7cebc2f7-1a70c0-dcf4-56-08ae66c0bb3f",
-        issuer: "tixu.ai",
-        logo: "",
-        credentialUrl:
-            "https://tixu.ai/certificate/7cebc2f7-1a70c0-dcf4-56-08ae66c0bb3f",
-        slug: "claudeVibeCoding",
-        sortDate: "2026-07-03",
-    },
-    {
-        id: "53cd0974-1a70c0-de5e-55-b398aa46cdbf",
-        issuer: "tixu.ai",
-        logo: "",
-        credentialUrl:
-            "https://tixu.ai/certificate/53cd0974-1a70c0-de5e-55-b398aa46cdbf",
-        slug: "claudeAdvancedWorkflows",
-        sortDate: "2026-07-02",
-    },
-    {
-        id: "5ce75fbc-1a70c0-fad3-50-c4a69d0a2645",
-        issuer: "tixu.ai",
-        logo: "",
-        credentialUrl:
-            "https://tixu.ai/certificate/5ce75fbc-1a70c0-fad3-50-c4a69d0a2645",
-        slug: "claudeCertification",
-        sortDate: "2026-07-01",
-    },
-]);
+const certificates = ref<Certificate[]>(certificatesData);
 
 const selectedIssuer = ref<string>("all");
 const sortOrder = ref<"desc" | "asc">("desc");

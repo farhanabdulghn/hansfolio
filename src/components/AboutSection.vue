@@ -1,23 +1,20 @@
 <template>
-    <section class="text-foreground mt-20 scroll-mt-24" id="about">
-        <div class="absolute z-0 top-372 inset-x-0 h-64 flex items-start pointer-events-none">
-            <div class="h-24 w-64 bg-linear-to-br from-primary via-secondary blur-2xl to-accent-800 opacity-20"></div>
-        </div>
+    <section class="text-foreground mt-24 sm:mt-28 scroll-mt-24" id="about">
         <div class="px-4 xl:pl-16 mb-2" data-aos="fade-down">
-            <p class="text-xs font-semibold uppercase tracking-[0.22em] text-primary">{{ t("kicker") }}</p>
+            <p class="text-xs font-semibold uppercase tracking-[0.22em] text-foreground-muted">{{ t("kicker") }}</p>
         </div>
-        <div class="md:grid md:grid-cols-2 gap-8 items-center py-8 px-4 xl:gap-16 sm:py-16 xl:px-16 z-1">
+        <div class="md:grid md:grid-cols-2 gap-8 items-center py-8 px-4 xl:gap-16 sm:py-12 xl:px-16 z-1">
             <div data-aos="flip-right">
-                <h2 class="text-4xl font-bold text-foreground text-left mb-8">{{ t("titleEdu") }}</h2>
+                <h2 class="text-4xl sm:text-5xl font-bold tracking-tight text-foreground text-left mb-8">{{ t("titleEdu") }}</h2>
                 <div class="space-y-8 py-8">
                     <div v-for="(education, index) in educations" :key="education.school"
-                        class="glass-card flex items-center md:w-[80%] w-full p-5 rounded-xl">
+                        class="glass-card flex items-center md:w-[85%] w-full p-5 rounded-2xl">
                         <div class="w-1/4">
-                            <PhGraduationCap class="w-14 h-14 text-primary" weight="duotone" aria-hidden="true" />
+                            <PhGraduationCap class="w-14 h-14 text-foreground" weight="light" aria-hidden="true" />
                         </div>
                         <div class="w-3/4 pl-4">
                             <h3
-                                class="text-2xl font-semibold uppercase text-transparent bg-clip-text bg-linear-to-r from-primary to-secondary lg:text-xl">
+                                class="text-xl font-semibold uppercase tracking-wide text-foreground">
                                 {{ education.school }}
                             </h3>
                             <p class="text-foreground">{{ t(`educations[${index}].title`) }}</p>
@@ -27,22 +24,22 @@
                 </div>
             </div>
             <div class="mt-4 md:mt-0 text-left flex flex-col z-10 h-full" data-aos="flip-right">
-                <h2 class="text-4xl font-bold text-foreground md:text-center text-left mb-4">{{ t("titleAbout[0]") }}
-                    <span class="text-transparent bg-clip-text bg-linear-to-r from-primary to-secondary">{{
+                <h2 class="text-4xl sm:text-5xl font-bold tracking-tight text-foreground md:text-left text-left mb-4">{{ t("titleAbout[0]") }}
+                    <span class="text-foreground">{{
                         t("titleAbout[1]") }}</span>
                     {{ t("titleAbout[2]") }}
                 </h2>
                 <p class="text-base lg:text-lg mt-8 py-8 text-foreground-muted">
                     {{ t('desc') }}
                 </p>
-                <div class="flex justify-center items-center pt-8">
-                    <div ref="statsRef" class="grid grid-cols-3 gap-4 max-w-lg">
+                <div class="flex justify-center md:justify-start items-center pt-8">
+                    <div ref="statsRef" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 w-full">
                         <div v-for="(stat, index) in stats" :key="stat.labelKey"
-                            class="glass-card text-center rounded-xl p-3">
-                            <h3 class="text-foreground font-bold text-xl sm:text-2xl lg:text-3xl">
-                                +{{ displayedValues[index] }}
+                            class="glass-card text-center rounded-xl p-3 sm:p-4">
+                            <h3 class="text-foreground font-bold text-2xl sm:text-3xl tracking-tight">
+                                {{ stat.prefix }}{{ displayedValues[index] }}
                             </h3>
-                            <p class="text-sm sm:text-base text-foreground-muted">{{ t(stat.labelKey) }}</p>
+                            <p class="text-xs sm:text-sm text-foreground-muted mt-0.5">{{ t(stat.labelKey) }}</p>
                         </div>
                     </div>
                 </div>
@@ -55,13 +52,17 @@
 import { ref, computed, onMounted, onUnmounted } from 'vue';
 import { PhGraduationCap } from '@phosphor-icons/vue';
 import { useSectionT } from '@/composables/useSectionT';
+import { projectsData } from '@/data/projects';
+import { experiencesData } from '@/data/experiences';
+import { certificatesData } from '@/data/certificates';
+import { profileData } from '@/data/profile';
 
 const t = useSectionT('aboutSection');
 
 interface Education { school: string; }
-interface Stat { target: number; labelKey: string; }
+interface Stat { target: number; labelKey: string; prefix?: string; }
 
-const startDate = new Date(2022, 8);
+const startDate = new Date(profileData.careerStartYear, profileData.careerStartMonthIndex);
 
 const yearsExperience = computed(() => {
     const now = new Date();
@@ -81,10 +82,11 @@ const educations = ref<Education[]>([
     { school: 'Politeknik LP3I' },
 ])
 
-const stats = ref<Stat[]>([
-    { target: 5, labelKey: 'stats.happyClients' },
-    { target: 25, labelKey: 'stats.projects' },
-    { target: yearsExperience.value, labelKey: 'stats.yearsExperience' },
+const stats = computed<Stat[]>(() => [
+    { target: projectsData.length, labelKey: 'stats.projects' },
+    { target: experiencesData.length, labelKey: 'stats.companies' },
+    { target: certificatesData.length, labelKey: 'stats.certificates' },
+    { target: yearsExperience.value, labelKey: 'stats.yearsExperience', prefix: '+' },
 ]);
 
 const displayedValues = ref<number[]>(stats.value.map(() => 0));

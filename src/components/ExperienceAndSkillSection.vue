@@ -1,20 +1,20 @@
 <template>
-    <section class="text-foreground mt-20 scroll-mt-24" id="skills">
+    <section class="text-foreground mt-24 sm:mt-28 scroll-mt-24" id="skills">
         <div class="px-4 xl:px-16 mb-6" data-aos="fade-down">
-            <p class="text-xs font-semibold uppercase tracking-[0.22em] text-primary mb-2">{{ t("kicker") }}</p>
+            <p class="text-xs font-semibold uppercase tracking-[0.22em] text-foreground-muted mb-2">{{ t("kicker") }}</p>
         </div>
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start px-4 xl:px-16">
             <!-- Skills grouped by category with icons (replacing subjective percentages) -->
             <div class="lg:col-span-5" data-aos="fade-right">
-                <h2 class="text-4xl font-bold text-foreground mb-8">
+                <h2 class="text-4xl sm:text-5xl font-bold tracking-tight text-foreground mb-8">
                     {{ t("titleSkill[0]") }}
-                    <span class="text-transparent bg-clip-text bg-linear-to-r from-primary to-secondary">
+                    <span class="text-foreground">
                         {{ t("titleSkill[1]") }}
                     </span>
                 </h2>
                 <div class="space-y-6">
                     <div v-for="group in skillGroups" :key="group.categoryKey" class="glass-card rounded-2xl p-5">
-                        <h3 class="text-xs font-semibold uppercase tracking-[0.18em] text-primary mb-4">
+                        <h3 class="text-xs font-semibold uppercase tracking-[0.18em] text-foreground-muted mb-4">
                             {{ t(`skillCategories.${group.categoryKey}`) }}
                         </h3>
                         <ul class="flex flex-wrap gap-2.5">
@@ -74,20 +74,20 @@
 
             <!-- Work Experience Vertical Timeline -->
             <div class="lg:col-span-7" data-aos="fade-left">
-                <h2 class="text-4xl font-bold text-foreground mb-8">
+                <h2 class="text-4xl sm:text-5xl font-bold tracking-tight text-foreground mb-8">
                     {{ t("titleExperience") }}
                 </h2>
                 <div class="relative pl-8 sm:pl-10 space-y-6">
-                    <!-- Vertical gradient line -->
-                    <div class="absolute left-3 sm:left-4 top-2 bottom-2 w-0.5 bg-linear-to-b from-primary via-secondary to-accent opacity-45"
+                    <!-- Vertical hairline -->
+                    <div class="absolute left-3 sm:left-4 top-2 bottom-2 w-px bg-surface-border"
                         aria-hidden="true"></div>
 
                     <a v-for="experience in experiences" :key="experience.company" :href="experience.url"
                         target="_blank" rel="noopener noreferrer"
-                        class="group relative block glass-card rounded-2xl p-4 sm:p-5 transition-all duration-200 hover:border-primary/60 hover:shadow-lg hover:shadow-primary/15 hover:translate-x-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                        class="group relative block glass-card rounded-2xl p-4 sm:p-5 transition-all duration-200 hover:border-foreground/30 hover:translate-x-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground">
                         <!-- Timeline node dot -->
                         <span
-                            class="absolute -left-6.25 sm:-left-7.5 top-6 w-3.5 h-3.5 rounded-full bg-linear-to-br from-primary to-secondary ring-4 ring-background shadow-md shadow-primary/30 transition-transform duration-200 group-hover:scale-125"
+                            class="absolute -left-6.25 sm:-left-7.5 top-6 w-2.5 h-2.5 rounded-full bg-foreground ring-4 ring-background transition-transform duration-200 group-hover:scale-125"
                             aria-hidden="true"></span>
 
                         <div class="flex flex-col sm:flex-row sm:items-center gap-4">
@@ -98,14 +98,34 @@
                             </div>
                             <div class="flex-1 min-w-0">
                                 <span
-                                    class="inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full bg-primary/10 text-primary mb-2">
+                                    class="inline-block text-xs font-medium text-foreground-muted mb-1">
                                     {{ t(`periods.${experience.logoSlug}`) }}
                                 </span>
                                 <h3
-                                    class="text-lg sm:text-xl font-bold text-foreground group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-linear-to-r group-hover:from-primary group-hover:to-secondary transition-colors">
+                                    class="text-lg sm:text-xl font-semibold text-foreground transition-colors">
                                     {{ t(`roles.${experience.roleKey}`) }}
                                 </h3>
-                                <p class="text-sm text-foreground-muted mt-0.5">{{ experience.company }}</p>
+                                <p class="text-sm text-foreground-muted mt-0.5">
+                                    {{ experience.company }}
+                                    <template v-if="isFilled(experience.type)">
+                                        <span aria-hidden="true"> &bull; </span>{{ experience.type }}
+                                    </template>
+                                    <template v-if="isFilled(experience.location)">
+                                        <span aria-hidden="true"> &bull; </span>{{ experience.location }}
+                                    </template>
+                                </p>
+                                <p v-if="isFilled(experience.summary)" class="text-sm text-foreground-muted mt-2 leading-relaxed">
+                                    {{ experience.summary }}
+                                </p>
+                                <ul v-if="filledList(experience.highlights).length" class="mt-2 space-y-1 text-xs text-foreground-muted list-disc list-inside">
+                                    <li v-for="item in filledList(experience.highlights)" :key="item">{{ item }}</li>
+                                </ul>
+                                <div v-if="filledList(experience.technologies).length" class="flex flex-wrap gap-1.5 mt-3">
+                                    <span v-for="tech in filledList(experience.technologies)" :key="tech"
+                                        class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-surface-hover border border-surface-border text-foreground-muted">
+                                        {{ tech }}
+                                    </span>
+                                </div>
                             </div>
                             <PhArrowSquareOut
                                 class="w-4 h-4 text-foreground-muted group-hover:text-primary transition-colors hidden sm:block shrink-0"
@@ -124,8 +144,13 @@
 import { ref } from "vue";
 import { PhArrowSquareOut } from "@phosphor-icons/vue";
 import { useSectionT } from "@/composables/useSectionT";
+import { experiencesData, type Experience } from "@/data/experiences";
 
 const t = useSectionT("experienceAndSkillSection");
+
+const isFilled = (value?: string): boolean => Boolean(value && value !== "TBD");
+const filledList = (items?: string[]): string[] =>
+    (items ?? []).filter((item) => item && item !== "TBD");
 
 interface SkillItem {
     name: string;
@@ -136,21 +161,6 @@ interface SkillItem {
 interface SkillGroup {
     categoryKey: "languages" | "frameworks" | "tools";
     items: SkillItem[];
-}
-
-interface Experience {
-    roleKey: string;
-    company: string;
-    logoSlug: string;
-    logo: string;
-    url: string;
-}
-
-interface BuildExperienceParams {
-    roleKey: string;
-    company: string;
-    logoSlug: string;
-    linkedinSlug: string;
 }
 
 const skillGroups: SkillGroup[] = [
@@ -183,52 +193,5 @@ const skillGroups: SkillGroup[] = [
     },
 ];
 
-const logoBase = "/hansfolio/assets/icons/companies";
-const linkedinBase = "https://www.linkedin.com/company";
-
-const buildExperience = ({
-    roleKey,
-    company,
-    logoSlug,
-    linkedinSlug,
-}: BuildExperienceParams): Experience => ({
-    roleKey,
-    company,
-    logoSlug,
-    logo: `${logoBase}/${logoSlug}.webp`,
-    url: `${linkedinBase}/${linkedinSlug}/`,
-});
-
-const experiences = ref([
-    buildExperience({
-        roleKey: "mobileDeveloper",
-        company: "PT Mitra Cerdas Nusantara",
-        logoSlug: "mcn",
-        linkedinSlug: "pt-m-c-n",
-    }),
-    buildExperience({
-        roleKey: "mobileDeveloper",
-        company: "Kabayan Consulting",
-        logoSlug: "kabayan",
-        linkedinSlug: "kabayan-consulting",
-    }),
-    buildExperience({
-        roleKey: "mobileDeveloper",
-        company: "PT. Aesthetic Teknologi Indonesia",
-        logoSlug: "aestech",
-        linkedinSlug: "aestech-official",
-    }),
-    buildExperience({
-        roleKey: "mobileDeveloper",
-        company: "PT. Ruang Konsul Indonesia",
-        logoSlug: "konsulin",
-        linkedinSlug: "pt-ruang-konsul-indonesia",
-    }),
-    buildExperience({
-        roleKey: "fullstackDeveloperIntern",
-        company: "PT. Bejana Investidata Globalindo",
-        logoSlug: "bigio",
-        linkedinSlug: "bejanainovasi",
-    }),
-]);
+const experiences = ref<Experience[]>(experiencesData);
 </script>
