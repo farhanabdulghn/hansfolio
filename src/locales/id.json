@@ -133,7 +133,7 @@
     "desc": "Punya proyek, sedang mencari talenta, atau sekadar ingin menyapa? Pilih salah satu kanal di bawah atau kirim pesan singkat—saya akan segera membalas.",
     "form": {
       "emailLabel": "Email",
-      "emailPlaceholder": "nama@contoh.com",
+      "emailPlaceholder": "nama{'@'}contoh.com",
       "subjectLabel": "Subjek",
       "subjectPlaceholder": "Pertanyaan proyek",
       "messageLabel": "Pesan",

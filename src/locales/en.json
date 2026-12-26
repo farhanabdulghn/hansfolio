@@ -133,7 +133,7 @@
     "desc": "Have a project in mind, a role to fill, or just want to say hi? Pick a channel below or send me a quick message—I'll get back to you soon.",
     "form": {
       "emailLabel": "Email",
-      "emailPlaceholder": "name@example.com",
+      "emailPlaceholder": "name{'@'}example.com",
       "subjectLabel": "Subject",
       "subjectPlaceholder": "Project inquiry",
       "messageLabel": "Message",
