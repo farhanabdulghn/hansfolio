@@ -34,6 +34,11 @@ function applyTheme(next: Theme) {
   const root = document.documentElement;
   root.classList.toggle('dark', next === 'dark');
   root.style.colorScheme = next;
+
+  const themeColorMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  if (themeColorMeta) {
+    themeColorMeta.content = next === 'dark' ? '#0b1120' : '#fafbff';
+  }
 }
 
 if (typeof window !== 'undefined') {
