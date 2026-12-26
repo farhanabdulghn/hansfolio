@@ -1,5 +1,9 @@
 <template>
   <div class="relative bg-background text-foreground min-h-screen overflow-x-clip transition-colors duration-300">
+    <a href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-full focus:bg-primary focus:text-white focus:font-semibold focus:shadow-lg focus:outline-none">
+      Skip to main content
+    </a>
     <!-- Subtle decorative grid & ambient gradient blobs -->
     <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
       <div class="absolute inset-0 bg-[linear-gradient(to_right,rgba(15,23,42,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(15,23,42,0.04)_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:48px_48px]"></div>
@@ -12,14 +16,16 @@
       <template #default>
         <div class="relative z-10">
           <NavBar />
-          <HeroSection />
-          <ServiceSection />
-          <AboutSection />
-          <ExperienceAndSkillSection />
-          <TechStackSection />
-          <LatestProjectSection />
-          <CertificateSection />
-          <ContactSection />
+          <main id="main-content">
+            <HeroSection />
+            <ServiceSection />
+            <AboutSection />
+            <ExperienceAndSkillSection />
+            <TechStackSection />
+            <LatestProjectSection />
+            <CertificateSection />
+            <ContactSection />
+          </main>
           <FooterSection />
           <BackToTop />
         </div>

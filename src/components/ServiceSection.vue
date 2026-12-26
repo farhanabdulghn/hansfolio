@@ -1,7 +1,8 @@
 <template>
-    <section class="text-foreground mt-20" id="services">
-        <div class="px-4 xl:pl-16">
-            <h2 class="text-4xl font-bold text-foreground mb-4" data-aos="fade-down">{{ t("title") }}</h2>
+    <section class="text-foreground mt-20 scroll-mt-24" id="services">
+        <div class="px-4 xl:pl-16" data-aos="fade-down">
+            <p class="text-xs font-semibold uppercase tracking-[0.22em] text-primary mb-2">{{ t("kicker") }}</p>
+            <h2 class="text-4xl font-bold text-foreground mb-4">{{ t("title") }}</h2>
         </div>
         <div
             class="py-8 xl:px-16 sm:py-16 grid grid-cols-1 gap-16 pt-10 sm:grid-cols-2 md:gap-10 md:pt-12 lg:grid-cols-2">

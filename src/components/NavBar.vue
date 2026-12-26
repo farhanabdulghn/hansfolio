@@ -9,7 +9,12 @@
             <img src="/assets/icons/logo.png" alt="Farhan Abdul Ghani" class="h-20 w-auto">
         </div>
         <div class="md:hidden z-30">
-            <button type="button" class="block focus:outline-hidden text-foreground" @click="isMenuOpen = !isMenuOpen">
+            <button type="button"
+                class="block text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg p-1"
+                :aria-expanded="isMenuOpen"
+                aria-controls="primary-navigation"
+                :aria-label="isMenuOpen ? 'Close menu' : 'Open menu'"
+                @click="isMenuOpen = !isMenuOpen">
                 <svg v-if="isMenuOpen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" class="w-9 h-9">
                     <path d="M6 6l12 12M18 6L6 18" />
@@ -20,7 +25,7 @@
                 </svg>
             </button>
         </div>
-        <nav :class="['fixed inset-0 z-30 flex flex-col items-center justify-center bg-background/90 backdrop-blur-xl md:relative md:bg-transparent md:backdrop-blur-none md:flex md:justify-between md:flex-row',
+        <nav id="primary-navigation" :class="['fixed inset-0 z-30 flex flex-col items-center justify-center bg-background/90 backdrop-blur-xl md:relative md:bg-transparent md:backdrop-blur-none md:flex md:justify-between md:flex-row',
             isMenuOpen ? 'block' : 'hidden'
         ]">
             <ul class="flex flex-col items-center space-y-5 md:flex-row md:space-x-5 md:space-y-0">
@@ -51,7 +56,10 @@
                 </li>
                 <li class="relative" v-click-outside="closeLangMenu">
                     <button type="button" @click="isLangOpen = !isLangOpen"
-                        class="flex items-center gap-2 px-4 py-2 rounded-full bg-surface/80 backdrop-blur border border-surface-border text-foreground text-sm md:text-xs transition hover:border-primary hover:shadow-primary/30 hover:shadow-lg cursor-pointer">
+                        :aria-expanded="isLangOpen"
+                        aria-haspopup="listbox"
+                        aria-controls="language-menu"
+                        class="flex items-center gap-2 px-4 py-2 rounded-full bg-surface/80 backdrop-blur border border-surface-border text-foreground text-sm md:text-xs transition hover:border-primary hover:shadow-primary/30 hover:shadow-lg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                         <span class="text-base leading-none">{{ currentLanguage.flag }}</span>
                         <span class="uppercase tracking-wide">{{ currentLanguage.code }}</span>
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"
@@ -66,7 +74,7 @@
                         enter-from-class="opacity-0 -translate-y-1" enter-to-class="opacity-100 translate-y-0"
                         leave-active-class="transition ease-in duration-100"
                         leave-from-class="opacity-100 translate-y-0" leave-to-class="opacity-0 -translate-y-1">
-                        <ul v-if="isLangOpen"
+                        <ul v-if="isLangOpen" id="language-menu" role="listbox"
                             class="absolute md:right-0 mt-2 min-w-36 rounded-xl bg-surface/95 backdrop-blur-xl border border-surface-border shadow-lg shadow-primary/10 overflow-hidden z-30">
                             <li v-for="lang in languages" :key="lang.code">
                                 <button type="button" @click="selectLocale(lang.code)"

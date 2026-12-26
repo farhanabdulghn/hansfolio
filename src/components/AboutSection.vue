@@ -1,7 +1,10 @@
 <template>
-    <section class="text-foreground mt-20" id="about">
+    <section class="text-foreground mt-20 scroll-mt-24" id="about">
         <div class="absolute z-0 top-372 inset-x-0 h-64 flex items-start pointer-events-none">
             <div class="h-24 w-64 bg-linear-to-br from-primary via-secondary blur-2xl to-accent-800 opacity-20"></div>
+        </div>
+        <div class="px-4 xl:pl-16 mb-2" data-aos="fade-down">
+            <p class="text-xs font-semibold uppercase tracking-[0.22em] text-primary">{{ t("kicker") }}</p>
         </div>
         <div class="md:grid md:grid-cols-2 gap-8 items-center py-8 px-4 xl:gap-16 sm:py-16 xl:px-16 z-1">
             <div data-aos="flip-right">

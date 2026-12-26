@@ -1,6 +1,6 @@
 <template>
     <button v-if="isVisible" @click="scrollToTop" :aria-label="t('backToTop')"
-        class="fixed bottom-4 right-4 bg-linear-to-r from-primary to-secondary text-white rounded-full w-12 h-12 flex items-center justify-center text-xl cursor-pointer transition duration-300 hover:brightness-110 hover:scale-105 hover:-translate-y-1 shadow-lg shadow-primary/30">
+        class="fixed bottom-4 right-4 z-30 bg-linear-to-r from-primary to-secondary text-white rounded-full w-12 h-12 flex items-center justify-center text-xl cursor-pointer transition duration-300 hover:brightness-110 hover:scale-105 hover:-translate-y-1 shadow-lg shadow-primary/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background">
         ↑
     </button>
 </template>
@@ -19,7 +19,7 @@ const scrollToTop = () => {
 }
 
 onMounted(() => {
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
 });
 
 onUnmounted(() => {

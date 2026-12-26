@@ -1,6 +1,9 @@
 <template>
-    <section class="text-foreground mt-20 overflow-hidden" id="contact">
-        <h2 class="text-4xl font-bold text-foreground text-left mb-4 px-4 xl:pl-16" data-aos="fade-down">{{ t("title") }}</h2>
+    <section class="text-foreground mt-20 overflow-hidden scroll-mt-24" id="contact">
+        <div class="px-4 xl:pl-16 mb-4" data-aos="fade-down">
+            <p class="text-xs font-semibold uppercase tracking-[0.22em] text-primary mb-2">{{ t("kicker") }}</p>
+            <h2 class="text-4xl font-bold text-foreground text-left">{{ t("title") }}</h2>
+        </div>
         <div class="grid md:grid-cols-2 gap-4 relative px-4 xl:px-16 mt-8 items-center" data-aos="zoom-in-up">
             <div>
                 <p class="text-foreground-muted">
@@ -65,27 +68,47 @@
                         <label for="email" class="text-foreground block mb-2 text-sm font-medium">{{
                             t("form.emailLabel") }}</label>
                         <input type="email" id="email" v-model="form.email"
-                            class="bg-background placeholder-foreground-muted/70 text-foreground text-sm rounded-lg block w-full p-2.5 border border-surface-border focus:border-primary focus:outline-hidden transition"
+                            @input="emailError = ''"
+                            class="bg-background placeholder-foreground-muted/70 text-foreground text-sm rounded-lg block w-full p-2.5 border border-surface-border focus:border-primary focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/40 transition"
+                            :class="emailError ? 'border-red-500' : ''"
                             :placeholder="t('form.emailPlaceholder')" name="email" required>
+                        <p v-if="emailError" class="mt-1.5 text-xs text-red-500" role="alert">
+                            {{ emailError }}
+                        </p>
                     </div>
                     <div class="mb-6">
                         <label for="subject" class="text-foreground block mb-2 text-sm font-medium">{{
                             t("form.subjectLabel") }}</label>
                         <input type="text" id="subject" v-model="form.subject"
-                            class="bg-background placeholder-foreground-muted/70 text-foreground text-sm rounded-lg block w-full p-2.5 border border-surface-border focus:border-primary focus:outline-hidden transition"
+                            class="bg-background placeholder-foreground-muted/70 text-foreground text-sm rounded-lg block w-full p-2.5 border border-surface-border focus:border-primary focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/40 transition"
                             :placeholder="t('form.subjectPlaceholder')" name="subject">
                     </div>
                     <div class="mb-6">
                         <label for="message" class="text-foreground block mb-2 text-sm font-medium">{{
                             t("form.messageLabel") }}</label>
                         <textarea id="message" v-model="form.message" rows="4"
-                            class="bg-background placeholder-foreground-muted/70 text-foreground text-sm rounded-lg block w-full p-2.5 border border-surface-border focus:border-primary focus:outline-hidden transition"
+                            class="bg-background placeholder-foreground-muted/70 text-foreground text-sm rounded-lg block w-full p-2.5 border border-surface-border focus:border-primary focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary/40 transition"
                             :placeholder="t('form.messagePlaceholder')" name="message" required></textarea>
                     </div>
+                    <div
+                        v-if="showSuccess"
+                        role="status"
+                        aria-live="polite"
+                        class="mb-5 flex items-center gap-2.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-700 dark:text-emerald-300"
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-5 h-5 shrink-0" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clip-rule="evenodd" />
+                        </svg>
+                        <span>{{ t("form.successMessage") }}</span>
+                    </div>
                     <button type="submit"
-                        class="btn-shine z-1 w-[100%!important] px-6 md:px-7 py-3 rounded-full sm:w-max flex justify-center text-white bg-linear-to-r from-primary to-secondary shadow-lg shadow-primary/30 border-2 border-transparent transition hover:brightness-110 hover:shadow-primary/50 cursor-pointer">
+                        class="btn-shine z-1 w-full px-6 md:px-7 py-3 rounded-full flex justify-center text-white bg-linear-to-r from-primary to-secondary shadow-lg shadow-primary/30 border-2 border-transparent transition hover:brightness-110 hover:shadow-primary/50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background">
                         {{ t("form.submit") }}
                     </button>
+                    <a :href="mailtoHref"
+                        class="mt-3 text-center text-xs text-foreground-muted hover:text-primary underline underline-offset-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+                        {{ t("form.mailtoFallback") }}
+                    </a>
                 </form>
             </div>
             <div
@@ -96,7 +119,7 @@
 </template>
 
 <script setup lang="ts">
-import { reactive, ref } from 'vue';
+import { computed, onBeforeUnmount, reactive, ref } from 'vue';
 import { useSectionT } from '@/composables/useSectionT';
 
 const t = useSectionT('contactSection');
@@ -141,14 +164,48 @@ const contacts = ref<Contact[]>([
 ]);
 
 const form = reactive<ContactForm>({ email: '', subject: '', message: '' });
+const emailError = ref('');
+const showSuccess = ref(false);
+let successTimer: ReturnType<typeof setTimeout> | null = null;
+
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const mailtoHref = computed(() => {
+    const subject = form.subject || t('form.defaultSubject', { email: form.email || 'visitor' });
+    const body = form.email
+        ? `${t('form.fromLabel')}: ${form.email}\n\n${form.message}`
+        : form.message;
+    const params = new URLSearchParams({ subject, body });
+    return `mailto:${myEmail}?${params.toString()}`;
+});
 
 const sendMessage = (): void => {
-    const body = `${t('form.fromLabel')}: ${form.email}\n\n${form.message}`;
+    if (!emailPattern.test(form.email.trim())) {
+        emailError.value = t('form.invalidEmail');
+        return;
+    }
+
+    emailError.value = '';
+    const body = `${t('form.fromLabel')}: ${form.email.trim()}\n\n${form.message.trim()}`;
     const url = buildGmailUrl({
         to: myEmail,
-        subject: form.subject || t('form.defaultSubject', { email: form.email }),
+        subject: form.subject.trim() || t('form.defaultSubject', { email: form.email.trim() }),
         body,
     });
     window.open(url, '_blank', 'noopener,noreferrer');
+
+    showSuccess.value = true;
+    form.email = '';
+    form.subject = '';
+    form.message = '';
+
+    if (successTimer) clearTimeout(successTimer);
+    successTimer = setTimeout(() => {
+        showSuccess.value = false;
+    }, 5000);
 };
+
+onBeforeUnmount(() => {
+    if (successTimer) clearTimeout(successTimer);
+});
 </script>

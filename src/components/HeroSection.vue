@@ -10,7 +10,19 @@
                 class="grid lg:grid-cols-2 gap-10 xl:gap-14 relative pt-24 lg:max-w-none max-w-2xl md:max-w-3xl mx-auto">
                 <div class="lg:py-6">
                     <div class="text-center lg:text-left hero-enter">
-                        <h1 class="pt-4 text-foreground font-bold text-4xl md:text-5xl lg:text-6xl">
+                        <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 mb-4">
+                            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25">
+                                <span class="relative flex h-2 w-2" aria-hidden="true">
+                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                    <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                                </span>
+                                {{ t("status") }}
+                            </span>
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-surface/80 text-foreground-muted border border-surface-border backdrop-blur-sm">
+                                {{ t("roleBadge") }}
+                            </span>
+                        </div>
+                        <h1 class="pt-2 text-foreground font-bold text-4xl md:text-5xl lg:text-6xl">
                             {{ t("hi") }} <span
                                 class="gradient-sweep text-transparent bg-clip-text bg-linear-to-r from-primary via-secondary to-accent">
                                 Farhan
@@ -22,8 +34,10 @@
                     </p>
                     <div class="flex items-center gap-3 pt-9 flex-col sm:flex-row sm:w-max sm:mx-auto lg:mx-0 hero-enter hero-enter-delay-2">
                         <button
-                            class="btn-shine px-6 md:px-7 py-3 rounded-full relative group w-full sm:w-max flex justify-center cursor-pointer transition-transform duration-150 ease-out"
+                            type="button"
+                            class="btn-shine px-6 md:px-7 py-3 rounded-full relative group w-full sm:w-max flex justify-center cursor-pointer transition-transform duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                             :style="magneticStyle"
+                            @click="scrollToContact"
                             @mousemove="onMagneticMove"
                             @mouseleave="onMagneticLeave">
                             <span
@@ -68,6 +82,38 @@
                             </transition>
                         </div>
                     </div>
+                    <!-- Social strip -->
+                    <div class="pt-7 flex items-center justify-center lg:justify-start gap-3 hero-enter hero-enter-delay-3">
+                        <span class="text-xs font-medium text-foreground-muted uppercase tracking-wider mr-1">{{ t("socialLabel") }}</span>
+                        <a
+                            v-for="social in heroSocials"
+                            :key="social.label"
+                            :href="social.url"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            :aria-label="social.label"
+                            :title="social.label"
+                            class="h-9 w-9 rounded-full glass-card flex items-center justify-center text-foreground-muted hover:text-primary hover:border-primary/50 hover:-translate-y-0.5 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                        >
+                            <svg v-if="social.icon === 'github'" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4" aria-hidden="true">
+                                <path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.5.5.09.68-.22.68-.48 0-.24-.01-.87-.01-1.7-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0 1 12 6.8c.85 0 1.7.11 2.5.33 1.9-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85 0 1.34-.01 2.42-.01 2.75 0 .27.18.58.69.48A10.01 10.01 0 0 0 22 12c0-5.52-4.48-10-10-10Z" />
+                            </svg>
+                            <svg v-else-if="social.icon === 'linkedin'" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4" aria-hidden="true">
+                                <path d="M4.98 3.5C4.98 4.88 3.9 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5ZM.24 8.25h4.48V23H.24V8.25ZM8.13 8.25h4.29v2.01h.06c.6-1.1 2.06-2.26 4.24-2.26 4.53 0 5.37 2.87 5.37 6.61V23h-4.48v-6.7c0-1.6-.03-3.66-2.28-3.66-2.28 0-2.63 1.72-2.63 3.55V23H8.13V8.25Z" />
+                            </svg>
+                            <svg v-else-if="social.icon === 'email'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4" aria-hidden="true">
+                                <rect x="3" y="5" width="18" height="14" rx="2" />
+                                <path d="m3 7 9 6 9-6" />
+                            </svg>
+                            <svg v-else-if="social.icon === 'google-developers'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4" aria-hidden="true">
+                                <rect x="3" y="4" width="18" height="16" rx="2" />
+                                <path d="m7 9 3 3-3 3M13 15h4" />
+                            </svg>
+                            <svg v-else viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4" aria-hidden="true">
+                                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.28-1.38a9.9 9.9 0 0 0 4.76 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm5.8 14.19c-.24.68-1.39 1.32-1.92 1.4-.49.08-1.11.11-1.79-.11a15.8 15.8 0 0 1-1.63-.6c-2.87-1.24-4.74-4.12-4.88-4.31-.14-.19-1.17-1.55-1.17-2.96 0-1.4.74-2.09.99-2.38.26-.28.56-.35.75-.35h.54c.17 0 .4-.02.62.48.24.53.81 1.93.88 2.07.07.14.12.31.02.5-.09.19-.14.31-.28.48-.14.17-.29.37-.42.5-.14.14-.28.29-.12.57.16.28.72 1.2 1.55 1.94 1.06.95 1.96 1.24 2.24 1.38.28.14.44.12.6-.07.17-.19.7-.82.89-1.1.19-.28.38-.23.63-.14.26.09 1.65.78 1.94.93.28.14.47.21.54.33.07.12.07.71-.17 1.39Z" />
+                            </svg>
+                        </a>
+                    </div>
                 </div>
                 <div class="lg:h-full md:flex hero-enter hero-enter-delay-3">
                     <div class="flex w-full h-96 min-h-96 lg:min-h-[none] lg:w-full lg:h-full items-center relative">
@@ -75,9 +121,9 @@
                             class="absolute z-0 top-1/2 -translate-y-1/2 w-5/6 right-0 h-[calc(80%+20px)] bg-linear-to-tr opacity-30 from-accent-800 via-secondary/50 to-primary blur-3xl animate-pulse-soft pointer-events-none">
                         </div>
                         <div
-                            class="absolute h-full z-10 p-1.5 -translate-y-1/2 top-1/2 lg:right-3 md:right-40 sm:right-16 rounded-full bg-linear-to-tr from-primary via-secondary to-accent shadow-xl shadow-primary/30">
-                            <img src="/assets/images/top_picture.jpg" alt="Farhan Abdul Ghani" width="500" height="auto"
-                                loading="lazy" class="w-full h-full rounded-full object-cover ring-4 ring-background">
+                            class="absolute h-full z-10 p-1.5 -translate-y-1/2 top-1/2 lg:right-3 md:right-40 sm:right-16 rounded-full bg-linear-to-tr from-primary via-secondary to-accent shadow-xl shadow-primary/30 aspect-square">
+                            <img src="/assets/images/top_picture.jpg" alt="Farhan Abdul Ghani" width="500" height="500"
+                                fetchpriority="high" decoding="async" class="w-full h-full rounded-full object-cover ring-4 ring-background">
                         </div>
                     </div>
                 </div>
@@ -88,7 +134,9 @@
     <transition enter-active-class="transition ease-out duration-200" enter-from-class="opacity-0"
         enter-to-class="opacity-100" leave-active-class="transition ease-in duration-150" leave-from-class="opacity-100"
         leave-to-class="opacity-0">
-        <div v-if="showModal" class="fixed inset-0 bg-overlay/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+        <div v-if="showModal" role="dialog" aria-modal="true" :aria-label="t('modal.title')"
+            @click.self="closeModal"
+            class="fixed inset-0 bg-overlay/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
             <transition enter-active-class="transition ease-out duration-200" enter-from-class="opacity-0 scale-95"
                 enter-to-class="opacity-100 scale-100" leave-active-class="transition ease-in duration-150"
                 leave-from-class="opacity-100 scale-100" leave-to-class="opacity-0 scale-95">
@@ -121,7 +169,9 @@
     <transition enter-active-class="transition ease-out duration-200" enter-from-class="opacity-0"
         enter-to-class="opacity-100" leave-active-class="transition ease-in duration-150" leave-from-class="opacity-100"
         leave-to-class="opacity-0">
-        <div v-if="showResumePreview" class="fixed inset-0 bg-overlay/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+        <div v-if="showResumePreview" role="dialog" aria-modal="true" :aria-label="t('resumePreview.title')"
+            @click.self="closeResumePreview"
+            class="fixed inset-0 bg-overlay/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
             <transition enter-active-class="transition ease-out duration-200" enter-from-class="opacity-0 scale-95"
                 enter-to-class="opacity-100 scale-100" leave-active-class="transition ease-in duration-150"
                 leave-from-class="opacity-100 scale-100" leave-to-class="opacity-0 scale-95">
@@ -157,7 +207,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useSectionT } from '@/composables/useSectionT';
 
@@ -175,6 +225,44 @@ const showResumePreview = ref<boolean>(false);
 const fileFormats = ref<FileFormat[]>(['pdf', 'svg', 'pptx', 'jpg', 'png']);
 
 const resumePath = computed<string>(() => `/hansfolio/assets/${resume.value}`);
+
+const heroSocials = [
+    { label: 'GitHub', icon: 'github', url: 'https://github.com/farhanabdulghn' },
+    { label: 'LinkedIn', icon: 'linkedin', url: 'https://www.linkedin.com/in/farhanabdulghn/' },
+    { label: 'Google Dev', icon: 'google-developers', url: 'https://g.dev/farhanabdulghn' },
+    { label: 'WhatsApp', icon: 'whatsapp', url: 'https://wa.me/+6285117115655' },
+    { label: 'Email', icon: 'email', url: 'https://mail.google.com/mail/?view=cm&fs=1&to=abgfarhan18@gmail.com' },
+];
+
+const scrollToContact = (): void => {
+    const el = document.getElementById('contact');
+    el?.scrollIntoView({ behavior: 'smooth' });
+};
+
+const onKeydown = (e: KeyboardEvent): void => {
+    if (e.key !== 'Escape') return;
+    if (showResumePreview.value) {
+        closeResumePreview();
+    } else if (showModal.value) {
+        closeModal();
+    }
+};
+
+watch(
+    () => showModal.value || showResumePreview.value,
+    (isOpen) => {
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+    },
+);
+
+onMounted(() => {
+    window.addEventListener('keydown', onKeydown);
+});
+
+onBeforeUnmount(() => {
+    window.removeEventListener('keydown', onKeydown);
+    document.body.style.overflow = '';
+});
 
 const downloadPortfolio = (): void => {
     showModal.value = true;

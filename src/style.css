@@ -281,3 +281,28 @@
     transition: none !important;
   }
 }
+
+/* Print stylesheet — keep CV/contact output clean */
+@media print {
+  header,
+  footer,
+  .blob-parallax,
+  .spotlight-glow,
+  [aria-hidden="true"] {
+    display: none !important;
+  }
+
+  body,
+  .bg-background {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .glass-card {
+    background: #ffffff !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+    break-inside: avoid;
+  }
+}
