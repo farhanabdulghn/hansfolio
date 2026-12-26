@@ -1,4 +1,4 @@
-export type ProjectCategory = 'Mobile App' | 'Web Development';
+export type ProjectCategory = 'Mobile App' | 'Web Development' | (string & {});
 
 export type ProjectLinkType =
   | 'googlePlay'
@@ -24,6 +24,8 @@ export interface Project {
   title: string;
   category: ProjectCategory;
   image: string;
+  imageSrcSet?: string;
+  imageSizes?: string;
   year: string;
   featured?: boolean;
   technologies: string[];
@@ -166,10 +168,35 @@ export const projectsData: Project[] = rawProjects.map((item, index) => ({
   order: index,
 }));
 
-export const getProjectImageSrcset = (imagePath: string): string => {
+export const getProjectImageSrcset = (
+  imagePath: string,
+  explicitSrcSet?: string,
+): string => {
+  if (explicitSrcSet) return explicitSrcSet;
   if (!imagePath.includes('/assets/images/projects/') || !imagePath.endsWith('.webp')) {
     return '';
   }
   const base = imagePath.slice(0, -'.webp'.length);
   return `${base}_800.webp 800w, ${base}_1200.webp 1200w`;
+};
+
+export const getProjectLinks = (project: Project): ProjectLink[] => {
+  const validLinks = (project.links ?? []).filter(
+    (link) => link.url && link.url !== 'TBD',
+  );
+  if (validLinks.length > 0) return validLinks;
+  if (project.webURL && project.webURL !== 'TBD') {
+    return [
+      {
+        type: 'googlePlay',
+        label: 'Google Play',
+        url: project.webURL,
+      },
+    ];
+  }
+  return [];
+};
+
+export const getProjectCategories = (list: Project[]): string[] => {
+  return Array.from(new Set(list.map((p) => p.category).filter(Boolean)));
 };

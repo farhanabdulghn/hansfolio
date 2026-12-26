@@ -120,12 +120,12 @@
                     <PhArrowRight class="w-3.5 h-3.5" weight="bold" aria-hidden="true" />
                 </a>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-2 -mx-5 px-5 sm:mx-0 sm:px-0 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-3 sm:gap-4">
                 <button
                     v-for="project in selectedWorkProjects"
                     :key="project.slug"
                     type="button"
-                    class="group flex items-center gap-3.5 p-3 rounded-2xl border border-surface-border bg-surface/70 hover:border-foreground/30 transition-all text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    class="min-w-[240px] shrink-0 snap-start sm:min-w-0 group flex items-center gap-3.5 p-3 rounded-2xl border border-surface-border bg-surface/70 hover:border-foreground/30 transition-all text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                     @click="openSelectedProject(project.slug)"
                 >
                     <img

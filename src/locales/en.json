@@ -46,20 +46,6 @@
     "labels": {
       "deliverables": "Deliverables",
       "outcomes": "Outcomes"
-    },
-    "services": {
-      "mobileDeveloper": {
-        "name": "Mobile App Development",
-        "description": "Crafting cross-platform mobile experiences with Flutter—fast, polished, and built to scale across Android and iOS.",
-        "deliverables": ["TBD"],
-        "outcomes": ["TBD"]
-      },
-      "webDevelopment": {
-        "name": "Web Development",
-        "description": "Creating modern, responsive web applications with Vue.js, focused on smooth interactions and maintainable architecture.",
-        "deliverables": ["TBD"],
-        "outcomes": ["TBD"]
-      }
     }
   },
   "aboutSection": {
@@ -69,12 +55,6 @@
       "More",
       "about",
       "me"
-    ],
-    "educations": [
-      {
-        "title": "D3 - Information Management",
-        "years": "Aug 2020 - Dec 2023"
-      }
     ],
     "desc": "I'm a software developer with 3+ years of experience turning complex problems into practical, technology-driven solutions. I enjoy clean architecture, collaborative delivery, and continuous learning—always aiming to ship products that are reliable, useful, and built to last.",
     "stats": {
@@ -95,17 +75,6 @@
       "languages": "Languages",
       "frameworks": "Frameworks & Architecture",
       "tools": "Tools & Workflow"
-    },
-    "roles": {
-      "mobileDeveloper": "Mobile Developer",
-      "fullstackDeveloperIntern": "Full-stack Developer Intern"
-    },
-    "periods": {
-      "mcn": "Nov 2026 - Present",
-      "kabayan": "Aug 2026 - Nov 2026",
-      "aestech": "Aug 2023 - Jul 2026",
-      "konsulin": "Jan 2023 - Aug 2023",
-      "bigio": "Aug 2022 - Dec 2022"
     }
   },
   "techStackSection": {
@@ -136,6 +105,10 @@
       "role": "Role",
       "year": "Year",
       "category": "Category",
+      "platforms": "Platforms",
+      "duration": "Duration",
+      "team": "Team",
+      "status": "Status",
       "techStack": "Tech Stack",
       "overview": "Overview",
       "highlights": "Key Features",
@@ -149,60 +122,6 @@
       "title": "No projects in this category yet",
       "description": "More work is on the way. Switch back to view all available projects.",
       "reset": "Show All Projects"
-    },
-    "projectDescriptions": {
-      "quranAlBarkah": "A complete digital Quran companion with translations, recitations, prayer times, and Qibla direction—built to make daily worship simple and published on Google Play.",
-      "aeslineDisplay": "A real-time queue management app for Android/Google TV with multiple queue types, automatic audio announcements, and YouTube or local-media playback, published on Google Play.",
-      "qrGuestBook": "A QR-powered digital guestbook for fast check-in via QR scan or manual entry, complete with printable guest records for documentation.",
-      "beningsApp": "An integrated business app for managing Purchase Orders, Sales Orders, Delivery Orders, and shipment tracking in one streamlined workflow.",
-      "aestechCustomer": "A unified customer app for ordering products, booking services, taking digital queue numbers, finding nearby locations, downloading membership cards, and receiving real-time updates."
-    },
-    "projectDetails": {
-      "quranAlBarkah": {
-        "role": "Flutter Developer",
-        "overview": "Quran Al Barkah is a digital Quran companion built with Flutter to support daily worship in one clean, reliable mobile experience. It brings together Quran reading with translations, audio recitations, prayer schedules, and Qibla direction, and is published on the Google Play Store.",
-        "highlights": [
-          "Complete digital Quran reading experience with translations and murotal recitations",
-          "Integrated daily prayer schedule and Qibla direction finder",
-          "Clean, accessible mobile UI published on Google Play Store"
-        ]
-      },
-      "aeslineDisplay": {
-        "role": "Mobile Developer",
-        "overview": "AESLINE DISPLAY is a real-time queue management application tailored for Android TV and Google TV screens. It displays multiple queue types simultaneously, triggers automatic audio announcements, and supports background playback via YouTube or local media.",
-        "highlights": [
-          "Real-time multi-type queue display optimized for large TV screens",
-          "Automatic audio callouts for incoming queue numbers",
-          "Integrated YouTube and local media playback, published on Google Play"
-        ]
-      },
-      "qrGuestBook": {
-        "role": "Mobile Developer",
-        "overview": "QR Guest Book streamlines event check-ins by replacing paper logs with fast QR code scanning and manual guest entry. Built for reliability on Android devices, it also generates printable guest records for documentation.",
-        "highlights": [
-          "Fast guest check-in via QR code scanning or manual entry",
-          "Structured guest list management during live events",
-          "Printable guest record exports for post-event documentation"
-        ]
-      },
-      "beningsApp": {
-        "role": "Mobile Developer",
-        "overview": "Benings App unifies core operational workflows into a single cross-platform mobile tool for Android and iOS. Teams can manage Purchase Orders, Sales Orders, Delivery Orders, and track shipment progress without switching systems.",
-        "highlights": [
-          "End-to-end management for Purchase, Sales, and Delivery Orders",
-          "Integrated shipment tracking inside one mobile workflow",
-          "Cross-platform Flutter delivery for Android and iOS"
-        ]
-      },
-      "aestechCustomer": {
-        "role": "Mobile Developer",
-        "overview": "A unified customer-facing mobile app designed to connect users with products, services, and branch queues in one place. From booking appointments to downloading digital membership cards and receiving real-time notifications, it simplifies every customer touchpoint.",
-        "highlights": [
-          "Product ordering, service booking, and digital queue tickets",
-          "Nearby branch locator and downloadable membership cards",
-          "Real-time status updates and push notifications"
-        ]
-      }
     }
   },
   "certificateSection": {
@@ -242,7 +161,10 @@
     "kicker": "07 — Contact",
     "title": "Let's Start a Conversation",
     "desc": "Have a project in mind, a role to fill, or just want to say hi? Pick a channel below or send me a quick message—I'll get back to you soon.",
+    "moreChannels": "Also on",
     "form": {
+      "nameLabel": "Name (optional)",
+      "namePlaceholder": "Your name",
       "emailLabel": "Email",
       "emailPlaceholder": "name{'@'}example.com",
       "subjectLabel": "Subject",
@@ -258,7 +180,8 @@
     }
   },
   "footerSection": {
-    "copyright": "© {year} Farhan Abdul Ghani. All rights reserved."
+    "copyright": "© {year} Farhan Abdul Ghani. All rights reserved.",
+    "localTime": "Local time"
   },
   "common": {
     "backToTop": "Back to top",

@@ -17,10 +17,10 @@
                 <div class="text-center">
                     <h3
                         class="pt-8 text-lg font-semibold uppercase tracking-wide text-foreground lg:text-xl">
-                        {{ t(`services.${service.slug}.name`) }}
+                        {{ getLocalizedText(service.name) }}
                     </h3>
                     <p class="text-foreground-muted pt-4 text-sm group-hover:text-foreground transition-colors md:text-base">
-                        <span v-html="t(`services.${service.slug}.description`)
+                        <span v-html="getLocalizedText(service.description)
                             .replace(
                                 'Flutter',
                                 '<span class=\'text-blue-500\'>Flutter</span>',
@@ -32,25 +32,25 @@
                             "></span>
                     </p>
                     <div
-                        v-if="getServiceList(service.slug, 'deliverables').length || getServiceList(service.slug, 'outcomes').length"
+                        v-if="getServiceList(service.deliverables).length || getServiceList(service.outcomes).length"
                         class="mt-6 pt-5 border-t border-surface-border text-left space-y-4"
                     >
-                        <div v-if="getServiceList(service.slug, 'deliverables').length">
+                        <div v-if="getServiceList(service.deliverables).length">
                             <p class="text-[11px] font-semibold uppercase tracking-wider text-foreground-muted mb-2">
                                 {{ t("labels.deliverables") }}
                             </p>
                             <ul class="space-y-1 text-sm text-foreground-muted list-disc list-inside">
-                                <li v-for="item in getServiceList(service.slug, 'deliverables')" :key="item">
+                                <li v-for="item in getServiceList(service.deliverables)" :key="item">
                                     {{ item }}
                                 </li>
                             </ul>
                         </div>
-                        <div v-if="getServiceList(service.slug, 'outcomes').length">
+                        <div v-if="getServiceList(service.outcomes).length">
                             <p class="text-[11px] font-semibold uppercase tracking-wider text-foreground-muted mb-2">
                                 {{ t("labels.outcomes") }}
                             </p>
                             <ul class="space-y-1 text-sm text-foreground-muted list-disc list-inside">
-                                <li v-for="item in getServiceList(service.slug, 'outcomes')" :key="item">
+                                <li v-for="item in getServiceList(service.outcomes)" :key="item">
                                     {{ item }}
                                 </li>
                             </ul>
@@ -67,25 +67,18 @@ import { ref } from "vue";
 import { useI18n } from "vue-i18n";
 import { PhCode, PhDeviceMobile } from "@phosphor-icons/vue";
 import { useSectionT } from "@/composables/useSectionT";
+import { servicesData, type ServiceItem } from "@/data/services";
 
 const t = useSectionT("serviceSection");
-const { tm, rt } = useI18n();
+const { locale } = useI18n();
 
-const getServiceList = (slug: string, field: "deliverables" | "outcomes"): string[] => {
-    const raw = tm(`serviceSection.services.${slug}.${field}`) as unknown;
-    if (!Array.isArray(raw)) return [];
-    return raw
-        .map((item) => (typeof item === "string" ? item : rt(item)))
-        .filter((item) => item && item !== "TBD");
+const getLocalizedText = (field: { en: string; id: string }): string =>
+    locale.value === "id" ? field.id || field.en : field.en;
+
+const getServiceList = (field: { en: string[]; id: string[] }): string[] => {
+    const raw = locale.value === "id" ? field.id : field.en;
+    return (raw.length ? raw : field.en).filter((item) => item && item !== "TBD");
 };
 
-interface Service {
-    icon: "mobile" | "web";
-    slug: string;
-}
-
-const services = ref<Service[]>([
-    { icon: "mobile", slug: "mobileDeveloper" },
-    { icon: "web", slug: "webDevelopment" },
-]);
+const services = ref<ServiceItem[]>(servicesData);
 </script>

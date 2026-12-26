@@ -115,6 +115,17 @@ import { useFocusTrap } from '@/composables/useFocusTrap';
 import { useSectionT } from '@/composables/useSectionT';
 import { useTheme } from '@/composables/useTheme';
 import { projectsData } from '@/data/projects';
+import { navigationItems, type NavIconKey } from '@/data/navigation';
+
+const NAV_ICONS: Record<NavIconKey, Component> = {
+  services: PhWrench,
+  about: PhUser,
+  skills: PhCode,
+  exploring: PhCompass,
+  projects: PhFolder,
+  certificates: PhCertificate,
+  contact: PhEnvelopeSimple,
+};
 
 type GroupKey = 'sections' | 'projects' | 'actions';
 
@@ -163,71 +174,15 @@ const projectItemsMeta = projectsData.map((p) => ({
 }));
 
 const allItems = computed<CommandItem[]>(() => {
-  const sections: CommandItem[] = [
-    {
-      id: 'sec-services',
-      group: 'sections',
-      label: globalT('navBar.service'),
-      subtitle: globalT('serviceSection.kicker'),
-      keywords: 'services layanan mobile web',
-      icon: PhWrench,
-      action: () => scrollToSelector('#services'),
-    },
-    {
-      id: 'sec-about',
-      group: 'sections',
-      label: globalT('navBar.aboutMe'),
-      subtitle: globalT('aboutSection.kicker'),
-      keywords: 'about tentang education pendidikan bio',
-      icon: PhUser,
-      action: () => scrollToSelector('#about'),
-    },
-    {
-      id: 'sec-skills',
-      group: 'sections',
-      label: globalT('navBar.skills'),
-      subtitle: globalT('experienceAndSkillSection.kicker'),
-      keywords: 'skills keahlian experience pengalaman kerja timeline',
-      icon: PhCode,
-      action: () => scrollToSelector('#skills'),
-    },
-    {
-      id: 'sec-exploring',
-      group: 'sections',
-      label: globalT('techStackSection.title'),
-      subtitle: globalT('techStackSection.kicker'),
-      keywords: 'exploring tech stack typescript golang docker graphql',
-      icon: PhCompass,
-      action: () => scrollToSelector('#currently-learning'),
-    },
-    {
-      id: 'sec-projects',
-      group: 'sections',
-      label: globalT('navBar.projects'),
-      subtitle: globalT('latestProjectSection.kicker'),
-      keywords: 'projects proyek portfolio case study karya',
-      icon: PhFolder,
-      action: () => scrollToSelector('#projects'),
-    },
-    {
-      id: 'sec-certificates',
-      group: 'sections',
-      label: globalT('navBar.certificates'),
-      subtitle: globalT('certificateSection.kicker'),
-      keywords: 'certificates sertifikat credentials claude aestech',
-      icon: PhCertificate,
-      action: () => scrollToSelector('#certificates'),
-    },
-    {
-      id: 'sec-contact',
-      group: 'sections',
-      label: globalT('navBar.contact'),
-      subtitle: globalT('contactSection.kicker'),
-      keywords: 'contact kontak email whatsapp hire',
-      icon: PhEnvelopeSimple,
-      action: () => scrollToSelector('#contact'),
-    },
-  ];
+  const sections: CommandItem[] = navigationItems.map((item) => ({
+    id: `sec-${item.id}`,
+    group: 'sections',
+    label: globalT(item.labelKey),
+    subtitle: globalT(item.kickerKey),
+    keywords: item.keywords,
+    icon: NAV_ICONS[item.iconKey],
+    action: () => scrollToSelector(item.href),
+  }));
 
   const projects: CommandItem[] = projectItemsMeta.map((p) => ({
     id: `proj-${p.slug}`,

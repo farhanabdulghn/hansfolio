@@ -7,7 +7,7 @@
             <div data-aos="flip-right">
                 <h2 class="text-4xl sm:text-5xl font-bold tracking-tight text-foreground text-left mb-8">{{ t("titleEdu") }}</h2>
                 <div class="space-y-8 py-8">
-                    <div v-for="(education, index) in educations" :key="education.school"
+                    <div v-for="education in educations" :key="education.school"
                         class="glass-card flex items-center md:w-[85%] w-full p-5 rounded-2xl">
                         <div class="w-1/4">
                             <PhGraduationCap class="w-14 h-14 text-foreground" weight="light" aria-hidden="true" />
@@ -17,8 +17,8 @@
                                 class="text-xl font-semibold uppercase tracking-wide text-foreground">
                                 {{ education.school }}
                             </h3>
-                            <p class="text-foreground">{{ t(`educations[${index}].title`) }}</p>
-                            <p class="text-foreground-muted">{{ t(`educations[${index}].years`) }}</p>
+                            <p class="text-foreground">{{ getLocalizedText(education.title) }}</p>
+                            <p class="text-foreground-muted">{{ getLocalizedText(education.years) }}</p>
                         </div>
                     </div>
                 </div>
@@ -50,16 +50,21 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted } from 'vue';
+import { useI18n } from 'vue-i18n';
 import { PhGraduationCap } from '@phosphor-icons/vue';
 import { useSectionT } from '@/composables/useSectionT';
 import { projectsData } from '@/data/projects';
 import { experiencesData } from '@/data/experiences';
 import { certificatesData } from '@/data/certificates';
 import { profileData } from '@/data/profile';
+import { educationData, type EducationItem } from '@/data/education';
 
 const t = useSectionT('aboutSection');
+const { locale } = useI18n();
 
-interface Education { school: string; }
+const getLocalizedText = (field: { en: string; id: string }): string =>
+    locale.value === 'id' ? field.id || field.en : field.en;
+
 interface Stat { target: number; labelKey: string; prefix?: string; }
 
 const startDate = new Date(profileData.careerStartYear, profileData.careerStartMonthIndex);
@@ -78,9 +83,7 @@ const yearsExperience = computed(() => {
     return years;
 });
 
-const educations = ref<Education[]>([
-    { school: 'Politeknik LP3I' },
-])
+const educations = ref<EducationItem[]>(educationData);
 
 const stats = computed<Stat[]>(() => [
     { target: projectsData.length, labelKey: 'stats.projects' },

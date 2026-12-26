@@ -9,15 +9,15 @@
             <img src="/assets/icons/logo.png" alt="Farhan Abdul Ghani" width="512" height="512"
                 class="h-14 sm:h-20 w-auto">
         </div>
-        <nav id="primary-navigation" :class="['fixed inset-0 z-30 flex flex-col items-center justify-center bg-background/95 backdrop-blur-xl md:relative md:inset-auto md:bg-transparent md:backdrop-blur-none md:flex md:flex-row',
+        <nav id="primary-navigation" :class="['fixed inset-0 z-30 h-[100dvh] overflow-y-auto flex flex-col items-center justify-center bg-background/95 backdrop-blur-xl md:relative md:inset-auto md:h-auto md:overflow-visible md:bg-transparent md:backdrop-blur-none md:flex md:flex-row',
             isMenuOpen ? 'block' : 'hidden'
         ]">
-            <ul class="flex flex-col items-center space-y-6 md:flex-row md:space-x-6 md:space-y-0">
-                <li v-for="menu in menus" :key="menu.name">
+            <ul class="flex flex-col items-center space-y-6 py-24 md:py-0 md:flex-row md:space-x-6 md:space-y-0">
+                <li v-for="menu in menus" :key="menu.id">
                     <a :href="menu.href" class="nav-link block transition ease-linear text-2xl md:text-base lg:text-lg"
                         :class="activeSection === menu.href ? 'nav-link--active text-primary font-semibold' : 'text-foreground hover:text-primary'"
                         @click="scrollToSection(menu.href)">
-                        {{ t(`${menu.name}`) }}
+                        {{ globalT(menu.labelKey) }}
                     </a>
                 </li>
             </ul>
@@ -75,7 +75,7 @@
                 </transition>
             </div>
             <div class="md:hidden">
-                <button type="button"
+                <button ref="hamburgerRef" type="button"
                     class="block text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg p-1 cursor-pointer"
                     :aria-expanded="isMenuOpen" aria-controls="primary-navigation"
                     :aria-label="isMenuOpen ? 'Close menu' : 'Open menu'" @click="isMenuOpen = !isMenuOpen">
@@ -92,13 +92,8 @@ import { ref, computed, watch, onMounted, onUnmounted, nextTick } from 'vue';
 import { useI18n } from 'vue-i18n';
 import type { ObjectDirective } from 'vue';
 import { PhCaretDown, PhCheck, PhList, PhMagnifyingGlass, PhMoon, PhSun, PhX } from '@phosphor-icons/vue';
-import { useSectionT } from '@/composables/useSectionT';
 import { useTheme } from '@/composables/useTheme';
-
-interface MenuItem {
-    name: string;
-    href: string;
-}
+import { headerNavItems } from '@/data/navigation';
 
 interface Language {
     code: string;
@@ -111,23 +106,17 @@ interface ClickOutsideElement extends HTMLElement {
 }
 
 const { locale, t: globalT } = useI18n();
-const t = useSectionT('navBar');
 const { isDark, toggleTheme } = useTheme();
 
 const openCommandPalette = () => {
     window.dispatchEvent(new CustomEvent('open-command-palette'));
 };
 
-const menus = ref<MenuItem[]>([
-    { name: 'service', href: '#services' },
-    { name: 'aboutMe', href: '#about' },
-    { name: 'skills', href: '#skills' },
-    { name: 'projects', href: '#projects' },
-    { name: 'certificates', href: '#certificates' },
-    { name: 'contact', href: '#contact' },
-]);
+const menus = headerNavItems;
 
 const isMenuOpen = ref(false);
+const hamburgerRef = ref<HTMLButtonElement | null>(null);
+
 const scrollToSection = (href: string) => {
     isMenuOpen.value = false;
     const section = document.querySelector(href);
@@ -135,6 +124,18 @@ const scrollToSection = (href: string) => {
         section.scrollIntoView({ behavior: 'smooth' });
     }
 };
+
+const onMenuKeydown = (e: KeyboardEvent) => {
+    if (e.key === 'Escape' && isMenuOpen.value) {
+        e.preventDefault();
+        isMenuOpen.value = false;
+        hamburgerRef.value?.focus();
+    }
+};
+
+watch(isMenuOpen, (open) => {
+    document.body.style.overflow = open ? 'hidden' : '';
+});
 
 const languages = ref<Language[]>([
     { code: 'en', name: 'English', flag: '🇬🇧' },
@@ -250,7 +251,7 @@ const updateScrollProgress = () => {
 };
 
 const setupScrollSpy = () => {
-    const sections = menus.value
+    const sections = menus
         .map((menu) => document.querySelector<HTMLElement>(menu.href))
         .filter((el): el is HTMLElement => el !== null);
 
@@ -278,11 +279,14 @@ onMounted(async () => {
     setupScrollSpy();
     updateScrollProgress();
     window.addEventListener('scroll', updateScrollProgress, { passive: true });
+    window.addEventListener('keydown', onMenuKeydown);
 });
 
 onUnmounted(() => {
     scrollObserver?.disconnect();
     window.removeEventListener('scroll', updateScrollProgress);
+    window.removeEventListener('keydown', onMenuKeydown);
+    document.body.style.overflow = '';
 });
 
 const vClickOutside: ObjectDirective<ClickOutsideElement, (event: MouseEvent) => void> = {

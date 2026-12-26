@@ -82,8 +82,13 @@
                     <div class="absolute left-3 sm:left-4 top-2 bottom-2 w-px bg-surface-border"
                         aria-hidden="true"></div>
 
-                    <a v-for="experience in experiences" :key="experience.company" :href="experience.url"
-                        target="_blank" rel="noopener noreferrer"
+                    <component
+                        :is="experience.url ? 'a' : 'div'"
+                        v-for="experience in experiences"
+                        :key="experience.slug"
+                        :href="experience.url || undefined"
+                        :target="experience.url ? '_blank' : undefined"
+                        :rel="experience.url ? 'noopener noreferrer' : undefined"
                         class="group relative block glass-card rounded-2xl p-4 sm:p-5 transition-all duration-200 hover:border-foreground/30 hover:translate-x-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground">
                         <!-- Timeline node dot -->
                         <span
@@ -93,17 +98,20 @@
                         <div class="flex flex-col sm:flex-row sm:items-center gap-4">
                             <div
                                 class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden bg-surface dark:bg-white border border-surface-border flex items-center justify-center shrink-0">
-                                <img :src="experience.logo" :alt="experience.company" loading="lazy"
-                                    class="w-full h-full object-cover" />
+                                <img v-if="experience.logo && !brokenLogos[experience.slug]" :src="experience.logo"
+                                    :alt="experience.company" loading="lazy"
+                                    class="w-full h-full object-cover" @error="brokenLogos[experience.slug] = true" />
+                                <span v-else
+                                    class="w-full h-full flex items-center justify-center bg-linear-to-br from-primary to-secondary text-white text-lg font-bold">
+                                    {{ getCompanyInitials(experience.company) }}
+                                </span>
                             </div>
                             <div class="flex-1 min-w-0">
-                                <span
-                                    class="inline-block text-xs font-medium text-foreground-muted mb-1">
-                                    {{ t(`periods.${experience.logoSlug}`) }}
+                                <span class="inline-block text-xs font-medium text-foreground-muted mb-1">
+                                    {{ getLocalizedText(experience.period, locale) }}
                                 </span>
-                                <h3
-                                    class="text-lg sm:text-xl font-semibold text-foreground transition-colors">
-                                    {{ t(`roles.${experience.roleKey}`) }}
+                                <h3 class="text-lg sm:text-xl font-semibold text-foreground transition-colors">
+                                    {{ getLocalizedText(experience.role, locale) }}
                                 </h3>
                                 <p class="text-sm text-foreground-muted mt-0.5">
                                     {{ experience.company }}
@@ -114,11 +122,15 @@
                                         <span aria-hidden="true"> &bull; </span>{{ experience.location }}
                                     </template>
                                 </p>
-                                <p v-if="isFilled(experience.summary)" class="text-sm text-foreground-muted mt-2 leading-relaxed">
-                                    {{ experience.summary }}
+                                <p v-if="isFilled(getLocalizedText(experience.summary, locale))"
+                                    class="text-sm text-foreground-muted mt-2 leading-relaxed">
+                                    {{ getLocalizedText(experience.summary, locale) }}
                                 </p>
-                                <ul v-if="filledList(experience.highlights).length" class="mt-2 space-y-1 text-xs text-foreground-muted list-disc list-inside">
-                                    <li v-for="item in filledList(experience.highlights)" :key="item">{{ item }}</li>
+                                <ul v-if="getLocalizedList(experience.highlights, locale).length"
+                                    class="mt-2 space-y-1 text-xs text-foreground-muted list-disc list-inside">
+                                    <li v-for="item in getLocalizedList(experience.highlights, locale)" :key="item">
+                                        {{ item }}
+                                    </li>
                                 </ul>
                                 <div v-if="filledList(experience.technologies).length" class="flex flex-wrap gap-1.5 mt-3">
                                     <span v-for="tech in filledList(experience.technologies)" :key="tech"
@@ -127,13 +139,11 @@
                                     </span>
                                 </div>
                             </div>
-                            <PhArrowSquareOut
+                            <PhArrowSquareOut v-if="experience.url"
                                 class="w-4 h-4 text-foreground-muted group-hover:text-primary transition-colors hidden sm:block shrink-0"
-                                weight="regular"
-                                aria-hidden="true"
-                            />
+                                weight="regular" aria-hidden="true" />
                         </div>
-                    </a>
+                    </component>
                 </div>
             </div>
         </div>
@@ -141,57 +151,28 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue";
+import { reactive, ref } from "vue";
+import { useI18n } from "vue-i18n";
 import { PhArrowSquareOut } from "@phosphor-icons/vue";
 import { useSectionT } from "@/composables/useSectionT";
-import { experiencesData, type Experience } from "@/data/experiences";
+import {
+    experiencesData,
+    getCompanyInitials,
+    getLocalizedList,
+    getLocalizedText,
+    type Experience,
+} from "@/data/experiences";
+import { skillGroupsData } from "@/data/skills";
 
 const t = useSectionT("experienceAndSkillSection");
+const { locale } = useI18n();
+
+const brokenLogos = reactive<Record<string, boolean>>({});
 
 const isFilled = (value?: string): boolean => Boolean(value && value !== "TBD");
 const filledList = (items?: string[]): string[] =>
     (items ?? []).filter((item) => item && item !== "TBD");
 
-interface SkillItem {
-    name: string;
-    icon: "dart" | "flutter" | "vue" | "html" | "js" | "php" | "code";
-    color: string;
-}
-
-interface SkillGroup {
-    categoryKey: "languages" | "frameworks" | "tools";
-    items: SkillItem[];
-}
-
-const skillGroups: SkillGroup[] = [
-    {
-        categoryKey: "languages",
-        items: [
-            { name: "Dart", icon: "dart", color: "#0175C2" },
-            { name: "JavaScript", icon: "js", color: "#EAB308" },
-            { name: "HTML & CSS", icon: "html", color: "#E34F26" },
-            { name: "PHP", icon: "php", color: "#777BB4" },
-        ],
-    },
-    {
-        categoryKey: "frameworks",
-        items: [
-            { name: "Flutter", icon: "flutter", color: "#02569B" },
-            { name: "Vue.js", icon: "vue", color: "#41B883" },
-            { name: "Riverpod & BLoC", icon: "code", color: "#8B5CF6" },
-            { name: "Clean Architecture", icon: "code", color: "#F97316" },
-        ],
-    },
-    {
-        categoryKey: "tools",
-        items: [
-            { name: "REST API", icon: "code", color: "#06B6D4" },
-            { name: "Firebase", icon: "code", color: "#F59E0B" },
-            { name: "Git & GitHub", icon: "code", color: "#EC4899" },
-            { name: "Android / Google TV", icon: "code", color: "#10B981" },
-        ],
-    },
-];
-
+const skillGroups = skillGroupsData;
 const experiences = ref<Experience[]>(experiencesData);
 </script>

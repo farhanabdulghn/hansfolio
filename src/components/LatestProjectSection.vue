@@ -17,7 +17,7 @@
             ]"
             class="px-4 py-2 rounded-full text-sm font-medium border transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             @click="selectedCategory = category.value">
-            {{ t(category.labelKey) }}
+            {{ category.label }}
           </button>
         </div>
       </div>
@@ -43,8 +43,8 @@
           data-aos="fade-up" @mousemove="onProjectMove" @click="openCaseStudy(featuredProject)">
           <div class="spotlight-glow" aria-hidden="true"></div>
           <div class="lg:col-span-7 relative h-64 sm:h-80 lg:h-105 overflow-hidden img-skeleton">
-            <img :src="featuredProject.image" :srcset="getImageSrcset(featuredProject.image)"
-              sizes="(max-width: 1024px) 100vw, 58vw" :alt="featuredProject.title" loading="lazy" decoding="async"
+            <img :src="featuredProject.image" :srcset="getImageSrcset(featuredProject.image, featuredProject.imageSrcSet)"
+              :sizes="featuredProject.imageSizes || '(max-width: 1024px) 100vw, 58vw'" :alt="featuredProject.title" loading="lazy" decoding="async"
               class="w-full h-full object-cover transition-all duration-500 group-hover:scale-105"
               :class="loadedImages[featuredProject.slug] ? 'opacity-100' : 'opacity-0'"
               @load="onImageLoad(featuredProject.slug)" />
@@ -68,7 +68,7 @@
                 {{ featuredProject.title }}
               </h3>
               <p class="text-foreground-muted leading-relaxed mb-6">
-                {{ t(`projectDescriptions.${featuredProject.slug}`) }}
+                {{ getContent(featuredProject.slug).description }}
               </p>
               <div class="flex flex-wrap gap-2 mb-6">
                 <span v-for="technology in featuredProject.technologies" :key="technology"
@@ -84,10 +84,11 @@
                 {{ t('caseStudy.viewDetails') }}
                 <PhArrowRight class="w-4 h-4" weight="bold" aria-hidden="true" />
               </button>
-              <a v-if="featuredProject.webURL" :href="featuredProject.webURL" target="_blank" rel="noopener noreferrer"
+              <a v-if="primaryLink(featuredProject)" :href="primaryLink(featuredProject)!.url" target="_blank" rel="noopener noreferrer"
                 class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-surface-border bg-surface/60 text-foreground text-sm font-medium hover:border-primary/50 hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 @click.stop>
-                {{ t('caseStudy.visitStore') }}
+                <component :is="getLinkIcon(primaryLink(featuredProject)!.type)" class="w-4 h-4" weight="bold" aria-hidden="true" />
+                {{ primaryLink(featuredProject)!.label }}
               </a>
             </div>
           </div>
@@ -103,17 +104,17 @@
               @mousemove="onProjectMove" @click="openCaseStudy(project)">
               <div class="spotlight-glow" aria-hidden="true"></div>
               <div class="h-56 sm:h-64 relative group overflow-hidden img-skeleton shrink-0">
-                <img :src="project.image" :srcset="getImageSrcset(project.image)"
-                  sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw" :alt="project.title" loading="lazy"
+                <img :src="project.image" :srcset="getImageSrcset(project.image, project.imageSrcSet)"
+                  :sizes="project.imageSizes || '(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw'" :alt="project.title" loading="lazy"
                   decoding="async" class="w-full h-full object-cover transition-all duration-500 group-hover:scale-105"
                   :class="loadedImages[project.slug] ? 'opacity-100' : 'opacity-0'" @load="onImageLoad(project.slug)" />
                 <div
                   class="overlay items-center justify-center gap-3 absolute inset-0 bg-overlay/0 hidden sm:group-hover:flex sm:group-hover:bg-overlay/75 transition-all duration-300">
-                  <a v-if="project.webURL"
+                  <a v-if="primaryLink(project)"
                     class="h-11 w-11 border-2 flex items-center justify-center rounded-full border-white/70 hover:border-white text-white/85 hover:text-white transition-transform duration-200 hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                    :href="project.webURL" target="_blank" rel="noopener noreferrer"
-                    :aria-label="`${t('caseStudy.visitStore')} — ${project.title}`" @click.stop>
-                    <PhArrowSquareOut class="h-5 w-5" weight="bold" aria-hidden="true" />
+                    :href="primaryLink(project)!.url" target="_blank" rel="noopener noreferrer"
+                    :aria-label="`${primaryLink(project)!.label} — ${project.title}`" @click.stop>
+                    <component :is="getLinkIcon(primaryLink(project)!.type)" class="h-5 w-5" weight="bold" aria-hidden="true" />
                   </a>
                   <button type="button"
                     class="h-11 w-11 border-2 flex items-center justify-center rounded-full border-white/70 hover:border-white text-white/85 hover:text-white transition-transform duration-200 hover:scale-110 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
@@ -137,7 +138,7 @@
                   {{ project.title }}
                 </h3>
                 <p class="text-sm text-foreground-muted line-clamp-3 flex-1">
-                  {{ t(`projectDescriptions.${project.slug}`) }}
+                  {{ getContent(project.slug).description }}
                 </p>
                 <div class="flex flex-wrap gap-1.5 mt-4">
                   <span v-for="technology in project.technologies" :key="technology"
@@ -153,11 +154,11 @@
                     <PhArrowRight class="w-4 h-4" weight="bold" aria-hidden="true" />
                   </button>
                   <div class="flex items-center gap-1.5 sm:hidden">
-                    <a v-if="project.webURL" :href="project.webURL" target="_blank" rel="noopener noreferrer"
-                      :aria-label="`${t('caseStudy.visitStore')} — ${project.title}`"
+                    <a v-if="primaryLink(project)" :href="primaryLink(project)!.url" target="_blank" rel="noopener noreferrer"
+                      :aria-label="`${primaryLink(project)!.label} — ${project.title}`"
                       class="h-8 w-8 rounded-full border border-surface-border flex items-center justify-center text-foreground-muted hover:text-primary hover:border-primary/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                       @click.stop>
-                      <PhArrowSquareOut class="w-4 h-4" weight="regular" aria-hidden="true" />
+                      <component :is="getLinkIcon(primaryLink(project)!.type)" class="w-4 h-4" weight="regular" aria-hidden="true" />
                     </a>
                     <button type="button" :aria-label="`${t('caseStudy.zoomImage')} — ${project.title}`"
                       class="h-8 w-8 rounded-full border border-surface-border flex items-center justify-center text-foreground-muted hover:text-primary hover:border-primary/50 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
@@ -241,25 +242,20 @@
 
               <!-- Metadata strip -->
               <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pb-6 border-b border-surface-border">
-                <div>
+                <div v-for="meta in activeMetadataItems" :key="meta.label">
                   <p class="text-[11px] uppercase tracking-wider text-foreground-muted font-semibold mb-1">
-                    {{ t('caseStudy.role') }}
+                    {{ meta.label }}
                   </p>
-                  <p class="text-sm font-medium text-foreground">
-                    {{ t(`projectDetails.${activeCaseStudy.slug}.role`) }}
-                  </p>
+                  <p class="text-sm font-medium text-foreground">{{ meta.value }}</p>
                 </div>
-                <div>
-                  <p class="text-[11px] uppercase tracking-wider text-foreground-muted font-semibold mb-1">
-                    {{ t('caseStudy.year') }}
-                  </p>
-                  <p class="text-sm font-medium text-foreground">{{ activeCaseStudy.year }}</p>
-                </div>
-                <div>
-                  <p class="text-[11px] uppercase tracking-wider text-foreground-muted font-semibold mb-1">
-                    {{ t('caseStudy.category') }}
-                  </p>
-                  <p class="text-sm font-medium text-foreground">{{ activeCaseStudy.category }}</p>
+              </div>
+
+              <!-- Metrics strip (hidden when all values are TBD) -->
+              <div v-if="activeMetrics.length" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                <div v-for="metric in activeMetrics" :key="metric.label"
+                  class="rounded-2xl border border-surface-border bg-surface-hover/50 p-4 text-center">
+                  <p class="text-2xl font-bold tracking-tight text-foreground">{{ metric.value }}</p>
+                  <p class="text-xs text-foreground-muted mt-0.5">{{ metric.label }}</p>
                 </div>
               </div>
 
@@ -269,7 +265,7 @@
                   {{ t('caseStudy.overview') }}
                 </h4>
                 <p class="text-foreground-muted leading-relaxed">
-                  {{ t(`projectDetails.${activeCaseStudy.slug}.overview`) }}
+                  {{ getContent(activeCaseStudy.slug).overview }}
                 </p>
               </div>
 
@@ -279,7 +275,7 @@
                   {{ t('caseStudy.highlights') }}
                 </h4>
                 <ul class="space-y-2.5">
-                  <li v-for="(item, idx) in getHighlights(activeCaseStudy.slug)" :key="idx"
+                  <li v-for="(item, idx) in getContent(activeCaseStudy.slug).highlights" :key="idx"
                     class="flex items-start gap-3 text-sm text-foreground">
                     <span class="mt-1.5 w-2 h-2 rounded-full bg-linear-to-r from-primary to-secondary shrink-0"></span>
                     <span>{{ item }}</span>
@@ -342,11 +338,11 @@
                     @click="closeCaseStudy">
                     {{ t('caseStudy.close') }}
                   </button>
-                  <a v-if="activeCaseStudy.webURL" :href="activeCaseStudy.webURL" target="_blank"
+                  <a v-for="link in activeLinks" :key="`${link.type}-${link.url}`" :href="link.url" target="_blank"
                     rel="noopener noreferrer"
-                    class="btn-shine inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-linear-to-r from-primary to-secondary text-white text-sm font-semibold shadow-md shadow-primary/25 hover:brightness-110 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background">
-                    {{ t('caseStudy.visitStore') }}
-                    <PhArrowSquareOut class="w-4 h-4" weight="bold" aria-hidden="true" />
+                    class="btn-shine inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-linear-to-r from-primary to-secondary text-white text-sm font-semibold shadow-md shadow-primary/25 hover:brightness-110 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+                    <component :is="getLinkIcon(link.type)" class="w-4 h-4" weight="bold" aria-hidden="true" />
+                    {{ link.label }}
                   </a>
                 </div>
               </div>
@@ -407,15 +403,19 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from "vue";
+import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch, type Component } from "vue";
 import { useI18n } from "vue-i18n";
 import {
+  PhAppStoreLogo,
   PhArrowRight,
   PhArrowSquareOut,
   PhCaretLeft,
   PhCaretRight,
   PhEye,
+  PhFileText,
   PhFolder,
+  PhGithubLogo,
+  PhGooglePlayLogo,
   PhMagnifyingGlassPlus,
   PhMinus,
   PhPlus,
@@ -425,27 +425,93 @@ import Aos from "aos";
 import { useSectionT } from "@/composables/useSectionT";
 import { useFocusTrap } from "@/composables/useFocusTrap";
 import {
+  getProjectCategories,
   getProjectImageSrcset,
+  getProjectLinks,
   projectsData,
   type Project,
-  type ProjectCategory,
+  type ProjectLink,
+  type ProjectLinkType,
 } from "@/data/projects";
+import { getProjectContent } from "@/data/projectContent";
 
 const t = useSectionT("latestProjectSection");
-const { tm, rt } = useI18n();
+const { locale } = useI18n();
 
 interface DragPosition {
   x: number;
   y: number;
 }
 
-type CategoryFilter = 'all' | ProjectCategory;
+const CATEGORY_LABEL_KEYS: Record<string, string> = {
+  'Mobile App': 'categories.mobileApp',
+  'Web Development': 'categories.webDevelopment',
+};
 
-const categoryFilters: { value: CategoryFilter; labelKey: string }[] = [
-  { value: 'all', labelKey: 'categories.all' },
-  { value: 'Mobile App', labelKey: 'categories.mobileApp' },
-  { value: 'Web Development', labelKey: 'categories.webDevelopment' },
-];
+const categoryFilters = computed(() => {
+  const dynamic = getProjectCategories(projects.value).map((category) => ({
+    value: category,
+    label: CATEGORY_LABEL_KEYS[category] ? t(CATEGORY_LABEL_KEYS[category]) : category,
+  }));
+  return [{ value: 'all', label: t('categories.all') }, ...dynamic];
+});
+
+const getContent = (slug: string) => getProjectContent(slug, locale.value);
+
+const isFilled = (value?: string): boolean => Boolean(value && value !== 'TBD');
+
+const getLinkIcon = (type: ProjectLinkType): Component => {
+  switch (type) {
+    case 'googlePlay':
+      return PhGooglePlayLogo;
+    case 'appStore':
+      return PhAppStoreLogo;
+    case 'github':
+      return PhGithubLogo;
+    case 'caseStudy':
+      return PhFileText;
+    default:
+      return PhArrowSquareOut;
+  }
+};
+
+const primaryLink = (project: Project): ProjectLink | null => {
+  return getProjectLinks(project)[0] ?? null;
+};
+
+const activeLinks = computed(() =>
+  activeCaseStudy.value ? getProjectLinks(activeCaseStudy.value) : [],
+);
+
+const activeMetadataItems = computed(() => {
+  const p = activeCaseStudy.value;
+  if (!p) return [];
+  const roleValue = isFilled(p.role) ? p.role : getContent(p.slug).role;
+  const items: { label: string; value: string }[] = [
+    { label: t('caseStudy.role'), value: roleValue },
+    { label: t('caseStudy.year'), value: p.year },
+    { label: t('caseStudy.category'), value: p.category },
+  ];
+  if (p.platforms?.length) {
+    items.push({ label: t('caseStudy.platforms'), value: p.platforms.join(', ') });
+  }
+  if (isFilled(p.duration)) {
+    items.push({ label: t('caseStudy.duration'), value: p.duration });
+  }
+  if (isFilled(p.team)) {
+    items.push({ label: t('caseStudy.team'), value: p.team });
+  }
+  if (isFilled(p.status)) {
+    items.push({ label: t('caseStudy.status'), value: p.status });
+  }
+  return items;
+});
+
+const activeMetrics = computed(() =>
+  (activeCaseStudy.value?.metrics ?? []).filter(
+    (m) => isFilled(m.label) && isFilled(m.value),
+  ),
+);
 
 const activeCaseStudy = ref<Project | null>(null);
 const previewProject = ref<Project | null>(null);
@@ -486,12 +552,6 @@ const displayedCaseImage = computed(() => {
   }
   return activeCaseStudy.value?.image ?? '';
 });
-
-const getHighlights = (slug: string): string[] => {
-  const list = tm(`latestProjectSection.projectDetails.${slug}.highlights`) as unknown;
-  if (!Array.isArray(list)) return [];
-  return list.map((item) => (typeof item === 'string' ? item : rt(item)));
-};
 
 const openCaseStudy = (project: Project) => {
   activeShotIndex.value = 0;
@@ -631,7 +691,7 @@ const onMouseUp = () => {
 
 const projects = ref<Project[]>(projectsData);
 
-const selectedCategory = ref<CategoryFilter>("all");
+const selectedCategory = ref<string>("all");
 const filteredProjects = computed(() => {
   if (selectedCategory.value === "all") {
     return projects.value;
