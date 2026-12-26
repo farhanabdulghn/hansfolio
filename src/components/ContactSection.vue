@@ -8,9 +8,8 @@
                 </p>
                 <div v-for="contact in contacts" :key="contact.id" class="col-lg-4 col-mb-4 mb-lg-0 mt-5 mr-8">
                     <a :href="contact.onclick()" target="_blank" rel="noopener noreferrer"
-                        class="flex mb-10 items-center transition transform hover:scale-105 hover:shadow-lg hover:bg-[#162043] rounded-lg p-4">
-                        <div class="p-2 transition transform hover:scale-110 text-white"
-                            style="background: #111a3e; width: 50px; height: 44px; display: flex; justify-content: center; align-items:center; border-radius: 50%; overflow: hidden; border: 1px solid #111a3e; backdrop-filter: blur(9px); -webkit-backdrop-filter: blur(9px);">
+                        class="flex mb-10 items-center transition transform hover:scale-[1.02] hover:shadow-lg hover:bg-surface/80 rounded-xl p-4">
+                        <div class="w-12 h-12 shrink-0 flex items-center justify-center rounded-full bg-surface/80 backdrop-blur-md border border-surface-border text-white transition transform hover:scale-110">
                             <svg v-if="contact.icon === 'email'" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                 stroke-width="1.5" class="w-6 h-6">
                                 <rect x="3" y="5" width="18" height="14" rx="2" />
@@ -60,31 +59,31 @@
                 </div>
             </div>
             <div
-                style="background: #111a3e; width: 100%; height: 400px; border-radius: 20px; overflow: hidden; border: 1px solid#111a3e; backdrop-filter: blur(9px); -webkit-backdrop-filter: blur(9px);">
+                class="w-full rounded-xl bg-surface/80 backdrop-blur-md border border-surface-border shadow-lg overflow-hidden p-2">
                 <form class="flex flex-col p-4" data-aos="zoom-in-up" @submit.prevent="sendMessage">
                     <div class="mb-6">
                         <label for="email" class="text-white block mb-2 text-sm font-medium">{{
                             t("form.emailLabel") }}</label>
                         <input type="email" id="email" v-model="form.email"
-                            class="bg-[#111827] placeholder-[#9CA2A9] text-gray-100 text-sm rounded-lg block w-full p-2.5"
+                            class="bg-background placeholder-[#9CA2A9] text-gray-100 text-sm rounded-lg block w-full p-2.5 border border-white/10 focus:border-primary focus:outline-hidden transition"
                             :placeholder="t('form.emailPlaceholder')" name="email" required>
                     </div>
                     <div class="mb-6">
                         <label for="subject" class="text-white block mb-2 text-sm font-medium">{{
                             t("form.subjectLabel") }}</label>
                         <input type="text" id="subject" v-model="form.subject"
-                            class="bg-[#111827] placeholder-[#9CA2A9] text-gray-100 text-sm rounded-lg block w-full p-2.5"
+                            class="bg-background placeholder-[#9CA2A9] text-gray-100 text-sm rounded-lg block w-full p-2.5 border border-white/10 focus:border-primary focus:outline-hidden transition"
                             :placeholder="t('form.subjectPlaceholder')" name="subject">
                     </div>
                     <div class="mb-6">
                         <label for="message" class="text-white block mb-2 text-sm font-medium">{{
                             t("form.messageLabel") }}</label>
-                        <textarea id="message" v-model="form.message"
-                            class="bg-[#111827] placeholder-[#9CA2A9] text-gray-100 text-sm rounded-lg block w-full p-2.5"
+                        <textarea id="message" v-model="form.message" rows="4"
+                            class="bg-background placeholder-[#9CA2A9] text-gray-100 text-sm rounded-lg block w-full p-2.5 border border-white/10 focus:border-primary focus:outline-hidden transition"
                             :placeholder="t('form.messagePlaceholder')" name="message" required></textarea>
                     </div>
                     <button type="submit"
-                        class="z-1 w-[100%!important] px-6 md:px-7 py-3 rounded-full sm:w-max flex justify-center text-white bg-linear-to-r from-primary to-secondary shadow-lg shadow-primary/30 border-2 border-transparent transition hover:brightness-110 hover:shadow-primary/50">
+                        class="btn-shine z-1 w-[100%!important] px-6 md:px-7 py-3 rounded-full sm:w-max flex justify-center text-white bg-linear-to-r from-primary to-secondary shadow-lg shadow-primary/30 border-2 border-transparent transition hover:brightness-110 hover:shadow-primary/50 cursor-pointer">
                         {{ t("form.submit") }}
                     </button>
                 </form>

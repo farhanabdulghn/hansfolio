@@ -16,51 +16,50 @@
       <ul class="px-4 sm:py-16 xl:pr-16 grid grid-cols-1 gap-6 pt-10 sm:grid-cols-2 md:gap-10 md:pt-12 lg:grid-cols-3">
         <li v-for="(project, index) in filteredProjects" :key="index" data-aos="fade-up"
           :data-aos-delay="(index % 3) * 100">
-          <div class="h-52 md:h-96 rounded-t-xl relative group" :style="{
-            backgroundImage: 'url(' + project.image + ')',
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            backgroundRepeat: 'no-repeat',
-          }">
-            <div
-              class="overlay items-center justify-center absolute top-0 left-0 w-full h-full bg-[#181818]/0 hidden group-hover:flex group-hover:bg-[#181818]/80 transition-all duration-500">
-              <a v-if="project.webURL"
-                class="h-14 w-14 mr-2 border-2 relative rounded-full border-[#ADB7BE] hover:border-white group/link"
-                :href="project.webURL" target="_blank" rel="noopener noreferrer">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                  stroke="currentColor" aria-hidden="true" data-slot="icon"
-                  class="h-10 w-10 text-[#ADB7BE] absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group-hover/link:text-white">
-                  <path stroke-linecap="round" stroke-linejoin="round"
-                    d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5"></path>
-                </svg>
-              </a>
-              <button class="h-14 w-14 border-2 relative rounded-full border-[#ADB7BE] hover:border-white group/link"
-                @click.stop="openPreview(project)">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                  stroke="currentColor" aria-hidden="true" data-slot="icon"
-                  class="h-10 w-10 text-[#ADB7BE] absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group-hover/link:text-white">
-                  <path stroke-linecap="round" stroke-linejoin="round"
-                    d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z">
-                  </path>
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"></path>
-                </svg>
-              </button>
+          <div
+            class="rounded-xl overflow-hidden transition-all duration-300 ease-out hover:-translate-y-2 hover:scale-[1.02] hover:shadow-2xl hover:shadow-primary/20">
+            <div class="h-52 md:h-96 rounded-t-xl relative group overflow-hidden" :style="{
+              backgroundImage: 'url(' + project.image + ')',
+              backgroundSize: 'cover',
+              backgroundPosition: 'center',
+              backgroundRepeat: 'no-repeat',
+            }">
+              <div
+                class="overlay items-center justify-center absolute top-0 left-0 w-full h-full bg-[#181818]/0 hidden group-hover:flex group-hover:bg-[#181818]/80 transition-all duration-500">
+                <a v-if="project.webURL"
+                  class="h-14 w-14 mr-2 border-2 relative rounded-full border-[#ADB7BE] hover:border-white group/link transition-transform duration-200 hover:scale-110"
+                  :href="project.webURL" target="_blank" rel="noopener noreferrer">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                    stroke="currentColor" aria-hidden="true" data-slot="icon"
+                    class="h-10 w-10 text-[#ADB7BE] absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group-hover/link:text-white">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5"></path>
+                  </svg>
+                </a>
+                <button
+                  class="h-14 w-14 border-2 relative rounded-full border-[#ADB7BE] hover:border-white group/link transition-transform duration-200 hover:scale-110"
+                  @click.stop="openPreview(project)">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                    stroke="currentColor" aria-hidden="true" data-slot="icon"
+                    class="h-10 w-10 text-[#ADB7BE] absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group-hover/link:text-white">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z">
+                    </path>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"></path>
+                  </svg>
+                </button>
+              </div>
             </div>
-          </div>
-          <div class="text-white rounded-b-xl mt-3 bg-surface/80 backdrop-blur-md shadow-lg border border-surface-border py-6 px-4">
-            <h3 class="text-lg font-semibold lg:text-xl">
-              {{ project.title }}
-            </h3>
-            <p class="text-[#ADB7BE]">{{ t(`projectDescriptions.${project.slug}`) }}</p>
-            <div class="flex flex-wrap p-2.5">
-              <div v-for="technology in project.technologies" :key="technology"
-                class="text-center ml-1 mt-1 rounded-3xl bg-[#111827]" style="
-                  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-                  border: 1px solid #111827;
-                  backdrop-filter: blur(9px);
-                  -webkit-backdrop-filter: blur(9px);
-                ">
-                <p class="px-1 py-2">{{ technology }}</p>
+            <div class="text-white rounded-b-xl mt-3 bg-surface/80 backdrop-blur-md shadow-lg border border-surface-border py-6 px-4 transition-colors duration-300 hover:border-primary/60">
+              <h3 class="text-lg font-semibold lg:text-xl">
+                {{ project.title }}
+              </h3>
+              <p class="text-[#ADB7BE]">{{ t(`projectDescriptions.${project.slug}`) }}</p>
+              <div class="flex flex-wrap gap-2 mt-4">
+                <span v-for="technology in project.technologies" :key="technology"
+                  class="text-center text-xs font-medium px-3 py-1.5 rounded-full bg-background/80 border border-surface-border text-gray-200 backdrop-blur-sm">
+                  {{ technology }}
+                </span>
               </div>
             </div>
           </div>

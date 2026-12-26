@@ -7,8 +7,9 @@
             class="py-8 xl:px-16 sm:py-16 grid grid-cols-1 gap-16 pt-10 sm:grid-cols-2 md:gap-10 md:pt-12 lg:grid-cols-2">
             <div v-for="(service, index) in services" :key="service.slug" data-aos="zoom-in"
                 :data-aos-delay="index * 100"
-                class="px-8 py-12 rounded-xl bg-surface/80 backdrop-blur-md shadow-lg border border-surface-border">
-                <div class="mx-auto h-24 w-24 text-center xl:h-28 xl:w-28 text-primary">
+                class="group px-8 py-12 rounded-xl bg-surface/80 backdrop-blur-md shadow-lg border border-surface-border transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/60 hover:shadow-primary/20">
+                <div
+                    class="mx-auto h-24 w-24 text-center xl:h-28 xl:w-28 text-primary transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110">
                     <svg v-if="service.icon === 'mobile'" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="1.5" class="w-full h-full">
                         <rect x="7" y="2" width="10" height="20" rx="2" />

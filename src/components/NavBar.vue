@@ -1,6 +1,10 @@
 <template>
     <header
         class="sticky top-0 z-40 flex justify-between items-center p-6 backdrop-blur-md bg-background/70 border-b border-white/10">
+        <div class="absolute top-0 left-0 h-[3px] w-full bg-white/5 pointer-events-none" aria-hidden="true">
+            <div class="h-full bg-linear-to-r from-primary via-secondary to-accent transition-[width] duration-150 ease-out"
+                :style="{ width: `${scrollProgress}%` }"></div>
+        </div>
         <div>
             <img src="/assets/icons/logo.png" alt="Farhan Abdul Ghani" class="h-20 w-auto">
         </div>
@@ -21,8 +25,8 @@
         ]">
             <ul class="flex flex-col items-center space-y-5 md:flex-row md:space-x-5 md:space-y-0">
                 <li v-for="menu in menus" :key="menu.name">
-                    <a :href="menu.href" class="block transition ease-linear text-2xl md:text-lg"
-                        :class="activeSection === menu.href ? 'text-primary font-semibold' : 'text-white hover:text-primary'"
+                    <a :href="menu.href" class="nav-link block transition ease-linear text-2xl md:text-lg"
+                        :class="activeSection === menu.href ? 'nav-link--active text-primary font-semibold' : 'text-white hover:text-primary'"
                         @click="scrollToSection(menu.href)">
                         {{ t(`${menu.name}`) }}
                     </a>
@@ -145,7 +149,14 @@ const closeLangMenu = () => {
 };
 
 const activeSection = ref<string>('');
+const scrollProgress = ref<number>(0);
 let scrollObserver: IntersectionObserver | null = null;
+
+const updateScrollProgress = () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    scrollProgress.value = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+};
 
 const setupScrollSpy = () => {
     const sections = menus.value
@@ -174,10 +185,13 @@ const setupScrollSpy = () => {
 onMounted(async () => {
     await nextTick();
     setupScrollSpy();
+    updateScrollProgress();
+    window.addEventListener('scroll', updateScrollProgress, { passive: true });
 });
 
 onUnmounted(() => {
     scrollObserver?.disconnect();
+    window.removeEventListener('scroll', updateScrollProgress);
 });
 
 const vClickOutside: ObjectDirective<ClickOutsideElement, (event: MouseEvent) => void> = {

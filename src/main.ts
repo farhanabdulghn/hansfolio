@@ -24,4 +24,5 @@ Aos.init({
     duration: 600,
     easing: 'ease-out-cubic',
     offset: 60,
+    disable: () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
 });
