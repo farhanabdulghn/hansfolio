@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resume — Farhan Abdul Ghani</title>
+    <meta
+      name="description"
+      content="Resume of Farhan Abdul Ghani — Flutter & Mobile Developer."
+    />
+    <style>
+      * { box-sizing: border-box; }
+      html, body { height: 100%; margin: 0; }
+      body {
+        font-family: Helvetica, Arial, sans-serif;
+        background: #f1f5f9;
+        color: #0f172a;
+        display: flex;
+        flex-direction: column;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 16px;
+        background: #ffffff;
+        border-bottom: 1px solid #e2e8f0;
+        flex-wrap: wrap;
+      }
+      .brand { font-weight: 700; font-size: 14px; letter-spacing: 0.3px; }
+      .spacer { flex: 1; }
+      .toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      .btn {
+        font: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 7px 14px;
+        border-radius: 999px;
+        border: 1px solid #cbd5e1;
+        background: #ffffff;
+        color: #0f172a;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .btn:hover { border-color: #f97316; color: #ea580c; }
+      .btn.primary { background: #0f172a; border-color: #0f172a; color: #fff; }
+      .btn.primary:hover { background: #1e293b; color: #fff; }
+      .btn.active { background: #f97316; border-color: #f97316; color: #fff; }
+      .btn.active:hover { background: #ea580c; color: #fff; }
+      .btn:disabled { opacity: 0.5; cursor: default; }
+      main { flex: 1; display: flex; flex-direction: column; min-height: 0; padding: 16px; position: relative; }
+      .viewer-wrap {
+        flex: 1;
+        min-height: 0;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+        position: relative;
+      }
+      iframe { width: 100%; height: 100%; border: 0; display: block; }
+      #flipbook { position: absolute; inset: 0; }
+      .flipbook-host, .flipbook-page { height: 100%; }
+      #status {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #64748b;
+        font-size: 14px;
+        pointer-events: none;
+      }
+      .hidden { display: none !important; }
+      @media (max-width: 560px) {
+        header { gap: 8px; padding: 8px 12px; }
+        main { padding: 10px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <span class="brand">Farhan Abdul Ghani — Resume</span>
+      <span class="spacer"></span>
+      <div class="toolbar">
+        <button id="btn-flipbook" class="btn lang-btn" type="button">Flipbook</button>
+        <button id="btn-pdf" class="btn lang-btn" type="button">PDF</button>
+        <button id="btn-en" class="btn lang-btn" type="button">EN</button>
+        <button id="btn-id" class="btn lang-btn" type="button">ID</button>
+        <a id="btn-open" class="btn" href="#" target="_blank" rel="noopener">Open in new tab</a>
+        <button id="btn-download" class="btn primary" type="button">Download PDF</button>
+        <a class="btn" href="../">← Portfolio</a>
+      </div>
+    </header>
+    <main>
+      <div id="viewer" class="viewer-wrap hidden">
+        <div id="flipbook" class="hidden"></div>
+        <iframe id="pdf-frame" title="Resume PDF" class="hidden"></iframe>
+      </div>
+      <div id="status">Generating resume…</div>
+    </main>
+    <script type="module" src="/src/resume-main.ts"></script>
+  </body>
+</html>

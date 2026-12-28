@@ -36,8 +36,9 @@
     },
     "resumePreview": {
       "title": "Resume Preview",
-      "openLink": "Open Link",
-      "openLinkTitle": "Open in new tab"
+      "openLink": "Open Resume",
+      "openLinkTitle": "Open resume page in new tab",
+      "loading": "Generating resume…"
     }
   },
   "serviceSection": {

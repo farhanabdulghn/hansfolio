@@ -67,10 +67,10 @@
                                         class="block px-4 py-2.5 w-full text-left text-foreground text-sm transition hover:bg-surface-hover cursor-pointer">
                                         {{ t("actions.previewCv") }}
                                     </button>
-                                    <a :href="resumePath" :download="resume"
-                                        class="block px-4 py-2.5 w-full text-left text-foreground text-sm transition hover:bg-surface-hover">
+                                    <button @click="downloadResume"
+                                        class="block px-4 py-2.5 w-full text-left text-foreground text-sm transition hover:bg-surface-hover cursor-pointer">
                                         {{ t("actions.downloadCv") }}
-                                    </a>
+                                    </button>
                                     <button @click="downloadPortfolio"
                                         class="block px-4 py-2.5 w-full text-left text-foreground text-sm transition hover:bg-surface-hover cursor-pointer">
                                         {{ t("actions.downloadPortfolio") }}
@@ -216,15 +216,19 @@
                     </button>
                     <div class="flex items-center justify-center gap-3 mb-4">
                         <h2 class="text-lg font-semibold text-foreground">{{ t("resumePreview.title") }}</h2>
-                        <a :href="resumeFliplinkUrl" target="_blank" rel="noopener noreferrer"
+                        <a :href="resumePageUrl" target="_blank" rel="noopener noreferrer"
                             :title="t('resumePreview.openLinkTitle')"
                             class="flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-full border border-primary text-primary hover:bg-primary hover:text-white transition">
                             <PhArrowSquareOut class="w-3.5 h-3.5" weight="bold" aria-hidden="true" />
                             {{ t("resumePreview.openLink") }}
                         </a>
                     </div>
-                    <div class="w-full rounded-lg overflow-hidden border border-surface-border">
-                        <iframe :src="resumeFliplinkUrl" :title="t('resumePreview.title')" width="100%" height="600"
+                    <div class="w-full rounded-lg overflow-hidden border border-surface-border bg-surface min-h-[400px]">
+                        <p v-if="resumePreviewLoading" class="py-24 text-center text-sm text-foreground-muted">
+                            {{ t("resumePreview.loading") }}
+                        </p>
+                        <iframe v-else-if="resumePreviewUrl" :src="resumePreviewUrl"
+                            :title="t('resumePreview.title')" width="100%" height="600"
                             allowfullscreen class="block border-0"></iframe>
                     </div>
                 </div>
@@ -250,8 +254,6 @@ type LangCode = 'en' | 'id';
 const { locale, tm, rt } = useI18n();
 const t = useSectionT('heroSection');
 
-const resume = ref<string>(profileData.resumeFile);
-const resumeFliplinkUrl = ref<string>(profileData.resumeFliplinkUrl);
 const profileMetaItems = computed(() =>
     [
         profileData.location,
@@ -263,9 +265,12 @@ const profileMetaItems = computed(() =>
 const showMenu = ref<boolean>(false);
 const showModal = ref<boolean>(false);
 const showResumePreview = ref<boolean>(false);
+const resumePreviewUrl = ref<string>('');
+const resumePreviewLoading = ref<boolean>(false);
+const resumePageUrl = computed<string>(
+    () => `${import.meta.env.BASE_URL}resume/?lang=${locale.value === 'id' ? 'id' : 'en'}`,
+);
 const fileFormats = ref<FileFormat[]>(['pdf', 'svg', 'pptx', 'jpg', 'png']);
-
-const resumePath = computed<string>(() => `/hansfolio/assets/${resume.value}`);
 
 const roles = computed<string[]>(() => {
     const list = tm('heroSection.roles') as unknown;
@@ -336,6 +341,13 @@ onBeforeUnmount(() => {
     document.body.style.overflow = '';
 });
 
+const downloadResume = async (): Promise<void> => {
+    showMenu.value = false;
+    const lang: 'en' | 'id' = locale.value === 'id' ? 'id' : 'en';
+    const { downloadResumePdf } = await import('@/utils/resumePdf');
+    await downloadResumePdf(lang);
+};
+
 const downloadPortfolio = (): void => {
     showModal.value = true;
 };
@@ -367,13 +379,27 @@ const closeModal = (): void => {
     showModal.value = false;
 };
 
-const openResumePreview = (): void => {
+const openResumePreview = async (): Promise<void> => {
     showMenu.value = false;
     showResumePreview.value = true;
+    resumePreviewLoading.value = true;
+    try {
+        const { getResumePdfObjectUrl } = await import('@/utils/resumePdf');
+        const lang = locale.value === 'id' ? 'id' : 'en';
+        const url = await getResumePdfObjectUrl(lang);
+        if (resumePreviewUrl.value) URL.revokeObjectURL(resumePreviewUrl.value);
+        resumePreviewUrl.value = url;
+    } finally {
+        resumePreviewLoading.value = false;
+    }
 };
 
 const closeResumePreview = (): void => {
     showResumePreview.value = false;
+    if (resumePreviewUrl.value) {
+        URL.revokeObjectURL(resumePreviewUrl.value);
+        resumePreviewUrl.value = '';
+    }
 };
 
 const getButtonClass = (format: FileFormat): string => {

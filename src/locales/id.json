@@ -36,8 +36,9 @@
     },
     "resumePreview": {
       "title": "Pratinjau Resume",
-      "openLink": "Buka Link",
-      "openLinkTitle": "Buka di tab baru"
+      "openLink": "Buka Resume",
+      "openLinkTitle": "Buka halaman resume di tab baru",
+      "loading": "Membuat resume…"
     }
   },
   "serviceSection": {

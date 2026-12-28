@@ -11,8 +11,6 @@ export interface ProfileData {
   spokenLanguages: string[];
   careerStartYear: number;
   careerStartMonthIndex: number; // 0-indexed (8 = September)
-  resumeFile: string;
-  resumeFliplinkUrl: string;
   ctaTarget: string;
   avatarImage: string;
 }
@@ -28,8 +26,6 @@ export const profileData: ProfileData = {
   spokenLanguages: ['TBD'],
   careerStartYear: 2022,
   careerStartMonthIndex: 8,
-  resumeFile: 'Resume_Farhan_Abdul_Ghani.pdf',
-  resumeFliplinkUrl: 'https://go.fliplink.me/view/048C2B19-37F4-4579-B60A-EF8D695EA2E5',
   ctaTarget: '#contact',
   avatarImage: '/assets/images/top_picture.webp',
 };

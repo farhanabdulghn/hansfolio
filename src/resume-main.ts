@@ -1,0 +1,177 @@
+import { downloadResumePdf, getResumePdfBlob } from './utils/resumePdf';
+import {
+  createResumeFlipbook,
+  renderResumePages,
+  type ResumeFlipbook,
+  type ResumePages,
+} from './utils/resumeFlipbook';
+
+type ResumeLang = 'en' | 'id';
+type ViewMode = 'flipbook' | 'pdf';
+
+const params = new URLSearchParams(window.location.search);
+const paramLang = params.get('lang');
+const initialLang: ResumeLang =
+  paramLang === 'id' ||
+  (!paramLang && navigator.language.toLowerCase().startsWith('id'))
+    ? 'id'
+    : 'en';
+
+let lang: ResumeLang = initialLang;
+let viewMode: ViewMode = 'flipbook';
+
+const blobs = new Map<ResumeLang, Blob>();
+const objectUrls = new Map<ResumeLang, string>();
+const pagesCache = new Map<ResumeLang, ResumePages>();
+
+let flipbook: ResumeFlipbook | null = null;
+let pdfReadyUrl = '';
+
+const viewer = document.getElementById('viewer') as HTMLElement;
+const flipbookEl = document.getElementById('flipbook') as HTMLElement;
+const frame = document.getElementById('pdf-frame') as HTMLIFrameElement;
+const status = document.getElementById('status') as HTMLElement;
+const btnFlipbook = document.getElementById('btn-flipbook') as HTMLButtonElement;
+const btnPdf = document.getElementById('btn-pdf') as HTMLButtonElement;
+const btnEn = document.getElementById('btn-en') as HTMLButtonElement;
+const btnId = document.getElementById('btn-id') as HTMLButtonElement;
+const btnOpen = document.getElementById('btn-open') as HTMLAnchorElement;
+const btnDownload = document.getElementById('btn-download') as HTMLButtonElement;
+
+const showStatus = (text: string): void => {
+  status.textContent = text;
+  status.classList.remove('hidden');
+};
+
+const hideStatus = (): void => {
+  status.classList.add('hidden');
+};
+
+const setActiveLang = (): void => {
+  btnEn.classList.toggle('active', lang === 'en');
+  btnId.classList.toggle('active', lang === 'id');
+};
+
+const setActiveMode = (): void => {
+  btnFlipbook.classList.toggle('active', viewMode === 'flipbook');
+  btnPdf.classList.toggle('active', viewMode === 'pdf');
+};
+
+const getBlob = async (target: ResumeLang): Promise<Blob> => {
+  let blob = blobs.get(target);
+  if (!blob) {
+    blob = await getResumePdfBlob(target);
+    blobs.set(target, blob);
+  }
+  return blob;
+};
+
+const getObjectUrl = async (target: ResumeLang): Promise<string> => {
+  let url = objectUrls.get(target);
+  if (!url) {
+    url = URL.createObjectURL(await getBlob(target));
+    objectUrls.set(target, url);
+  }
+  return url;
+};
+
+const getPages = async (
+  target: ResumeLang,
+  blob: Blob,
+): Promise<ResumePages> => {
+  let pages = pagesCache.get(target);
+  if (!pages) {
+    pages = await renderResumePages(blob);
+    pagesCache.set(target, pages);
+  }
+  return pages;
+};
+
+const teardownFlipbook = (): void => {
+  flipbook?.destroy();
+  flipbook = null;
+  flipbookEl.innerHTML = '';
+};
+
+const ensureFlipbook = (): ResumeFlipbook => {
+  if (!flipbook) {
+    const host = document.createElement('div');
+    host.className = 'flipbook-host';
+    flipbookEl.appendChild(host);
+    flipbook = createResumeFlipbook(host);
+  }
+  return flipbook;
+};
+
+const loadPdfMode = async (target: ResumeLang): Promise<void> => {
+  teardownFlipbook();
+  flipbookEl.classList.add('hidden');
+  frame.classList.remove('hidden');
+
+  const url = await getObjectUrl(target);
+  btnOpen.href = url;
+
+  if (pdfReadyUrl === url) {
+    hideStatus();
+    return;
+  }
+
+  showStatus('Loading PDF…');
+  frame.addEventListener(
+    'load',
+    () => {
+      pdfReadyUrl = frame.src;
+      hideStatus();
+    },
+    { once: true },
+  );
+  frame.src = url;
+};
+
+const loadFlipbookMode = async (target: ResumeLang): Promise<void> => {
+  frame.classList.add('hidden');
+  flipbookEl.classList.remove('hidden');
+
+  const blob = await getBlob(target);
+  btnOpen.href = await getObjectUrl(target);
+
+  showStatus('Rendering pages…');
+  const pages = await getPages(target, blob);
+  await ensureFlipbook().loadPages(pages);
+  hideStatus();
+};
+
+const load = async (next: ResumeLang): Promise<void> => {
+  lang = next;
+  setActiveLang();
+  showStatus('Generating resume…');
+  viewer.classList.remove('hidden');
+
+  if (viewMode === 'pdf') {
+    await loadPdfMode(lang);
+  } else {
+    await loadFlipbookMode(lang);
+  }
+};
+
+const setMode = async (mode: ViewMode): Promise<void> => {
+  if (mode === viewMode) return;
+  viewMode = mode;
+  setActiveMode();
+  await load(lang);
+};
+
+btnFlipbook.addEventListener('click', () => void setMode('flipbook'));
+btnPdf.addEventListener('click', () => void setMode('pdf'));
+btnEn.addEventListener('click', () => void load('en'));
+btnId.addEventListener('click', () => void load('id'));
+btnDownload.addEventListener('click', () => void downloadResumePdf(lang));
+
+window.addEventListener('keydown', (event) => {
+  if (viewMode !== 'flipbook' || !flipbook) return;
+  if (event.key === 'ArrowLeft') flipbook.flipPrev();
+  if (event.key === 'ArrowRight') flipbook.flipNext();
+});
+
+setActiveMode();
+void load(lang);
