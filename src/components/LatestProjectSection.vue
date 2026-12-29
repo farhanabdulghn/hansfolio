@@ -43,8 +43,10 @@
           data-aos="fade-up" @mousemove="onProjectMove" @click="openCaseStudy(featuredProject)">
           <div class="spotlight-glow" aria-hidden="true"></div>
           <div class="lg:col-span-7 relative h-64 sm:h-80 lg:h-105 overflow-hidden img-skeleton">
-            <img :src="featuredProject.image" :srcset="getImageSrcset(featuredProject.image, featuredProject.imageSrcSet)"
-              :sizes="featuredProject.imageSizes || '(max-width: 1024px) 100vw, 58vw'" :alt="featuredProject.title" loading="lazy" decoding="async"
+            <img :src="featuredProject.image"
+              :srcset="getImageSrcset(featuredProject.image, featuredProject.imageSrcSet)"
+              :sizes="featuredProject.imageSizes || '(max-width: 1024px) 100vw, 58vw'" :alt="featuredProject.title"
+              loading="lazy" decoding="async"
               class="w-full h-full object-cover transition-all duration-500 group-hover:scale-105"
               :class="loadedImages[featuredProject.slug] ? 'opacity-100' : 'opacity-0'"
               @load="onImageLoad(featuredProject.slug)" />
@@ -84,10 +86,12 @@
                 {{ t('caseStudy.viewDetails') }}
                 <PhArrowRight class="w-4 h-4" weight="bold" aria-hidden="true" />
               </button>
-              <a v-if="primaryLink(featuredProject)" :href="primaryLink(featuredProject)!.url" target="_blank" rel="noopener noreferrer"
+              <a v-if="primaryLink(featuredProject)" :href="primaryLink(featuredProject)!.url" target="_blank"
+                rel="noopener noreferrer"
                 class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-surface-border bg-surface/60 text-foreground text-sm font-medium hover:border-primary/50 hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 @click.stop>
-                <component :is="getLinkIcon(primaryLink(featuredProject)!.type)" class="w-4 h-4" weight="bold" aria-hidden="true" />
+                <component :is="getLinkIcon(primaryLink(featuredProject)!.type)" class="w-4 h-4" weight="bold"
+                  aria-hidden="true" />
                 {{ primaryLink(featuredProject)!.label }}
               </a>
             </div>
@@ -105,8 +109,9 @@
               <div class="spotlight-glow" aria-hidden="true"></div>
               <div class="h-56 sm:h-64 relative group overflow-hidden img-skeleton shrink-0">
                 <img :src="project.image" :srcset="getImageSrcset(project.image, project.imageSrcSet)"
-                  :sizes="project.imageSizes || '(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw'" :alt="project.title" loading="lazy"
-                  decoding="async" class="w-full h-full object-cover transition-all duration-500 group-hover:scale-105"
+                  :sizes="project.imageSizes || '(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw'"
+                  :alt="project.title" loading="lazy" decoding="async"
+                  class="w-full h-full object-cover transition-all duration-500 group-hover:scale-105"
                   :class="loadedImages[project.slug] ? 'opacity-100' : 'opacity-0'" @load="onImageLoad(project.slug)" />
                 <div
                   class="overlay items-center justify-center gap-3 absolute inset-0 bg-overlay/0 hidden sm:group-hover:flex sm:group-hover:bg-overlay/75 transition-all duration-300">
@@ -114,7 +119,8 @@
                     class="h-11 w-11 border-2 flex items-center justify-center rounded-full border-white/70 hover:border-white text-white/85 hover:text-white transition-transform duration-200 hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                     :href="primaryLink(project)!.url" target="_blank" rel="noopener noreferrer"
                     :aria-label="`${primaryLink(project)!.label} — ${project.title}`" @click.stop>
-                    <component :is="getLinkIcon(primaryLink(project)!.type)" class="h-5 w-5" weight="bold" aria-hidden="true" />
+                    <component :is="getLinkIcon(primaryLink(project)!.type)" class="h-5 w-5" weight="bold"
+                      aria-hidden="true" />
                   </a>
                   <button type="button"
                     class="h-11 w-11 border-2 flex items-center justify-center rounded-full border-white/70 hover:border-white text-white/85 hover:text-white transition-transform duration-200 hover:scale-110 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
@@ -154,11 +160,12 @@
                     <PhArrowRight class="w-4 h-4" weight="bold" aria-hidden="true" />
                   </button>
                   <div class="flex items-center gap-1.5 sm:hidden">
-                    <a v-if="primaryLink(project)" :href="primaryLink(project)!.url" target="_blank" rel="noopener noreferrer"
-                      :aria-label="`${primaryLink(project)!.label} — ${project.title}`"
+                    <a v-if="primaryLink(project)" :href="primaryLink(project)!.url" target="_blank"
+                      rel="noopener noreferrer" :aria-label="`${primaryLink(project)!.label} — ${project.title}`"
                       class="h-8 w-8 rounded-full border border-surface-border flex items-center justify-center text-foreground-muted hover:text-primary hover:border-primary/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                       @click.stop>
-                      <component :is="getLinkIcon(primaryLink(project)!.type)" class="w-4 h-4" weight="regular" aria-hidden="true" />
+                      <component :is="getLinkIcon(primaryLink(project)!.type)" class="w-4 h-4" weight="regular"
+                        aria-hidden="true" />
                     </a>
                     <button type="button" :aria-label="`${t('caseStudy.zoomImage')} — ${project.title}`"
                       class="h-8 w-8 rounded-full border border-surface-border flex items-center justify-center text-foreground-muted hover:text-primary hover:border-primary/50 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
@@ -246,7 +253,7 @@
                   <p class="text-[11px] uppercase tracking-wider text-foreground-muted font-semibold mb-1">
                     {{ meta.label }}
                   </p>
-                  <p class="text-sm font-medium text-foreground break-words">{{ meta.value }}</p>
+                  <p class="text-sm font-medium text-foreground wrap-break-word">{{ meta.value }}</p>
                 </div>
               </div>
 
