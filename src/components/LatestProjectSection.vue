@@ -242,11 +242,11 @@
 
               <!-- Metadata strip -->
               <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pb-6 border-b border-surface-border">
-                <div v-for="meta in activeMetadataItems" :key="meta.label">
+                <div v-for="meta in activeMetadataItems" :key="meta.label" class="min-w-0">
                   <p class="text-[11px] uppercase tracking-wider text-foreground-muted font-semibold mb-1">
                     {{ meta.label }}
                   </p>
-                  <p class="text-sm font-medium text-foreground">{{ meta.value }}</p>
+                  <p class="text-sm font-medium text-foreground break-words">{{ meta.value }}</p>
                 </div>
               </div>
 

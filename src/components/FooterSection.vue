@@ -6,7 +6,7 @@
                     <img src="/assets/icons/logo.png" alt="Farhan Abdul Ghani" width="512" height="512" class="h-14 w-auto">
                     <div>
                         <p class="text-foreground-muted text-sm">{{ t("copyright", { year: currentYear }) }}</p>
-                        <p v-if="localTimeText" class="text-xs text-foreground-muted/80 mt-0.5">
+                        <p v-if="localTimeText" class="text-xs text-foreground-muted/80 mt-0.5 truncate max-w-xs">
                             {{ t("localTime") }}: {{ localTimeText }}
                         </p>
                     </div>

@@ -209,6 +209,50 @@ btnEn.addEventListener('click', () => void load('en'));
 btnId.addEventListener('click', () => void load('id'));
 btnDownload.addEventListener('click', () => void downloadResumePdf(lang));
 
+// ── Embed Code ───────────────────────────────────────────────────────────────
+const btnEmbed = document.getElementById('btn-embed') as HTMLButtonElement;
+const embedModal = document.getElementById('embed-modal') as HTMLElement;
+const embedClose = document.getElementById('embed-close') as HTMLButtonElement;
+const embedCode = document.getElementById('embed-code') as HTMLPreElement;
+const embedCopy = document.getElementById('embed-copy') as HTMLButtonElement;
+
+const getEmbedSnippet = (): string => {
+  const base = window.location.origin + window.location.pathname;
+  const url = `${base}?lang=${lang}`;
+  return `<iframe\n  src="${url}"\n  width="100%"\n  height="600"\n  frameborder="0"\n  allowfullscreen\n  title="Resume — Farhan Abdul Ghani"\n></iframe>`;
+};
+
+const openEmbedModal = (): void => {
+  embedCode.textContent = getEmbedSnippet();
+  embedModal.classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+  embedCopy.textContent = 'Copy code';
+  embedCopy.classList.remove('copied');
+};
+
+const closeEmbedModal = (): void => {
+  embedModal.classList.add('hidden');
+  document.body.style.overflow = '';
+};
+
+btnEmbed.addEventListener('click', openEmbedModal);
+embedClose.addEventListener('click', closeEmbedModal);
+embedModal.addEventListener('click', (e) => {
+  if (e.target === embedModal) closeEmbedModal();
+});
+
+embedCopy.addEventListener('click', () => {
+  void navigator.clipboard.writeText(getEmbedSnippet()).then(() => {
+    embedCopy.textContent = 'Copied!';
+    embedCopy.classList.add('copied');
+    setTimeout(() => {
+      embedCopy.textContent = 'Copy code';
+      embedCopy.classList.remove('copied');
+    }, 2000);
+  });
+});
+// ─────────────────────────────────────────────────────────────────────────────
+
 // ── QR Code ──────────────────────────────────────────────────────────────────
 const btnQr = document.getElementById('btn-qr') as HTMLButtonElement;
 const qrModal = document.getElementById('qr-modal') as HTMLElement;
@@ -262,6 +306,10 @@ qrCopy.addEventListener('click', () => {
 // ─────────────────────────────────────────────────────────────────────────────
 
 window.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !embedModal.classList.contains('hidden')) {
+    closeEmbedModal();
+    return;
+  }
   if (event.key === 'Escape' && !qrModal.classList.contains('hidden')) {
     closeQrModal();
     return;

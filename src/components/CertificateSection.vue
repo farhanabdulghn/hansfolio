@@ -59,7 +59,7 @@
                     </div>
                 </div>
                 <div class="pl-4 flex-1 min-w-0">
-                    <h3 class="text-lg font-semibold text-foreground leading-snug">
+                    <h3 class="text-lg font-semibold text-foreground leading-snug break-words">
                         {{ t(`certificates.${certificate.slug}.title`) }}
                     </h3>
                     <p class="text-foreground-muted text-sm">{{ certificate.issuer }}</p>
