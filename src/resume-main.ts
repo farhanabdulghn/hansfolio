@@ -5,9 +5,13 @@ import {
   type ResumeFlipbook,
   type ResumePages,
 } from './utils/resumeFlipbook';
+import {
+  createResumeDocumentViewer,
+  type ResumeDocumentViewer,
+} from './utils/resumeDocument';
 
 type ResumeLang = 'en' | 'id';
-type ViewMode = 'flipbook' | 'pdf';
+type ViewMode = 'flipbook' | 'pdf' | 'document';
 
 const params = new URLSearchParams(window.location.search);
 const paramLang = params.get('lang');
@@ -25,14 +29,17 @@ const objectUrls = new Map<ResumeLang, string>();
 const pagesCache = new Map<ResumeLang, ResumePages>();
 
 let flipbook: ResumeFlipbook | null = null;
+let documentViewer: ResumeDocumentViewer | null = null;
 let pdfReadyUrl = '';
 
 const viewer = document.getElementById('viewer') as HTMLElement;
 const flipbookEl = document.getElementById('flipbook') as HTMLElement;
 const frame = document.getElementById('pdf-frame') as HTMLIFrameElement;
+const documentEl = document.getElementById('document-view') as HTMLElement;
 const status = document.getElementById('status') as HTMLElement;
 const btnFlipbook = document.getElementById('btn-flipbook') as HTMLButtonElement;
 const btnPdf = document.getElementById('btn-pdf') as HTMLButtonElement;
+const btnDocument = document.getElementById('btn-document') as HTMLButtonElement;
 const btnEn = document.getElementById('btn-en') as HTMLButtonElement;
 const btnId = document.getElementById('btn-id') as HTMLButtonElement;
 const btnOpen = document.getElementById('btn-open') as HTMLAnchorElement;
@@ -55,6 +62,7 @@ const setActiveLang = (): void => {
 const setActiveMode = (): void => {
   btnFlipbook.classList.toggle('active', viewMode === 'flipbook');
   btnPdf.classList.toggle('active', viewMode === 'pdf');
+  btnDocument.classList.toggle('active', viewMode === 'document');
 };
 
 const getBlob = async (target: ResumeLang): Promise<Blob> => {
@@ -93,6 +101,12 @@ const teardownFlipbook = (): void => {
   flipbookEl.innerHTML = '';
 };
 
+const teardownDocument = (): void => {
+  documentViewer?.destroy();
+  documentViewer = null;
+  documentEl.innerHTML = '';
+};
+
 const ensureFlipbook = (): ResumeFlipbook => {
   if (!flipbook) {
     const host = document.createElement('div');
@@ -103,9 +117,18 @@ const ensureFlipbook = (): ResumeFlipbook => {
   return flipbook;
 };
 
+const ensureDocumentViewer = (): ResumeDocumentViewer => {
+  if (!documentViewer) {
+    documentViewer = createResumeDocumentViewer(documentEl);
+  }
+  return documentViewer;
+};
+
 const loadPdfMode = async (target: ResumeLang): Promise<void> => {
   teardownFlipbook();
+  teardownDocument();
   flipbookEl.classList.add('hidden');
+  documentEl.classList.add('hidden');
   frame.classList.remove('hidden');
 
   const url = await getObjectUrl(target);
@@ -129,7 +152,9 @@ const loadPdfMode = async (target: ResumeLang): Promise<void> => {
 };
 
 const loadFlipbookMode = async (target: ResumeLang): Promise<void> => {
+  teardownDocument();
   frame.classList.add('hidden');
+  documentEl.classList.add('hidden');
   flipbookEl.classList.remove('hidden');
 
   const blob = await getBlob(target);
@@ -141,6 +166,20 @@ const loadFlipbookMode = async (target: ResumeLang): Promise<void> => {
   hideStatus();
 };
 
+const loadDocumentMode = async (target: ResumeLang): Promise<void> => {
+  teardownFlipbook();
+  frame.classList.add('hidden');
+  flipbookEl.classList.add('hidden');
+  documentEl.classList.remove('hidden');
+
+  const blob = await getBlob(target);
+  btnOpen.href = await getObjectUrl(target);
+
+  showStatus('Rendering document…');
+  await ensureDocumentViewer().load(blob);
+  hideStatus();
+};
+
 const load = async (next: ResumeLang): Promise<void> => {
   lang = next;
   setActiveLang();
@@ -149,6 +188,8 @@ const load = async (next: ResumeLang): Promise<void> => {
 
   if (viewMode === 'pdf') {
     await loadPdfMode(lang);
+  } else if (viewMode === 'document') {
+    await loadDocumentMode(lang);
   } else {
     await loadFlipbookMode(lang);
   }
@@ -163,6 +204,7 @@ const setMode = async (mode: ViewMode): Promise<void> => {
 
 btnFlipbook.addEventListener('click', () => void setMode('flipbook'));
 btnPdf.addEventListener('click', () => void setMode('pdf'));
+btnDocument.addEventListener('click', () => void setMode('document'));
 btnEn.addEventListener('click', () => void load('en'));
 btnId.addEventListener('click', () => void load('id'));
 btnDownload.addEventListener('click', () => void downloadResumePdf(lang));
