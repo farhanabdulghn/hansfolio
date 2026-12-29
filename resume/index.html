@@ -76,6 +76,37 @@
         pointer-events: none;
       }
       .hidden { display: none !important; }
+      /* QR modal */
+      #qr-modal {
+        position: fixed; inset: 0; z-index: 100;
+        display: flex; align-items: center; justify-content: center;
+        background: rgba(15,23,42,0.55); backdrop-filter: blur(4px);
+      }
+      #qr-modal .qr-card {
+        background: #ffffff; border-radius: 16px; padding: 28px 28px 20px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+        display: flex; flex-direction: column; align-items: center; gap: 12px;
+        max-width: 90vw; min-width: 220px; position: relative;
+      }
+      #qr-modal canvas { display: block; border-radius: 8px; }
+      #qr-modal .qr-title { font-size: 13px; font-weight: 700; color: #0f172a; letter-spacing: 0.2px; }
+      #qr-modal .qr-url {
+        font-size: 11px; color: #64748b; word-break: break-all; text-align: center; max-width: 220px;
+      }
+      #qr-modal .qr-close {
+        position: absolute; top: 10px; right: 12px;
+        background: none; border: none; cursor: pointer;
+        font-size: 18px; color: #64748b; line-height: 1; padding: 2px 6px; border-radius: 6px;
+      }
+      #qr-modal .qr-close:hover { color: #0f172a; }
+      #qr-modal .qr-copy {
+        font: inherit; font-size: 12px; font-weight: 600;
+        padding: 7px 18px; border-radius: 999px;
+        border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a;
+        cursor: pointer; margin-top: 2px;
+      }
+      #qr-modal .qr-copy:hover { border-color: #f97316; color: #ea580c; }
+      #qr-modal .qr-copy.copied { border-color: #22c55e; color: #16a34a; }
       @media (max-width: 560px) {
         header { gap: 8px; padding: 8px 12px; }
         main { padding: 10px; }
@@ -92,6 +123,10 @@
         <button id="btn-document" class="btn lang-btn" type="button">Document</button>
         <button id="btn-en" class="btn lang-btn" type="button">EN</button>
         <button id="btn-id" class="btn lang-btn" type="button">ID</button>
+        <button id="btn-qr" class="btn" type="button" title="Share QR Code" aria-label="Show QR Code">
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Zm64-16h-8v-8a8,8,0,0,0-16,0v16a8,8,0,0,0,8,8h16a8,8,0,0,0,0-16Zm-8-16a8,8,0,0,0,8-8v-8h8a8,8,0,0,0,0-16H160a8,8,0,0,0-8,8v16a8,8,0,0,0,8,8Zm48,16h-8v-8a8,8,0,0,0-16,0v16a8,8,0,0,0,8,8h16a8,8,0,0,0,0-16Zm0-40a8,8,0,0,0-8,8v8h-8a8,8,0,0,0,0,16h16a8,8,0,0,0,8-8V152A8,8,0,0,0,208,152ZM72,64H88a8,8,0,0,1,8,8V88a8,8,0,0,1-8,8H72a8,8,0,0,1-8-8V72A8,8,0,0,1,72,64Zm0,96H88a8,8,0,0,1,8,8v16a8,8,0,0,1-8,8H72a8,8,0,0,1-8-8V168A8,8,0,0,1,72,160Zm96-96h16a8,8,0,0,1,8,8V88a8,8,0,0,1-8,8H168a8,8,0,0,1-8-8V72A8,8,0,0,1,168,64Z"/></svg>
+          QR
+        </button>
         <a id="btn-open" class="btn" href="#" target="_blank" rel="noopener">Open in new tab</a>
         <button id="btn-download" class="btn primary" type="button">Download PDF</button>
         <a class="btn" href="../">← Portfolio</a>
@@ -105,6 +140,16 @@
       </div>
       <div id="status">Generating resume…</div>
     </main>
+    <!-- QR Code Modal -->
+    <div id="qr-modal" class="hidden" role="dialog" aria-modal="true" aria-label="QR Code for resume">
+      <div class="qr-card">
+        <button class="qr-close" id="qr-close" aria-label="Close QR modal">✕</button>
+        <p class="qr-title">Scan to open resume</p>
+        <canvas id="qr-canvas"></canvas>
+        <p class="qr-url" id="qr-url"></p>
+        <button class="qr-copy" id="qr-copy">Copy link</button>
+      </div>
+    </div>
     <script type="module" src="/src/resume-main.ts"></script>
   </body>
 </html>

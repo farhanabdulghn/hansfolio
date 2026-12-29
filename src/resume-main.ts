@@ -209,7 +209,63 @@ btnEn.addEventListener('click', () => void load('en'));
 btnId.addEventListener('click', () => void load('id'));
 btnDownload.addEventListener('click', () => void downloadResumePdf(lang));
 
+// ── QR Code ──────────────────────────────────────────────────────────────────
+const btnQr = document.getElementById('btn-qr') as HTMLButtonElement;
+const qrModal = document.getElementById('qr-modal') as HTMLElement;
+const qrClose = document.getElementById('qr-close') as HTMLButtonElement;
+const qrCanvas = document.getElementById('qr-canvas') as HTMLCanvasElement;
+const qrUrlEl = document.getElementById('qr-url') as HTMLParagraphElement;
+const qrCopy = document.getElementById('qr-copy') as HTMLButtonElement;
+
+const getResumeUrl = (): string => {
+  const base = window.location.origin + window.location.pathname;
+  return `${base}?lang=${lang}`;
+};
+
+const openQrModal = async (): Promise<void> => {
+  const url = getResumeUrl();
+  qrUrlEl.textContent = url;
+  qrModal.classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+
+  const QRCode = (await import('qrcode')).default;
+  await QRCode.toCanvas(qrCanvas, url, {
+    width: 220,
+    margin: 2,
+    color: { dark: '#0f172a', light: '#ffffff' },
+  });
+};
+
+const closeQrModal = (): void => {
+  qrModal.classList.add('hidden');
+  document.body.style.overflow = '';
+  qrCopy.textContent = 'Copy link';
+  qrCopy.classList.remove('copied');
+};
+
+btnQr.addEventListener('click', () => void openQrModal());
+qrClose.addEventListener('click', closeQrModal);
+qrModal.addEventListener('click', (e) => {
+  if (e.target === qrModal) closeQrModal();
+});
+
+qrCopy.addEventListener('click', () => {
+  void navigator.clipboard.writeText(getResumeUrl()).then(() => {
+    qrCopy.textContent = 'Copied!';
+    qrCopy.classList.add('copied');
+    setTimeout(() => {
+      qrCopy.textContent = 'Copy link';
+      qrCopy.classList.remove('copied');
+    }, 2000);
+  });
+});
+// ─────────────────────────────────────────────────────────────────────────────
+
 window.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !qrModal.classList.contains('hidden')) {
+    closeQrModal();
+    return;
+  }
   if (viewMode !== 'flipbook' || !flipbook) return;
   if (event.key === 'ArrowLeft') flipbook.flipPrev();
   if (event.key === 'ArrowRight') flipbook.flipNext();
