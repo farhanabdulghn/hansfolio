@@ -52,7 +52,34 @@ export const resumeAbout: LocalizedResumeText = {
 // Fallback bullets per experience slug — dipakai hanya jika
 // experiencesData[slug].highlights masih 'TBD' / kosong.
 export const resumeExperienceContent: Record<string, ResumeExperienceContent> = {
-  mcn: { bullets: [] },
+  mcn: {
+    bullets: [
+      {
+        en: 'Architecting and building Flutter applications with scalable, maintainable clean architecture patterns.',
+        id: 'Merancang dan membangun aplikasi Flutter dengan pola clean architecture yang scalable dan maintainable.',
+      },
+      {
+        en: 'Owning end-to-end deployment pipelines for both Google Play Store and Apple App Store.',
+        id: 'Mengelola pipeline deployment end-to-end untuk Google Play Store dan Apple App Store.',
+      },
+      {
+        en: 'Leading sprint planning and technical discussions, bridging product requirements and engineering execution.',
+        id: 'Memimpin sprint planning dan diskusi teknis, menjembatani kebutuhan produk dan eksekusi engineering.',
+      },
+      {
+        en: 'Defining coding standards and conducting code reviews to maintain codebase quality across the team.',
+        id: 'Mendefinisikan standar koding dan melakukan code review untuk menjaga kualitas codebase di seluruh tim.',
+      },
+      {
+        en: 'Integrating complex REST APIs and third-party SDKs including payment gateways and push notification services.',
+        id: 'Mengintegrasikan REST API kompleks dan SDK pihak ketiga termasuk payment gateway dan layanan push notification.',
+      },
+      {
+        en: 'Mentoring junior developers and driving adoption of best practices in state management and testing.',
+        id: 'Membimbing developer junior dan mendorong adopsi best practice dalam state management dan testing.',
+      },
+    ],
+  },
   kabayan: {
     bullets: [
       {

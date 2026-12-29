@@ -6,12 +6,4 @@ export interface Testimonial {
   link: string;
 }
 
-export const testimonialsData: Testimonial[] = [
-  {
-    name: 'TBD',
-    role: 'TBD',
-    company: 'TBD',
-    quote: 'TBD',
-    link: 'TBD',
-  },
-];
+export const testimonialsData: Testimonial[] = [];
