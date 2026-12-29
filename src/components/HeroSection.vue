@@ -199,48 +199,13 @@
         </div>
     </transition>
 
-    <transition enter-active-class="transition ease-out duration-200" enter-from-class="opacity-0"
-        enter-to-class="opacity-100" leave-active-class="transition ease-in duration-150" leave-from-class="opacity-100"
-        leave-to-class="opacity-0">
-        <div v-if="showResumePreview" role="dialog" aria-modal="true" :aria-label="t('resumePreview.title')"
-            @click.self="closeResumePreview"
-            class="fixed inset-0 bg-overlay/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-            <transition enter-active-class="transition ease-out duration-200" enter-from-class="opacity-0 scale-95"
-                enter-to-class="opacity-100 scale-100" leave-active-class="transition ease-in duration-150"
-                leave-from-class="opacity-100 scale-100" leave-to-class="opacity-0 scale-95">
-                <div v-if="showResumePreview" ref="resumePanelRef"
-                    class="relative bg-surface/95 backdrop-blur-xl border border-surface-border rounded-xl shadow-2xl shadow-primary/15 p-4 sm:p-6 w-11/12 max-w-3xl">
-                    <button @click="closeResumePreview" :aria-label="t('modal.cancel')"
-                        class="absolute top-3 right-3 text-foreground-muted hover:text-foreground transition z-10 cursor-pointer rounded-full p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                        <PhX class="w-5 h-5" weight="bold" aria-hidden="true" />
-                    </button>
-                    <div class="flex items-center justify-center gap-3 mb-4">
-                        <h2 class="text-lg font-semibold text-foreground">{{ t("resumePreview.title") }}</h2>
-                        <a :href="resumePageUrl" target="_blank" rel="noopener noreferrer"
-                            :title="t('resumePreview.openLinkTitle')"
-                            class="flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-full border border-primary text-primary hover:bg-primary hover:text-white transition">
-                            <PhArrowSquareOut class="w-3.5 h-3.5" weight="bold" aria-hidden="true" />
-                            {{ t("resumePreview.openLink") }}
-                        </a>
-                    </div>
-                    <div class="w-full rounded-lg overflow-hidden border border-surface-border bg-surface min-h-[400px]">
-                        <p v-if="resumePreviewLoading" class="py-24 text-center text-sm text-foreground-muted">
-                            {{ t("resumePreview.loading") }}
-                        </p>
-                        <iframe v-else-if="resumePreviewUrl" :src="resumePreviewUrl"
-                            :title="t('resumePreview.title')" width="100%" height="600"
-                            allowfullscreen class="block border-0"></iframe>
-                    </div>
-                </div>
-            </transition>
-        </div>
-    </transition>
+
 </template>
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { PhArrowRight, PhArrowSquareOut, PhDownloadSimple, PhHandWaving, PhX } from '@phosphor-icons/vue';
+import { PhArrowRight, PhDownloadSimple, PhHandWaving, PhX } from '@phosphor-icons/vue';
 import { useSectionT } from '@/composables/useSectionT';
 import { useFocusTrap } from '@/composables/useFocusTrap';
 import { heroSocials } from '@/data/socials';
@@ -264,9 +229,6 @@ const profileMetaItems = computed(() =>
 );
 const showMenu = ref<boolean>(false);
 const showModal = ref<boolean>(false);
-const showResumePreview = ref<boolean>(false);
-const resumePreviewUrl = ref<string>('');
-const resumePreviewLoading = ref<boolean>(false);
 const resumePageUrl = computed<string>(
     () => `${import.meta.env.BASE_URL}cv/?lang=${locale.value === 'id' ? 'id' : 'en'}`,
 );
@@ -301,9 +263,7 @@ const companyLogos = [
 ];
 
 const modalPanelRef = ref<HTMLElement | null>(null);
-const resumePanelRef = ref<HTMLElement | null>(null);
 useFocusTrap(modalPanelRef, computed(() => showModal.value));
-useFocusTrap(resumePanelRef, computed(() => showResumePreview.value));
 
 const scrollToContact = (): void => {
     const el = document.getElementById('contact');
@@ -312,15 +272,11 @@ const scrollToContact = (): void => {
 
 const onKeydown = (e: KeyboardEvent): void => {
     if (e.key !== 'Escape') return;
-    if (showResumePreview.value) {
-        closeResumePreview();
-    } else if (showModal.value) {
-        closeModal();
-    }
+    if (showModal.value) closeModal();
 };
 
 watch(
-    () => showModal.value || showResumePreview.value,
+    () => showModal.value,
     (isOpen) => {
         document.body.style.overflow = isOpen ? 'hidden' : '';
     },
@@ -379,27 +335,9 @@ const closeModal = (): void => {
     showModal.value = false;
 };
 
-const openResumePreview = async (): Promise<void> => {
+const openResumePreview = (): void => {
     showMenu.value = false;
-    showResumePreview.value = true;
-    resumePreviewLoading.value = true;
-    try {
-        const { getResumePdfObjectUrl } = await import('@/utils/resumePdf');
-        const lang = locale.value === 'id' ? 'id' : 'en';
-        const url = await getResumePdfObjectUrl(lang);
-        if (resumePreviewUrl.value) URL.revokeObjectURL(resumePreviewUrl.value);
-        resumePreviewUrl.value = url;
-    } finally {
-        resumePreviewLoading.value = false;
-    }
-};
-
-const closeResumePreview = (): void => {
-    showResumePreview.value = false;
-    if (resumePreviewUrl.value) {
-        URL.revokeObjectURL(resumePreviewUrl.value);
-        resumePreviewUrl.value = '';
-    }
+    window.location.href = resumePageUrl.value;
 };
 
 const getButtonClass = (format: FileFormat): string => {

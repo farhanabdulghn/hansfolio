@@ -32,7 +32,9 @@ const injectStyles = (): void => {
     .rdv-root {
       display: flex;
       flex-direction: column;
-      height: 100%;
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
       background: #e2e8f0;
       font-family: Helvetica, Arial, sans-serif;
     }
@@ -116,9 +118,14 @@ const injectStyles = (): void => {
       border-radius: 4px;
       overflow: hidden;
       line-height: 0; /* prevent gap under canvas */
+      width: 100%;
+      max-width: 860px;
+      flex-shrink: 0;
     }
     .rdv-page canvas {
       display: block;
+      width: 100%;
+      height: auto;
     }
 
     /* ── Text layer (pdfjs) ── */
@@ -128,6 +135,8 @@ const injectStyles = (): void => {
       overflow: hidden;
       opacity: 1;
       line-height: 1;
+      /* Scale text layer to match canvas CSS size vs its natural pixel size */
+      transform-origin: top left;
     }
     .rdv-page .textLayer span {
       color: transparent;
@@ -155,6 +164,7 @@ const injectStyles = (): void => {
       justify-content: center;
       color: #94a3b8;
       font-size: 13px;
+      min-height: 300px;
     }
   `;
   document.head.appendChild(style);
@@ -250,25 +260,31 @@ export const createResumeDocumentViewer = (
     const baseViewport = page.getViewport({ scale: RENDER_SCALE });
     const viewport = page.getViewport({ scale: RENDER_SCALE * dpr });
 
-    // size wrapper by CSS pixels
-    wrapper.style.width = `${Math.ceil(baseViewport.width)}px`;
-    wrapper.style.height = `${Math.ceil(baseViewport.height)}px`;
+    const naturalW = Math.ceil(baseViewport.width);
+    const naturalH = Math.ceil(baseViewport.height);
+
+    // Reset wrapper styles set during placeholder phase
+    wrapper.style.minWidth = '';
+    wrapper.style.minHeight = '';
+    wrapper.style.aspectRatio = '';
     wrapper.innerHTML = '';
 
-    // Canvas
+    // Canvas rendered at full DPR resolution — CSS sizes it to fill wrapper width,
+    // height: auto preserves the intrinsic pixel aspect ratio.
     const canvas = document.createElement('canvas');
     canvas.width = Math.ceil(viewport.width);
     canvas.height = Math.ceil(viewport.height);
-    canvas.style.width = `${Math.ceil(baseViewport.width)}px`;
-    canvas.style.height = `${Math.ceil(baseViewport.height)}px`;
+    canvas.style.display = 'block';
+    // width/height set by CSS class (.rdv-page canvas { width:100%; height:auto })
 
     await page.render({ canvas, viewport }).promise;
 
-    // Text layer
+    // Text layer — positioned in natural PDF pixel space, then scaled to match canvas display size
     const textLayerDiv = document.createElement('div');
     textLayerDiv.className = 'textLayer';
-    textLayerDiv.style.width = `${Math.ceil(baseViewport.width)}px`;
-    textLayerDiv.style.height = `${Math.ceil(baseViewport.height)}px`;
+    // Natural size in PDF pixel coordinates
+    textLayerDiv.style.width = `${naturalW}px`;
+    textLayerDiv.style.height = `${naturalH}px`;
 
     const textContent = await page.getTextContent();
 
@@ -284,8 +300,6 @@ export const createResumeDocumentViewer = (
       const span = document.createElement('span');
       span.textContent = item.str;
 
-      // Compute position from transform matrix [a, b, c, d, e, f]
-      // e = x, f = y (PDF coordinates, y flipped)
       const tx = item.transform;
       const fontSize = Math.sqrt(tx[0] * tx[0] + tx[1] * tx[1]);
       const angle = Math.atan2(tx[1], tx[0]);
@@ -305,6 +319,22 @@ export const createResumeDocumentViewer = (
 
     wrapper.append(canvas, textLayerDiv);
     pageTextLayers[pageIdx] = textLayerDiv;
+
+    // Keep text layer scaled to match canvas display size
+    // canvas CSS width = 100% of wrapper, height = auto (intrinsic ratio)
+    const syncTextLayer = (): void => {
+      const displayW = canvas.offsetWidth;
+      if (displayW > 0 && naturalW > 0) {
+        const scale = displayW / naturalW;
+        textLayerDiv.style.transform = `scale(${scale})`;
+      }
+    };
+
+    syncTextLayer();
+    const ro = new ResizeObserver(syncTextLayer);
+    ro.observe(canvas);
+    // Store observer reference on the wrapper for cleanup
+    (wrapper as HTMLElement & { _ro?: ResizeObserver })._ro = ro;
 
     page.cleanup();
   };
@@ -459,8 +489,6 @@ export const createResumeDocumentViewer = (
     for (let i = 0; i < numPages; i++) {
       const wrapper = document.createElement('div');
       wrapper.className = 'rdv-page rdv-page-loading';
-      wrapper.style.minWidth = '200px';
-      wrapper.style.minHeight = '280px';
       wrapper.textContent = `Page ${i + 1}…`;
       pagesEl.appendChild(wrapper);
       pageWrappers.push(wrapper);
@@ -480,6 +508,10 @@ export const createResumeDocumentViewer = (
     destroyed = true;
     window.removeEventListener('keydown', onKeydown);
     if (searchDebounce) clearTimeout(searchDebounce);
+    // Disconnect all ResizeObservers on page wrappers
+    for (const wrapper of pageWrappers) {
+      (wrapper as HTMLElement & { _ro?: ResizeObserver })._ro?.disconnect();
+    }
     void pdfDoc?.destroy();
     pdfDoc = null;
     root.remove();
