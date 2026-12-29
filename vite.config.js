@@ -15,7 +15,7 @@ export default defineConfig({
         rollupOptions: {
             input: {
                 main: fileURLToPath(new URL('./index.html', import.meta.url)),
-                resume: fileURLToPath(new URL('./resume/index.html', import.meta.url)),
+                resume: fileURLToPath(new URL('./cv/index.html', import.meta.url)),
             },
         },
     },

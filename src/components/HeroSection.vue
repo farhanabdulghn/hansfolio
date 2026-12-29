@@ -268,7 +268,7 @@ const showResumePreview = ref<boolean>(false);
 const resumePreviewUrl = ref<string>('');
 const resumePreviewLoading = ref<boolean>(false);
 const resumePageUrl = computed<string>(
-    () => `${import.meta.env.BASE_URL}resume/?lang=${locale.value === 'id' ? 'id' : 'en'}`,
+    () => `${import.meta.env.BASE_URL}cv/?lang=${locale.value === 'id' ? 'id' : 'en'}`,
 );
 const fileFormats = ref<FileFormat[]>(['pdf', 'svg', 'pptx', 'jpg', 'png']);
 
