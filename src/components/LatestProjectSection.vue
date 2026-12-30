@@ -37,71 +37,9 @@
       </div>
 
       <template v-else>
-        <!-- Featured Hero Case Study (shown when viewing All) -->
-        <article v-if="featuredProject"
-          class="spotlight-surface glass-card rounded-3xl overflow-hidden mb-10 grid grid-cols-1 lg:grid-cols-12 group cursor-pointer transition-all duration-300 hover:shadow-2xl hover:shadow-primary/15 hover:border-primary/40"
-          data-aos="fade-up" @mousemove="onProjectMove" @click="openCaseStudy(featuredProject)">
-          <div class="spotlight-glow" aria-hidden="true"></div>
-          <div class="lg:col-span-7 relative h-64 sm:h-80 lg:h-105 overflow-hidden img-skeleton">
-            <img :src="featuredProject.image"
-              :srcset="getImageSrcset(featuredProject.image, featuredProject.imageSrcSet)"
-              :sizes="featuredProject.imageSizes || '(max-width: 1024px) 100vw, 58vw'" :alt="featuredProject.title"
-              loading="lazy" decoding="async"
-              class="w-full h-full object-cover transition-all duration-500 group-hover:scale-105"
-              :class="loadedImages[featuredProject.slug] ? 'opacity-100' : 'opacity-0'"
-              @load="onImageLoad(featuredProject.slug)" />
-            <div
-              class="absolute inset-0 bg-linear-to-t from-black/45 via-transparent to-transparent pointer-events-none">
-            </div>
-            <span
-              class="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-overlay/75 text-white backdrop-blur-sm">
-              {{ t('featuredBadge') }}
-            </span>
-          </div>
-          <div class="lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-between relative">
-            <div>
-              <div class="flex items-center gap-3 text-xs font-medium text-foreground-muted mb-3">
-                <span>{{ featuredProject.category }}</span>
-                <span aria-hidden="true">&bull;</span>
-                <span>{{ featuredProject.year }}</span>
-              </div>
-              <h3
-                class="text-2xl sm:text-3xl font-bold text-foreground mb-3 group-hover:text-primary transition-colors">
-                {{ featuredProject.title }}
-              </h3>
-              <p class="text-foreground-muted leading-relaxed mb-6">
-                {{ getContent(featuredProject.slug).description }}
-              </p>
-              <div class="flex flex-wrap gap-2 mb-6">
-                <span v-for="technology in featuredProject.technologies" :key="technology"
-                  class="text-xs font-medium px-3 py-1.5 rounded-full bg-surface-hover/80 border border-surface-border text-foreground">
-                  {{ technology }}
-                </span>
-              </div>
-            </div>
-            <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-surface-border">
-              <button type="button"
-                class="btn-shine inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-foreground text-background text-sm font-medium hover:opacity-90 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-                @click.stop="openCaseStudy(featuredProject)">
-                {{ t('caseStudy.viewDetails') }}
-                <PhArrowRight class="w-4 h-4" weight="bold" aria-hidden="true" />
-              </button>
-              <a v-if="primaryLink(featuredProject)" :href="primaryLink(featuredProject)!.url" target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-surface-border bg-surface/60 text-foreground text-sm font-medium hover:border-primary/50 hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                @click.stop>
-                <component :is="getLinkIcon(primaryLink(featuredProject)!.type)" class="w-4 h-4" weight="bold"
-                  aria-hidden="true" />
-                {{ primaryLink(featuredProject)!.label }}
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Remaining Projects Grid -->
-        <ul class="grid grid-cols-1 gap-6 sm:grid-cols-2 md:gap-8"
-          :class="featuredProject ? 'lg:grid-cols-2' : 'lg:grid-cols-2 xl:grid-cols-3'">
-          <li v-for="(project, index) in gridProjects" :key="project.slug" data-aos="fade-up"
+        <!-- Projects Grid -->
+        <ul class="grid grid-cols-1 gap-6 sm:grid-cols-2 md:gap-8 lg:grid-cols-2 xl:grid-cols-3">
+          <li v-for="(project, index) in filteredProjects" :key="project.slug" data-aos="fade-up"
             :data-aos-delay="(index % 2) * 80">
             <div
               class="spotlight-surface h-full flex flex-col glass-card rounded-2xl overflow-hidden transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-primary/15 hover:border-primary/50 cursor-pointer"
@@ -707,16 +645,6 @@ const filteredProjects = computed(() => {
     (project) =>
       project.category.toLowerCase() === selectedCategory.value.toLowerCase(),
   );
-});
-
-const featuredProject = computed(() => {
-  if (selectedCategory.value !== 'all') return null;
-  return filteredProjects.value.find((p) => p.featured) ?? null;
-});
-
-const gridProjects = computed(() => {
-  if (!featuredProject.value) return filteredProjects.value;
-  return filteredProjects.value.filter((p) => p.slug !== featuredProject.value?.slug);
 });
 
 watch(selectedCategory, async () => {

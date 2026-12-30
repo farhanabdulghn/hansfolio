@@ -114,6 +114,58 @@ export const projectContent: ProjectContentMap = {
       ],
     },
   },
+  solusiUmkm: {
+    en: {
+      description:
+        'A digital platform for UMKM Bogor — browse a business catalogue, join training programs, watch educational videos, manage business information, products, and documents, all in one Flutter app.',
+      role: 'Mobile Developer',
+      overview:
+        'Solusi UMKM is a Flutter-based mobile application designed to empower small and medium businesses (UMKM) in Bogor City. The app gives business owners a single platform to register and manage their UMKM, list products, track training progress, and upload required documents. For the public, it surfaces a searchable business catalogue, upcoming training events, educational videos, virtual classes, and local news — connecting the UMKM ecosystem in one clean, cross-platform experience for Android and iOS.',
+      highlights: [
+        'Comprehensive UMKM management — business info, product listings, training enrolments, and document uploads in one place',
+        'Public-facing catalogue and training discovery with real-time search and paginated loading',
+        'Cross-platform Flutter delivery with Riverpod state management, Firebase push notifications, and REST API integration',
+      ],
+    },
+    id: {
+      description:
+        'Platform digital untuk UMKM Bogor — jelajahi katalog usaha, ikuti pelatihan, tonton video edukasi, serta kelola data usaha, produk, dan dokumen dalam satu aplikasi Flutter.',
+      role: 'Mobile Developer',
+      overview:
+        'Solusi UMKM adalah aplikasi mobile berbasis Flutter yang dirancang untuk memberdayakan usaha mikro, kecil, dan menengah (UMKM) di Kota Bogor. Pemilik usaha dapat mendaftarkan dan mengelola profil UMKM, daftar produk, mengikuti pelatihan, serta mengunggah dokumen yang diperlukan. Bagi masyarakat umum, aplikasi ini menyediakan katalog bisnis yang dapat dicari, jadwal pelatihan, video edukasi, kelas virtual, dan berita lokal — menghubungkan ekosistem UMKM dalam satu pengalaman lintas platform Android dan iOS.',
+      highlights: [
+        'Manajemen UMKM lengkap — informasi usaha, daftar produk, pendaftaran pelatihan, dan unggah dokumen dalam satu tempat',
+        'Katalog usaha dan penemuan pelatihan untuk publik dengan pencarian real-time dan pemuatan terpaginasi',
+        'Pengembangan lintas platform Flutter dengan Riverpod, notifikasi push Firebase, dan integrasi REST API',
+      ],
+    },
+  },
+  msrApp: {
+    en: {
+      description:
+        'Color-coded Tajweed Quran, Adhan alarms, Qibla direction, and Dhikr — all in one app, available on Google Play and App Store.',
+      role: 'Mobile Developer, Deploy Playstore',
+      overview:
+        'MSR App is a comprehensive Islamic companion app built with Flutter for Android and iOS. It brings together a color-coded Tajweed Quran for guided recitation, automatic Adhan alarms for all five daily prayers, an accurate Qibla compass, and a curated Dhikr collection — giving users everything they need for daily worship in one clean, reliable application.',
+      highlights: [
+        'Color-coded Tajweed Quran for guided and visually assisted recitation',
+        'Automatic Adhan alarms for all five daily prayer times, including while the app is closed',
+        'Accurate Qibla compass and curated Dhikr collection for daily worship',
+      ],
+    },
+    id: {
+      description:
+        'Al-Qur\u2019an berwarna tajwid, adzan otomatis, kiblat, dan dzikir \u2014 semua dalam satu aplikasi, tersedia di Google Play dan App Store.',
+      role: 'Mobile Developer, Deploy Playstore',
+      overview:
+        'MSR App adalah aplikasi islami lengkap berbasis Flutter untuk Android dan iOS. Menghadirkan Al-Qur\u2019an dengan pewarnaan tajwid, alarm adzan otomatis untuk lima waktu sholat, kompas kiblat akurat, serta koleksi dzikir harian \u2014 semua dalam satu aplikasi yang bersih dan andal untuk mendukung ibadah sehari-hari.',
+      highlights: [
+        'Al-Qur\u2019an berwarna tajwid untuk membantu tilawah yang benar secara visual',
+        'Alarm adzan otomatis untuk lima waktu sholat, termasuk saat aplikasi ditutup',
+        'Kompas kiblat akurat dan koleksi dzikir harian untuk ibadah sehari-hari',
+      ],
+    },
+  },
   aestechCustomer: {
     en: {
       description:

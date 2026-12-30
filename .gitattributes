@@ -1,0 +1,2 @@
+docs/basecode-rule.md filter=git-crypt diff=git-crypt
+content-prompts.md filter=git-crypt diff=git-crypt

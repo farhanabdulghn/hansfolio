@@ -27,7 +27,6 @@ export interface Project {
   imageSrcSet?: string;
   imageSizes?: string;
   year: string;
-  featured?: boolean;
   technologies: string[];
   platforms: string[];
   role: string;
@@ -50,7 +49,6 @@ const rawProjects: Omit<Project, 'order'>[] = [
     category: 'Mobile App',
     image: '/hansfolio/assets/images/projects/quran_al_barkah.webp',
     year: '2024',
-    featured: true,
     technologies: ['Flutter', 'Dart', 'Android'],
     platforms: ['Android'],
     role: 'Solo Developer',
@@ -79,7 +77,6 @@ const rawProjects: Omit<Project, 'order'>[] = [
     category: 'Mobile App',
     image: '/hansfolio/assets/images/projects/aesline.webp',
     year: '2025',
-    featured: true,
     technologies: ['Flutter', 'Dart', 'Android TV', 'Google TV', 'Firebase'],
     platforms: ['Android TV', 'Google TV'],
     role: 'Mobile Developer',
@@ -163,6 +160,59 @@ const rawProjects: Omit<Project, 'order'>[] = [
     metrics: [],
     screenshots: [],
     links: [],
+  },
+  {
+    slug: 'solusiUmkm',
+    title: 'Solusi UMKM',
+    category: 'Mobile App',
+    image: '/hansfolio/assets/images/projects/solusi_umkm.webp',
+    year: '2026',
+    technologies: ['Flutter', 'Dart', 'Firebase', 'REST API', 'Riverpod'],
+    platforms: ['Android', 'iOS'],
+    role: 'Mobile Developer',
+    duration: '2 bulan',
+    team: '4 Orang',
+    status: 'Develop',
+    webURL: '',
+    storeUrl: '',
+    repoUrl: '',
+    demoUrl: '',
+    metrics: [],
+    screenshots: [
+      '/hansfolio/assets/images/projects/solusi_umkm.webp',
+    ],
+    links: [],
+  },
+  {
+    slug: 'msrApp',
+    title: 'MSR App',
+    category: 'Mobile App',
+    image: '/hansfolio/assets/images/projects/msr_app.webp',
+    year: '2026',
+    technologies: ['Flutter', 'Dart', 'Firebase'],
+    platforms: ['Android', 'iOS'],
+    role: 'Mobile Developer, Deploy Playstore',
+    duration: '1 bulan',
+    team: 'Solo',
+    status: 'Published',
+    webURL: '',
+    storeUrl: 'https://play.google.com/store/apps/details?id=com.majelissaturasa.app',
+    repoUrl: '',
+    demoUrl: '',
+    metrics: [
+      { label: 'Downloads', value: '73+' },
+      { label: 'Rating', value: '5.0 ★' },
+    ],
+    screenshots: [
+      '/hansfolio/assets/images/projects/msr_app.webp',
+    ],
+    links: [
+      {
+        type: 'googlePlay',
+        label: 'Google Play',
+        url: 'https://play.google.com/store/apps/details?id=com.majelissaturasa.app',
+      },
+    ],
   },
 ];
 
